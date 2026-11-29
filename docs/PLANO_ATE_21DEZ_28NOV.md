@@ -91,3 +91,12 @@ Títulos livres (rank_titles 73 cada, ⚠): Enemy's / Rival's / Landlord's / Nei
 Pedidos de personagem nos comentários do Born in Lore (2 753 comentários, 14 vídeos): Ghost 87 (feito), Doom 82 (feito), Marston 71 (feito), Niko 70, Leon 70, Franklin 52, Jin Sakai 32-42, Dante 41, Joel 40, Jason (GTA 6) 40, Trevor 39, Michael 30, Hollow Knight 29, Price 29, Gordon Freeman 24.
 Concorrência por personagem (imitadores, 90 dias; top de views): Niko 14 / 55 mil (Birth Quest, 566 inscritos); Leon 23 / 9 mil; Franklin 17 / 146 mil (Everlived, 791 inscritos, criado 27/10) e 65 mil (Oopzay, 361); Jin Sakai 22 / 367; Dante 9 / 2 mil; Trevor 14 / 90 mil (Age Of Canon, 496) e 36 mil; Michael 4 / 1,2 mil; Hollow Knight 4 / 558; Price 16 / 7 mil; Freeman 1 / 89. Born in Lore ainda não fez nenhum destes.
 Leitura: só os protagonistas de GTA têm imitadores com 55-146 mil (canais de 361 a 791 inscritos, criados há 3 a 5 semanas, 6 a 25 dias de vida); os outros ficam abaixo de 10 mil mesmo com muitos pedidos. As cópias recentes vão a menos (ver "teacher's baby"). Michael De Santa: 4 imitadores e 1,2 mil no melhor (pouca prova de procura).
+
+## PLANO CONGELADO (29/11, decisão do utilizador: "A e C")
+Série "bebé com mente de adulto", sempre em inglês, 8 a 14 min, 2.ª pessoa, estrutura Born in Lore (prólogo + capítulos numerados com a idade a subir), título no molde dos hits.
+- A) "What If You Were Reborn as Your [pessoa]'s Baby?" com ranhura livre (Enemy, Landlord, Neighbor, Coach, Doctor).
+- C) "What If You Were … but Understood Everything?" (cenário: orphanage, stuck in the past, switched at birth, etc.; escolher cenários ainda não feitos).
+- Alternar A e C; B (pessoa de poder, estilo Whiffle) só ocasional. Jogos e GTA 6: fora (GTA 6 só como experiência pontual se o utilizador pedir).
+- Critério para continuar/cortar (⚠ proposto): >= 5 mil views em 7 dias por vídeo; julgar o subnicho só com 10-15 vídeos.
+- Verificar duplicados antes de cada título (quota da API renova às 08:00 UTC).
+- Pendente: estilo visual (B cinema vs A pastel) à espera da aprovação do teste de movimentos; Nanami e Pain em privado; resultados do Toji e do Sukuna no Studio.
