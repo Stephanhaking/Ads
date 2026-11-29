@@ -15,7 +15,7 @@ function compose(S, cam, chars, o = {}) {
   return v + grade();
 }
 const camAt = (z, cx, cy, extra = {}) => ({ z, cx, cy, ax: 960, ay: 540, ...extra });
-const still = (ex, arms) => ({ arms: arms || [[0.18, -0.15], [0.18, -0.15]], ex });
+const still = (ex, arms) => ({ arms: arms || [[0.16, -0.3], [0.16, -0.3]], ex });
 // head lag: the head trails the body by ~2.5 frames; hair trails the head by ~1.5 more
 const lagFrom = (fn, t) => { const a = fn(t), b = fn(t - 2.5 / 30), c = fn(t - 4 / 30); return { headLag: [(b[0] - a[0]) * 0.6, (b[1] - a[1]) * 0.6], hairLag: [(c[0] - b[0]) * 0.5, (c[1] - b[1]) * 0.5] }; };
 
@@ -50,7 +50,7 @@ const door = { name: 'door', dur: 2.4, xin: 0.35, mb: (t) => (t > 0.25 && t < 0.
 
 // ---------- 4. playground (7 cuts) ----------
 const runPose = (p, ex) => ({ arms: [[0.3 + 1.0 * Math.max(0, Math.sin(p)), -2.2 * Math.max(0.35, Math.sin(p))], [0.3 + 1.0 * Math.max(0, -Math.sin(p)), -2.2 * Math.max(0.35, -Math.sin(p))]], lift: [Math.max(0, -Math.sin(p)), Math.max(0, Math.sin(p))], bob: Math.abs(Math.cos(p)) * 14, tilt: Math.sin(p) * 0.04, ex });
-const bullyAt = (x, y, t, got, ex, s = 1.2) => { const toss = got ? 0 : Math.abs(Math.sin(t * 5)), P = { ...still(ex || (got ? 'shock' : 'smug'), got ? [[0.5, -1.4], [0.5, -1.4]] : [[2.3 - toss * 0.12, 0.2], [0.25, -0.2]]), blink: blink(t, 22), breath: breath(t, 22), tilt: got ? 0 : -0.03 };
+const bullyAt = (x, y, t, got, ex, s = 1.2) => { const toss = got ? 0 : Math.abs(Math.sin(t * 5)), P = { ...still(ex || (got ? 'shock' : 'smug'), got ? [[0.5, -1.4], [0.5, -1.4]] : [[2.25 - toss * 0.12, 0.45], [0.22, -0.35]]), blink: blink(t, 22), breath: breath(t, 22), tilt: got ? 0 : -0.03 };
   const B = figure(x, y, s, P, BULLY); B.ball = [B.hL[0], B.hL[1] - 42 - toss * 110]; B.toss = toss; return B; };
 const CUTS = [
   { d: 1.5, draw(t, S) { const cam = camAt(1.06 + 0.04 * easeInOut(t / 1.5), 930, 610), B = bullyAt(1160, 880, t, false);

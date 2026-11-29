@@ -71,12 +71,17 @@ export function figure(x, y, s, P, o) {
   // legs
   const legSegs = (sd, l) => { const H = [hx + sd * B.hipW * 0.58 * s, hipY + 8 * s], K = [hx + sd * (B.hipW * 0.65 + cr * 30) * s, hipY + (B.legs * 0.49 - l * B.legs * 0.46 - cr * 20) * s], F = [hx + sd * (B.hipW * 0.58 + cr * 26) * s, y - l * B.legs * 0.4 * s - (P.air ? 30 * s : 0)], w = (1 + l * 0.18);
     return { H, K, F, w }; };
-  const drawLeg = (sd, l) => { const { H, K, F, w } = legSegs(sd, l), Lb = limb([{ A: H, B: K, wa: B.legW * s * w, wb: B.legW * 0.86 * s * w, mat: bottom }, { A: K, B: F, wa: B.legW * 0.86 * s * w, wb: B.legW * 0.74 * s * w, mat: bottom }]);
+  const drawLeg = (sd, l) => { const { H, K, F, w } = legSegs(sd, l), lw = B.legW * s * w;
+    // thigh and shin bulge slightly at the knee; a raised knee (toward camera) is drawn on top of the shin
+    const thigh = { A: H, B: K, wa: lw, wb: lw * 0.9, mat: bottom }, shin = { A: K, B: F, wa: lw * 0.9, wb: lw * 0.72, mat: bottom };
+    const Lb = limb(l > 0.3 ? [shin, thigh] : [thigh, shin]);
     const sw = 32 * s * w, upper = `M ${f(F[0] - sw)} ${f(F[1] - 6 * s)} Q ${f(F[0] - sw * 1.05)} ${f(F[1] + sw * 0.5)} ${f(F[0])} ${f(F[1] + sw * 0.55)} Q ${f(F[0] + sw * 1.05)} ${f(F[1] + sw * 0.5)} ${f(F[0] + sw)} ${f(F[1] - 6 * s)} Q ${f(F[0])} ${f(F[1] - 18 * s)} ${f(F[0] - sw)} ${f(F[1] - 6 * s)} Z`;
     const sole = `M ${f(F[0] - sw * 1.02)} ${f(F[1] + sw * 0.28)} Q ${f(F[0])} ${f(F[1] + sw * 0.38)} ${f(F[0] + sw * 1.02)} ${f(F[1] + sw * 0.28)} Q ${f(F[0] + sw * 0.9)} ${f(F[1] + sw * 0.62)} ${f(F[0])} ${f(F[1] + sw * 0.66)} Q ${f(F[0] - sw * 0.9)} ${f(F[1] + sw * 0.62)} ${f(F[0] - sw * 1.02)} ${f(F[1] + sw * 0.28)} Z`;
-    // knee fold (detail) + hem cuff line (part)
-    const kf = `<g opacity=".55">${tapered([K[0] - sd * 9 * s, K[1] - 4 * s], [K[0] - sd * 1 * s, K[1] + 2 * s], [K[0] + sd * 10 * s, K[1] - 6 * s], 0.3, 2 * s, 0.3, M[bottom].line)}</g>`;
-    return Lb.svg + kf + shape(upper, shoe) + shape(sole, 'sole', { line: 'part', noUnder: true }) + `<path d="M ${f(F[0] - sw * 0.5)} ${f(F[1] - 4 * s)} Q ${f(F[0])} ${f(F[1] - 10 * s)} ${f(F[0] + sw * 0.5)} ${f(F[1] - 4 * s)}" ${detailLine(M[shoe].line)}/>`; };
+    // knee: a lit cap on the light side, a soft fold under it (stronger when the knee comes up)
+    const kk = 0.6 + l * 0.8, knee = `<ellipse cx="${f(K[0] - lw * 0.08)}" cy="${f(K[1] - lw * 0.06)}" rx="${f(lw * 0.3 * kk)}" ry="${f(lw * 0.22 * kk)}" fill="${M[bottom].highlight}" opacity="${f(0.12 + l * 0.18)}"/>` +
+      `<g opacity="${f(0.5 + l * 0.3)}">${tapered([K[0] - lw * 0.34, K[1] + lw * 0.16], [K[0], K[1] + lw * 0.34], [K[0] + lw * 0.36, K[1] + lw * 0.12], 0.3, 2.4 * s, 0.3, M[bottom].line)}</g>` +
+      `<g opacity=".45">${tapered([K[0] - lw * 0.2, K[1] - lw * 0.32], [K[0] + lw * 0.02, K[1] - lw * 0.24], [K[0] + lw * 0.22, K[1] - lw * 0.34], 0.3, 1.6 * s, 0.3, M[bottom].line)}</g>`;
+    return Lb.svg + knee + shape(upper, shoe) + shape(sole, 'sole', { line: 'part', noUnder: true }) + `<path d="M ${f(F[0] - sw * 0.5)} ${f(F[1] - 4 * s)} Q ${f(F[0])} ${f(F[1] - 10 * s)} ${f(F[0] + sw * 0.5)} ${f(F[1] - 4 * s)}" ${detailLine(M[shoe].line)}/>`; };
   v += lift[0] > lift[1] ? drawLeg(1, lift[1]) + drawLeg(-1, lift[0]) : drawLeg(-1, lift[0]) + drawLeg(1, lift[1]);
   // torso
   const sw = B.shW, hw = B.hipW, hem = o.coat ? B.legs * 0.42 : 16;
@@ -107,15 +112,33 @@ export function figure(x, y, s, P, o) {
     v += `<rect x="${sx(-30)}" y="${ys(B.torso * 0.32)}" width="${f(26 * s)}" height="${f(16 * s)}" rx="${f(2 * s)}" fill="${M.trim.base}" ${PART}/>`;
   }
   // arms: sleeve (top or coat) + forearm (skin, or coat sleeve for the doctor) + mitten hand; arm shadow onto torso
-  const arm = (sd, a) => { const S = [hx + sd * (sw - 10) * s, shY + 24 * s], E = [S[0] + sd * Math.sin(a[0]) * B.ua * s, S[1] + Math.cos(a[0]) * B.ua * s], H = [E[0] + sd * Math.sin(a[0] + a[1]) * B.fa * s, E[1] + Math.cos(a[0] + a[1]) * B.fa * s];
-    const sl = o.coat ? 'coat' : top, fore = o.coat ? 'coat' : skin, aw = B.armW * s;
-    const Lb = limb([{ A: S, B: E, wa: aw, wb: aw * 0.86, mat: sl }, { A: E, B: H, wa: aw * 0.8, wb: aw * 0.7, mat: fore, soft: !o.coat }]);
-    const dx = H[0] - E[0], dy = H[1] - E[1], l = Math.hypot(dx, dy) || 1, cuff = o.coat ? [H[0] - dx / l * 14 * s, H[1] - dy / l * 14 * s] : [E[0] + dx / l * 4 * s, E[1] + dy / l * 4 * s], nx = -dy / l, ny = dx / l, cw = (o.coat ? aw * 0.72 : aw * 0.82) / 2;
-    let w = Lb.svg + `<path d="M ${f(cuff[0] + nx * cw)} ${f(cuff[1] + ny * cw)} L ${f(cuff[0] - nx * cw)} ${f(cuff[1] - ny * cw)}" ${partLine()}/>`;
-    w += tapered([E[0] - nx * aw * 0.3, E[1] - ny * aw * 0.3 - 6 * s], [E[0] - nx * aw * 0.05, E[1] - 2 * s], [E[0] + nx * aw * 0.25, E[1] + ny * aw * 0.25 - 4 * s], 0.3, 1.8 * s, 0.3, M[sl].line);
-    const hr = 19 * s * (o.body === 'adult' ? 1.15 : 1), thumbX = H[0] - sd * hr * 0.75;
-    w += shape(`M ${f(thumbX - hr * 0.4)} ${f(H[1] - hr * 0.3)} a ${f(hr * 0.42)} ${f(hr * 0.42)} 0 1 0 ${f(hr * 0.84)} 0 a ${f(hr * 0.42)} ${f(hr * 0.42)} 0 1 0 ${f(-hr * 0.84)} 0 Z`, skin, { soft: true, line: 'part' }) + shape(`M ${f(H[0] - hr)} ${f(H[1])} a ${f(hr)} ${f(hr * 1.05)} 0 1 0 ${f(hr * 2)} 0 a ${f(hr)} ${f(hr * 1.05)} 0 1 0 ${f(-hr * 2)} 0 Z`, skin, { soft: true });
-    return { svg: w, upper: capsule(S, E, aw, aw * 0.86), H }; };
+  // arms with real joints: the tee sleeve ends mid upper-arm and the skin chain (upper arm -> elbow -> forearm)
+  // comes out of it in one seamless piece; the coat sleeve runs to a cuff at the wrist. A tapered wrist, then a
+  // mitten hand oriented along the forearm with the thumb on the inner side.
+  const arm = (sd, a) => { const S = [hx + sd * (sw - 10) * s, shY + 24 * s], E = [S[0] + sd * Math.sin(a[0]) * B.ua * s, S[1] + Math.cos(a[0]) * B.ua * s], W = [E[0] + sd * Math.sin(a[0] + a[1]) * B.fa * s, E[1] + Math.cos(a[0] + a[1]) * B.fa * s];
+    const sl = o.coat ? 'coat' : top, aw = B.armW * s, hr = 19 * s * (o.body === 'adult' ? 1.15 : 1);
+    const ux = (E[0] - S[0]) / (B.ua * s), uy = (E[1] - S[1]) / (B.ua * s), dl = Math.hypot(W[0] - E[0], W[1] - E[1]) || 1, dx = (W[0] - E[0]) / dl, dy = (W[1] - E[1]) / dl;
+    let w = '';
+    if (o.coat) { const C = [W[0] - dx * 10 * s, W[1] - dy * 10 * s];
+      w += limb([{ A: [C[0] - dx * 6 * s, C[1] - dy * 6 * s], B: [W[0] + dx * 4 * s, W[1] + dy * 4 * s], wa: aw * 0.42, wb: aw * 0.38, mat: skin, soft: true }]).svg;
+      w += limb([{ A: S, B: E, wa: aw, wb: aw * 0.88, mat: sl }, { A: E, B: C, wa: aw * 0.86, wb: aw * 0.74, mat: sl }]).svg;
+      w += `<path d="M ${f(C[0] - dy * aw * 0.37)} ${f(C[1] + dx * aw * 0.37)} L ${f(C[0] + dy * aw * 0.37)} ${f(C[1] - dx * aw * 0.37)}" ${partLine()}/>`;
+      w += `<g opacity=".55">${tapered([E[0] - dy * aw * 0.32 - dx * 8 * s, E[1] + dx * aw * 0.32 - dy * 8 * s], [E[0] - dx * 2 * s, E[1] - dy * 2 * s], [E[0] + dy * aw * 0.3 - dx * 6 * s, E[1] - dx * aw * 0.3 - dy * 6 * s], 0.3, 2.2 * s, 0.3, M.coat.line)}</g>`;
+    } else { const Ms = [S[0] + ux * B.ua * s * 0.4, S[1] + uy * B.ua * s * 0.4], Me = [S[0] + ux * B.ua * s * 0.62, S[1] + uy * B.ua * s * 0.62];
+      w += limb([{ A: Ms, B: E, wa: aw * 0.66, wb: aw * 0.6, mat: skin, soft: true }, { A: E, B: [W[0] - dx * 2 * s, W[1] - dy * 2 * s], wa: aw * 0.6, wb: aw * 0.44, mat: skin, soft: true }]).svg;
+      // elbow: a small crease on the inner side when bent
+      if (Math.abs(a[1]) > 0.35) w += `<g opacity=".6">${tapered([E[0] - uy * aw * 0.18 - ux * 4 * s, E[1] + ux * aw * 0.18 - uy * 4 * s], [E[0] + ux * 2 * s, E[1] + uy * 2 * s], [E[0] + uy * aw * 0.12 - ux * 2 * s, E[1] - ux * aw * 0.12 - uy * 2 * s], 0.3, 1.6 * s, 0.3, M[skin].shadow)}</g>`;
+      // short sleeve: round shoulder cap, flared flat opening
+      const nx = -uy, ny = ux, r0 = aw * 0.5, r1 = aw * 0.56, sd0 = `M ${f(S[0] + nx * r0)} ${f(S[1] + ny * r0)} L ${f(Me[0] + nx * r1)} ${f(Me[1] + ny * r1)} Q ${f(Me[0] + ux * 5 * s)} ${f(Me[1] + uy * 5 * s)} ${f(Me[0] - nx * r1)} ${f(Me[1] - ny * r1)} L ${f(S[0] - nx * r0)} ${f(S[1] - ny * r0)} A ${f(r0)} ${f(r0)} 0 0 0 ${f(S[0] + nx * r0)} ${f(S[1] + ny * r0)} Z`;
+      w += shape(sd0, sl) + `<path d="M ${f(Me[0] + nx * r1 * 0.9 - ux * 3 * s)} ${f(Me[1] + ny * r1 * 0.9 - uy * 3 * s)} Q ${f(Me[0] + ux * 2 * s)} ${f(Me[1] + uy * 2 * s)} ${f(Me[0] - nx * r1 * 0.9 - ux * 3 * s)} ${f(Me[1] - ny * r1 * 0.9 - uy * 3 * s)}" ${detailLine(M[sl].line)}/>`; }
+    // wrist crease + mitten hand (palm oriented along the forearm, thumb on the inner side, two finger lines)
+    let nx = -dy, ny = dx; if (nx * sd > 0) { nx = -nx; ny = -ny; }
+    const Hc = [W[0] + dx * hr * 0.9, W[1] + dy * hr * 0.9], rot = Math.atan2(dy, dx) * 57.2958, rx = hr * 1.18, ry = hr * 0.76;
+    const ell = (c, a1, b1) => `M ${f(c[0] - dx * a1)} ${f(c[1] - dy * a1)} A ${f(a1)} ${f(b1)} ${f(rot)} 1 0 ${f(c[0] + dx * a1)} ${f(c[1] + dy * a1)} A ${f(a1)} ${f(b1)} ${f(rot)} 1 0 ${f(c[0] - dx * a1)} ${f(c[1] - dy * a1)} Z`;
+    const Tc = [Hc[0] - dx * hr * 0.15 + nx * hr * 0.72, Hc[1] - dy * hr * 0.15 + ny * hr * 0.72];
+    w += shape(ell(Tc, hr * 0.52, hr * 0.34), skin, { soft: true, line: 'part' }) + shape(ell(Hc, rx, ry), skin, { soft: true });
+    for (const k of [-0.25, 0.22]) w += `<path d="M ${f(Hc[0] + dx * rx * 0.45 + nx * ry * k)} ${f(Hc[1] + dy * rx * 0.45 + ny * ry * k)} L ${f(Hc[0] + dx * rx * 0.9 + nx * ry * k)} ${f(Hc[1] + dy * rx * 0.9 + ny * ry * k)}" ${detailLine(M[skin].shadow)}/>`;
+    return { svg: w, upper: capsule(S, E, aw, aw * 0.86), H: Hc }; };
   const AL = arm(-1, P.arms[0]), AR = arm(1, P.arms[1]);
   // cast shadows of the arms onto the torso where they overlap (offset away from the key light)
   const armsDown = (P.arms[0][0] < 1.2) || (P.arms[1][0] < 1.2);

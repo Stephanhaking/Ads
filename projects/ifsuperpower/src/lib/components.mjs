@@ -15,6 +15,7 @@ export function staticDefs(tex) {
   }
   s += `<radialGradient id="contact"><stop offset="0" stop-color="#3a2418" stop-opacity=".45"/><stop offset=".6" stop-color="#3a2418" stop-opacity=".2"/><stop offset="1" stop-color="#3a2418" stop-opacity="0"/></radialGradient>`;
   s += `<radialGradient id="blush"><stop offset="0" stop-color="#ec7c6c" stop-opacity=".35"/><stop offset="1" stop-color="#ec7c6c" stop-opacity="0"/></radialGradient>`;
+  s += `<filter id="softedge" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>`;
   s += `<filter id="castblur" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>`;
   s += `<filter id="farblur" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur stdDeviation="0.7"/></filter>`;
   s += `<filter id="fgblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter>`;
@@ -23,8 +24,9 @@ export function staticDefs(tex) {
   return s;
 }
 // cel fill in USER space over a given box, so several shapes (a shirt and its stripes) share one terminator line
-export const celBox = (m, x0, y0, x1, y1, stop = 0.64) => { const id = uid('cb'), mm = M[m];
-  def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(lerp(x0, x1, AXIS.x1))}" y1="${f(lerp(y0, y1, AXIS.y1))}" x2="${f(lerp(x0, x1, AXIS.x2))}" y2="${f(lerp(y0, y1, AXIS.y2))}"><stop offset="0" stop-color="${mm.base}"/><stop offset="${stop}" stop-color="${mm.base}"/><stop offset="${stop}" stop-color="${mm.shadow}"/><stop offset="1" stop-color="${mm.shadow}"/></linearGradient>`);
+export const celBox = (m, x0, y0, x1, y1, stop = 0.64, softEdge = false) => { const id = uid('cb'), mm = M[m];
+  const st = softEdge ? `<stop offset="0" stop-color="${mm.highlight}"/><stop offset=".16" stop-color="${mm.base}"/><stop offset="${stop - 0.05}" stop-color="${mm.base}"/><stop offset="${stop + 0.07}" stop-color="${mm.shadow}"/><stop offset="1" stop-color="${mm.shadow}"/>` : `<stop offset="0" stop-color="${mm.base}"/><stop offset="${stop}" stop-color="${mm.base}"/><stop offset="${stop}" stop-color="${mm.shadow}"/><stop offset="1" stop-color="${mm.shadow}"/>`;
+  def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(lerp(x0, x1, AXIS.x1))}" y1="${f(lerp(y0, y1, AXIS.y1))}" x2="${f(lerp(x0, x1, AXIS.x2))}" y2="${f(lerp(y0, y1, AXIS.y2))}">${st}</linearGradient>`);
   return `url(#${id})`; };
 export const cel = (m) => `url(#cel_${m})`, soft = (m) => `url(#soft_${m})`, shine = (m) => `url(#shine_${m})`;
 const P = (pts) => pts.map((p) => `${f(p[0])} ${f(p[1])}`).join(' L ');
@@ -37,11 +39,18 @@ export function capsule(A, B, wa, wb) {
 }
 // a limb chain: pass 1 = outline strokes (+ heavier underlay on the shadow side), pass 2 = cel fills -> seamless joints
 export function limb(segs) { // segs: [{A,B,wa,wb,mat,soft}]
+  // pass 1: outline strokes (+ heavier underlay on the shadow side); pass 2: flat base fills; pass 3: per material,
+  // a form shadow = the same capsules pushed away from the key light, clipped to that material -> a crescent on the
+  // shadow side that follows the limb through every joint (no seams). Skin gets a softened edge.
   const ul = `translate(${f(px(AWAY.x * 1.1))} ${f(px(AWAY.y * 1.1))})`;
-  let ink = '', fill = '';
-  for (const s of segs) { const d = capsule(s.A, s.B, s.wa, s.wb);
+  let ink = '', fill = ''; const groups = {};
+  for (const q of segs) { const d = capsule(q.A, q.B, q.wa, q.wb);
     ink += `<path d="${d}" fill="none" stroke="${OUT}" stroke-width="7" ${NONSCALE}/><path transform="${ul}" d="${d}" fill="none" stroke="${OUT}" stroke-width="7" ${NONSCALE}/>`;
-    fill += `<path d="${d}" fill="${s.soft ? soft(s.mat) : cel(s.mat)}"/>`; }
+    fill += `<path d="${d}" fill="${M[q.mat].base}"/>`; (groups[q.mat] = groups[q.mat] || []).push({ d, q }); }
+  for (const [m, list] of Object.entries(groups)) { const w = list.reduce((a, g) => a + (g.q.wa + g.q.wb) / 2, 0) / list.length, dd = w * 0.42, sf = list.some((g) => g.q.soft);
+    const sh = list.map((g) => `<path transform="translate(${f(w * 0.56)} ${f(w * 0.1)})" d="${g.d}" fill="${M[m].shadow}"/>`).join('');
+    const hl = list.map((g) => `<path transform="translate(${f(-AWAY.x * w * 0.62)} ${f(-AWAY.y * w * 0.2)})" d="${g.d}" fill="${M[m].highlight}"/>`).join('');
+    fill += clipTo(list.map((g) => g.d).join(' '), `<g${sf ? ' filter="url(#softedge)"' : ''}>${sh}</g><g opacity=".5">${sh ? '' : ''}</g>`) + (sf ? '' : clipTo(list.map((g) => g.d).join(' '), `<g opacity=".0">${hl}</g>`)); }
   return { ink, fill, svg: ink + fill };
 }
 // closed character shape: silhouette line, heavier on the shadow side, cel fill
