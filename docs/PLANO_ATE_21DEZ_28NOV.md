@@ -79,3 +79,10 @@ Leitura: o nicho de jogos é "o vencedor leva quase tudo" (um canal grande e mui
 Hits: Real Aside 1,02 M / 683 mil / 520 mil / 492 mil / 352 mil / 300 mil / 184 mil; OTHERWISE 948 mil (Reborn With All Your Memories); IFNation 710 mil (Ex's Baby); Little Loop 185 mil (Teacher's Baby); Ifable 178 mil (Crush's Baby); Whiffle 114 mil / 89 mil / 73 mil; Wild Card you 104 mil / 89 mil; Stupid Dupid 85 mil; What If Kai 71 mil. Mais de 10 canais com >= 70 mil: não é "o vencedor leva tudo".
 Ranhuras: crush 15 vídeos (melhor 178 mil), teacher 9 (185 mil), best friend 9 (13 mil), boss 7 (89 mil), ex 6 (710 mil), bully 5 (71 mil), principal 2 (184 mil), mom 2, stepmom 1, rival 1 (428 views); livres: landlord, neighbor, coach, doctor, enemy (0 vídeos).
 Títulos livres (rank_titles 73 cada, ⚠): Enemy's / Rival's / Landlord's / Neighbor's / Coach's / Doctor's Baby.
+
+## Definição do nicho (29/11)
+- Nicho: histórias "What if" animadas, em inglês, 8 a 14 min, narradas em 2.ª pessoa ("tu").
+- Subnicho: "Born/Reborn": nasces ou renasces como outra pessoa/personagem (segunda vida).
+- Micronicho (1.ª série): "What If You Were Reborn as [pessoa da tua vida]'s Baby?", com mente adulta num bebé; ranhura variável = a pessoa (enemy, rival, landlord, neighbor, coach, doctor...).
+- Fora por agora (guardados): poderes de anime, stat infinito (IQ/aura), crush, Born as personagem de jogo/anime (Born in Lore).
+- Público provável (⚠ inferido dos títulos, não medido): adolescentes e jovens adultos.
