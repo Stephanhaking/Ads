@@ -86,3 +86,8 @@ Títulos livres (rank_titles 73 cada, ⚠): Enemy's / Rival's / Landlord's / Nei
 - Micronicho (1.ª série): "What If You Were Reborn as [pessoa da tua vida]'s Baby?", com mente adulta num bebé; ranhura variável = a pessoa (enemy, rival, landlord, neighbor, coach, doctor...).
 - Fora por agora (guardados): poderes de anime, stat infinito (IQ/aura), crush, Born as personagem de jogo/anime (Born in Lore).
 - Público provável (⚠ inferido dos títulos, não medido): adolescentes e jovens adultos.
+
+## 29/11 (tarde): o utilizador volta ao nicho de jogos (Born in Lore): "mediana muito alta, 11 vídeos"
+Pedidos de personagem nos comentários do Born in Lore (2 753 comentários, 14 vídeos): Ghost 87 (feito), Doom 82 (feito), Marston 71 (feito), Niko 70, Leon 70, Franklin 52, Jin Sakai 32-42, Dante 41, Joel 40, Jason (GTA 6) 40, Trevor 39, Michael 30, Hollow Knight 29, Price 29, Gordon Freeman 24.
+Concorrência por personagem (imitadores, 90 dias; top de views): Niko 14 / 55 mil (Birth Quest, 566 inscritos); Leon 23 / 9 mil; Franklin 17 / 146 mil (Everlived, 791 inscritos, criado 27/10) e 65 mil (Oopzay, 361); Jin Sakai 22 / 367; Dante 9 / 2 mil; Trevor 14 / 90 mil (Age Of Canon, 496) e 36 mil; Michael 4 / 1,2 mil; Hollow Knight 4 / 558; Price 16 / 7 mil; Freeman 1 / 89. Born in Lore ainda não fez nenhum destes.
+Leitura: só os protagonistas de GTA têm imitadores com 55-146 mil (canais de 361 a 791 inscritos, criados há 3 a 5 semanas, 6 a 25 dias de vida); os outros ficam abaixo de 10 mil mesmo com muitos pedidos. As cópias recentes vão a menos (ver "teacher's baby"). Michael De Santa: 4 imitadores e 1,2 mil no melhor (pouca prova de procura).
