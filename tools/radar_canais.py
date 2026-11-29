@@ -20,7 +20,9 @@ def mins(d):
     m = re.match(r'PT(?:(\d+)H)?(?:(\d+)M)?', d or ''); return (int(m.group(1) or 0) * 60 + int(m.group(2) or 0)) if m else 0
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--min-mediana', type=int, default=200000); ap.add_argument('--dry-run', action='store_true'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--min-mediana', type=int, default=200000); ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--queries', default='', help='consultas separadas por |'); a = ap.parse_args()
+    global QUERIES
+    if a.queries: QUERIES = [q.strip() for q in a.queries.split('|') if q.strip()]
     print(f'Estimativa: ~{len(QUERIES)*100 + 400} unidades (limite diário 10 000).')
     if a.dry_run: return
     if not K: sys.exit('Falta YOUTUBE_API_KEY')
