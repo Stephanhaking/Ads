@@ -19,3 +19,15 @@ Já feitas (nº de vídeos; melhor): ex (6; 724 mil), little sister (1,03 M), gr
 Livres na nossa pesquisa (0 vídeos): landlord, neighbor, coach, doctor, enemy.
 Ideias por verificar duplicados antes de usar: família (uncle, aunt, cousin, older brother, stepsister, stepdad, godmother, dad's best friend); escola (professor, tutor, school nurse, librarian, bus driver, lab partner, homeroom teacher); trabalho (intern, manager, CEO, coworker, assistant, barista, delivery driver, mechanic, lawyer); vida (babysitter, roommate, dentist, mailman, pastor, mayor, police chief, judge, favorite singer).
 Variantes do cenário (Real Aside, fora de "[pessoa]'s baby"): orphanage, stuck in the past when your mom was a kid, switched at birth, slept 100 years, richest baby, "understood everything".
+
+## Melhores canais do subnicho além de OTHERWISE, Real Aside e IFNation (API 29/11; vídeos reborn/baby/born com >= 2 dias; ⚠ amostra pequena)
+| Canal | Inscritos | Criado | Vídeos | Mediana | Melhor |
+|---|---|---|---|---|---|
+| Whiffle | 2,1 mil | 17/11/2026 | 4 | 82 mil | President's Baby 116 mil (também Mafia Boss 89 mil, Queen 73 mil) |
+| Ifora | 3,1 mil | 25/02/2025 | 2 | 154 mil | "Born With an Adult's Brain" 306 mil |
+| Little Loop | 757 | 11/2025 | 3 | 41 mil | Teacher's Baby 186 mil |
+| Ifable | 3,1 mil | 25/10/2026 | 4 | 29 mil | Born as Your Crush's Baby 179 mil |
+| Wild Card you | 600 | 28/10/2026 | 6 | 8,9 mil | Crush and You Reborn as Twins 105 mil |
+| What If Kai | 481 | 2019 | 8 | 7,9 mil | Bully's Baby 71 mil |
+Fora de "reborn" estrito: What IF Lab "Born With a Pet Dragon" 149 mil (2,8 mil inscritos); StewyVerse "Born with Infinite Strength" 114 mil; Suddenly You "Born With Infinite IQ" 51 mil; Blacksticks "Kidnapped as a Baby" 43 mil.
+CORREÇÃO (jogos): P1_Lore (1,75 mil inscritos) tem "What If You Were Born as Michael De Santa | GTA V" com 248 mil (9 vídeos de jogo, mediana 14,7 mil). A pesquisa anterior por personagem não o apanhou: "Michael 4 imitadores, melhor 1,2 mil" estava errado.
