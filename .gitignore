@@ -15,3 +15,6 @@ projects/*/audio/*.log
 projects/*/audio/voiceover_untrimmed.wav
 projects/shorts/b/
 projects/*/audio/chunks/
+projects/*/takes/frames/
+projects/*/takes/*.png
+projects/*/takes/voices_track.wav
