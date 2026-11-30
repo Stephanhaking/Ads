@@ -1,0 +1,166 @@
+{
+ "profile": "documentary",
+ "max": 0.8,
+ "to": 0.55,
+ "duration_before": 561.436,
+ "duration_after": 548.976,
+ "removed_s": 12.46,
+ "cuts": [
+  {
+   "at": 26.685,
+   "was": 0.87,
+   "kind": "pause"
+  },
+  {
+   "at": 31.985,
+   "was": 0.92,
+   "kind": "pause"
+  },
+  {
+   "at": 42.455,
+   "was": 0.81,
+   "kind": "pause"
+  },
+  {
+   "at": 127.305,
+   "was": 0.92,
+   "kind": "pause"
+  },
+  {
+   "at": 165.245,
+   "was": 0.92,
+   "kind": "pause"
+  },
+  {
+   "at": 223.035,
+   "was": 0.85,
+   "kind": "pause"
+  },
+  {
+   "at": 231.015,
+   "was": 1.21,
+   "kind": "pause"
+  },
+  {
+   "at": 233.915,
+   "was": 1.24,
+   "kind": "pause"
+  },
+  {
+   "at": 243.635,
+   "was": 1.13,
+   "kind": "pause"
+  },
+  {
+   "at": 246.905,
+   "was": 0.81,
+   "kind": "pause"
+  },
+  {
+   "at": 251.195,
+   "was": 1.38,
+   "kind": "pause"
+  },
+  {
+   "at": 260.675,
+   "was": 0.9,
+   "kind": "pause"
+  },
+  {
+   "at": 266.515,
+   "was": 0.83,
+   "kind": "pause"
+  },
+  {
+   "at": 303.145,
+   "was": 1.0,
+   "kind": "pause"
+  },
+  {
+   "at": 314.535,
+   "was": 0.81,
+   "kind": "pause"
+  },
+  {
+   "at": 342.385,
+   "was": 0.83,
+   "kind": "pause"
+  },
+  {
+   "at": 363.685,
+   "was": 1.01,
+   "kind": "pause"
+  },
+  {
+   "at": 378.835,
+   "was": 0.81,
+   "kind": "pause"
+  },
+  {
+   "at": 381.995,
+   "was": 1.1,
+   "kind": "pause"
+  },
+  {
+   "at": 385.225,
+   "was": 0.91,
+   "kind": "pause"
+  },
+  {
+   "at": 420.265,
+   "was": 0.83,
+   "kind": "pause"
+  },
+  {
+   "at": 427.265,
+   "was": 0.94,
+   "kind": "pause"
+  },
+  {
+   "at": 433.855,
+   "was": 1.13,
+   "kind": "pause"
+  },
+  {
+   "at": 439.225,
+   "was": 0.89,
+   "kind": "pause"
+  },
+  {
+   "at": 441.925,
+   "was": 1.05,
+   "kind": "pause"
+  },
+  {
+   "at": 485.165,
+   "was": 0.94,
+   "kind": "pause"
+  },
+  {
+   "at": 489.575,
+   "was": 1.0,
+   "kind": "pause"
+  },
+  {
+   "at": 495.305,
+   "was": 0.89,
+   "kind": "pause"
+  },
+  {
+   "at": 498.005,
+   "was": 0.82,
+   "kind": "pause"
+  },
+  {
+   "at": 499.695,
+   "was": 0.85,
+   "kind": "pause"
+  },
+  {
+   "at": 501.675,
+   "was": 0.91,
+   "kind": "pause"
+  }
+ ],
+ "applied": true
+}
