@@ -8,7 +8,7 @@ import { OUT } from '../../ifsuperpower/src/style/lines.mjs';
 import * as SETS from './sets.mjs';
 import * as C from './cast.mjs';
 import { starLamp, stopwatch, clipboard, cake, balloons, flute, phone, flashlight, rocketDrawing, poster, whistle, blocks, umbrella, foam, hud, bubble } from './props.mjs';
-import { compose, camAt, alive, walkP, runP, P, f, clamp, lerp, sm, easeInOut, easeOut, rand, spring, blink, breath } from './base.mjs';
+import { setNow, compose, camAt, alive, walkP, runP, P, f, clamp, lerp, sm, easeInOut, easeOut, rand, spring, blink, breath } from './base.mjs';
 
 const has = (l, ...w) => w.some((x) => l.toLowerCase().includes(x.toLowerCase()));
 // chapter data: chip, age, grudge (or a stat), bubble (shown on the beat that contains `on`)
@@ -49,8 +49,8 @@ function toast(t) { const S = SETS.party(G), l = LINE, k = K;
   if (has(l, 'You wish', 'anyone but Derek')) return compose(S, camAt(2.6 + 0.2 * t / DUR, 880, 560), you('clench', P.rest, { blink: 1 }) + cakeL(1));
   if (has(l, 'blow out', 'smile with your teeth')) { const lit = has(l, 'blow') ? clamp(1 - (t - DUR * 0.5) / 0.4) : 1; return compose(S, cams(t, k, { z: 1.1, cx: 900, cy: 640 }, { z: 2.0, cx: 820, cy: 640 }), guests + you(t > DUR * 0.45 && has(l, 'blow') ? 'neutral' : 'grin', P.rest, has(l, 'blow') && t > DUR * 0.45 ? { mouth: 'o' } : {}) + cakeL(lit) + (lit < 1 ? `<path d="M 710 760 q 10 -40 -6 -80 q 20 30 12 80" stroke="#d8d0c8" stroke-width="6" fill="none" opacity="${f(1 - lit)}"/>` : '')); }
   if (has(l, 'whole room laughs')) return compose(S, camAt(1.0 + 0.08 * t / DUR, lerp(700, 1200, t / DUR), 600), guests + you('angry') + der('grin', P.clap(t)) + cakeL());
-  if (has(l, 'night-light', 'shaped like a star')) return compose(SETS.purpleRoom(G, 0.85), camAt(2.2 + 0.3 * t / DUR, 960, 590), starLamp(960, 760, 1.6, 1, G)) + words('A STAR NIGHT-LIGHT', 960, 200, 70, '#fff', 0.3, t);
   if (has(l, 'taps his glass', 'A toast')) return (() => { const D = figure(1460, 900, 0.82, alive(t, 2, 'smug', P.toast), C.DEREK22); return compose(S, cams(t, k, { z: 1.25, cx: 1300, cy: 600 }, { z: 2.4, cx: 1460, cy: 520 }), guests + you('angry') + D.svg + flute(D.hR[0], D.hR[1] + 4, 0.9) + cakeL()); })();
+  if (has(l, 'night-light', 'shaped like a star') && !has(l, 'toast')) return compose(SETS.purpleRoom(G, 0.85), camAt(2.2 + 0.3 * t / DUR, 960, 590), starLamp(960, 760, 1.6, 1, G)) + words('A STAR NIGHT-LIGHT', 960, 200, 70, '#fff', 0.3, t);
   if (has(l, 'valedictorian', 'job offer')) { const job = has(l, 'job'); return compose(S, camAt(1.3 + 0.08 * t / DUR, 1100, 560), fig(900, 900, 0.82, alive(t, 1, 'angry'), C.YOU22) + fig(1300, 900, 0.82, alive(t, 2, 'smug', job ? P.holdOut : P.cheer), C.DEREK22) + (job ? `<rect x="1180" y="640" width="200" height="120" fill="${M.paper.base}" stroke="${OUT}" stroke-width="4"/><text x="1280" y="695" text-anchor="middle" font-family="Liberation Mono" font-weight="bold" font-size="20" fill="#2e221c">JOB OFFER</text><text x="1280" y="730" text-anchor="middle" font-family="Liberation Mono" font-size="16" fill="#7a6a58">to: YOU</text>` : `<rect x="1180" y="300" width="240" height="60" rx="8" fill="#e8c86a" stroke="${OUT}" stroke-width="4"/><text x="1300" y="342" text-anchor="middle" font-family="Liberation Sans" font-weight="bold" font-size="30" fill="#2e221c">#1</text>`), { over: sepia }) + words(job ? 'HIS JOB. YOUR NAME.' : 'VALEDICTORIAN: DEREK', 960, 190, 64, '#fff', 0.2, t); }
   if (has(l, 'uninvited', 'Derek Cole')) { const x = lerp(1900, 1460, easeOut(t / 1.4)); return compose(S, camAt(1.1, 1200, 600), guests + you('shock') + cakeL() + fig(x, 900, 0.82, { ...walkP(t), ex: 'smug', blink: blink(t, 2) }, C.DEREK22), { front: t > 1 ? label(1000, 330, 'DEREK COLE', 1240, 360, x - 70, 470, clamp((t - 1) / 0.3)) : '' }); }
   if (has(l, 'Candles, balloons')) return compose(S, cams(t, k, { z: 1.0, cx: 960, cy: 600 }, { z: 2.4, cx: 710, cy: 760 }), guests + you('smile') + cakeL());
@@ -90,7 +90,7 @@ function stopwatchS(t) { const l = LINE, k = K;
   const brad = (ex, x = 1300) => fig(x, 905, 0.9, alive(t, 9, ex, has(l, 'yelling', 'lifestyle') ? P.cheer : P.hips), C.BRAD);
   const babies = [500, 820, 1140, 1460].map((x, i) => baby(x, 900, 0.5, { ex: i === 1 ? 'angry' : 'grin', blink: blink(t, 80 + i) }, i === 1 ? C.BABY : { swaddle: ['swaddle', 'gown', 'stripe', 'sweaterTeal'][i], hair: 'hairDark', hairStyle: 'tuft' }).svg).join('');
   if (has(l, 'Baby and Me', 'Brad', 'gym instructor')) return compose(S3, camAt(1.1 + 0.07 * t / DUR, 1100, 560), brad('grin'), { front: label(500, 300, 'BRAD · OLD GYM TEACHER', 860, 330, 1230, 430, clamp((t - 0.4) / 0.3)) });
-  if (has(l, 'mirror', 'Tummy time is a lifestyle', 'writes it down')) return compose(S3, has(l, 'writes') ? camAt(1.6, 760, 560) : camAt(2.2 + 0.2 * t / DUR, 1300, 480), brad('grin') + (has(l, 'writes') ? fig(700, 905, 0.85, alive(t, 2, 'focus', [[0.6, -2.0], [0.7, -2.1]]), C.DEREK) + `<rect x="650" y="600" width="90" height="110" rx="6" fill="${M.paper.base}" stroke="${OUT}" stroke-width="4"/>` : '')) + (has(l, 'lifestyle') ? words('"TUMMY TIME IS A LIFESTYLE!"', 960, 190, 64, '#fff', 0.2, t) : '');
+  if (has(l, 'mirror', 'Tummy time is a lifestyle', 'writes it down')) return compose(S3, has(l, 'writes') ? camAt(1.6, 760, 560) : camAt(2.2 + 0.2 * t / DUR, 1300, 480), brad('grin') + (has(l, 'writes') ? fig(700, 905, 0.85, alive(t, 2, 'focus', [[0.9, -1.5], [0.16, -0.3]]), C.DEREK) + `<rect x="650" y="600" width="90" height="110" rx="6" fill="${M.paper.base}" stroke="${OUT}" stroke-width="4"/>` : '')) + (has(l, 'lifestyle') ? words('"TUMMY TIME IS A LIFESTYLE!"', 960, 190, 64, '#fff', 0.2, t) : '');
   if (has(l, 'tummy time, furious', 'room full of babies', 'embarrassing')) return compose(S3, cams(t, k, { z: 1.05, cx: 980, cy: 640 }, { z: 2.4, cx: 820, cy: 760 }), babies);
   if (has(l, 'race', 'sign up')) return compose(S3, camAt(2.6 - 0.3 * t / DUR, 820, 760), babies) + words("YOU DIDN'T SIGN UP.", 960, 190, 70, '#fff', 0.4, t);
   return crib('angry'); }
@@ -118,7 +118,7 @@ function lampS(t) { const l = LINE, k = K;
   if (has(l, 'plugs it in')) return crib('neutral', fig(1700, 905, 0.85, alive(t, 2, 'smile', [[1.0, -1.2], [0.16, -0.3]]), C.DEREK) + lamp());
   if (has(l, 'heart stops', "It's your lamp", 'cracked left point', 'lost the night')) return compose(S, camAt(2.8 + 0.25 * t / DUR, 1520, 790), lamp(1520, 900, 1.0), { front: has(l, 'cracked') ? label(1000, 560, 'CRACKED LEFT POINT', 1300, 600, 1470, 760, clamp((t - 0.3) / 0.3)) : '' }) + (has(l, "It's your lamp") ? bubble(240, 240, 620, 170, 760, 520, "THAT'S MINE.", 0.3, t) : '');
   if (has(l, 'Why does')) return crib('shock', lamp() + fig(1750, 905, 0.85, alive(t, 2, 'neutral'), C.DEREK), camAt(1.5, 1300, 640)) + words('WHY DOES HE HAVE IT?', 960, 190, 70, '#fff', 0.2, t);
-  if (has(l, 'sits on the floor', 'golden glow', 'mumbles', 'say sorry', 'never found')) return crib('neutral', lamp() + fig(1700, 1010, 0.85, { ...alive(t, 2, 'worried', [[0.6, -1.9], [0.6, -1.9]]), crouch: 1 }, C.DEREK), cams(t, k, { z: 1.4, cx: 1450, cy: 700 }, { z: 2.4, cx: 1640, cy: 640 })) + (has(l, 'sorry', 'never found') ? words('"I NEVER FOUND THEM."', 960, 190, 60, '#fff', 0.2, t) : '');
+  if (has(l, 'sits on the floor', 'golden glow', 'mumbles', 'say sorry', 'never found')) return crib('neutral', lamp() + fig(1700, 1010, 0.85, { ...alive(t, 2, 'worried', [[0.45, -0.25], [0.45, -0.25]]), crouch: 1 }, C.DEREK), cams(t, k, { z: 1.4, cx: 1450, cy: 700 }, { z: 2.4, cx: 1640, cy: 640 })) + (has(l, 'sorry', 'never found') ? words('"I NEVER FOUND THEM."', 960, 190, 60, '#fff', 0.2, t) : '');
   if (has(l, 'thinks you', "You're not", 'detective', 'first clue')) return crib('focus', lamp(), camAt(2.7 + 0.2 * t / DUR, 960, 700)) + (has(l, 'clue') ? words('CLUE #1', 1450, 250, 100, M.lampStar.base, 0.3, t) : '');
   if (has(l, 'morning', 'Do you like it', 'holds up the lamp')) { const D = figure(1640, 905, 0.85, alive(t, 2, 'smile', [[1.5, -1.0], [0.16, -0.3]]), C.DEREK); return compose(S, cams(t, k, { z: 1.3, cx: 1300, cy: 600 }, { z: 2.0, cx: 1350, cy: 560 }), tod(960, 960, 0.85, 'neutral', P.rest, t) + D.svg + starLamp(D.hL[0], D.hL[1] + 60, 0.6, 0.4, G), { front: S.cotFront }); }
   if (has(l, 'choice', 'Cry, or smile', 'both', 'medal')) return crib(has(l, 'both', 'medal') ? 'grin' : 'worried', has(l, 'medal') ? fig(1650, 905, 0.85, alive(t, 2, 'grin', P.cheer), C.DEREK) : '', camAt(2.4, 960, 700)) + (has(l, 'both') ? `<path d="M 905 640 q -6 20 0 30 q 6 -10 0 -30" fill="#a8d8f0" stroke="${OUT}" stroke-width="2"/>` : '');
@@ -143,7 +143,7 @@ function coach(t) { const l = LINE, k = K, night = has(l, 'That night', 'hallway
 // ---------- VI · The Posters ----------
 function posters(t) { const l = LINE, k = K;
   if (has(l, 'in the car', 'parks', 'engine', 'every Saturday', 'with your eyes', "He doesn't, yet")) { const S = SETS.carNight(G); return compose(S, cams(t, k, { z: 1.1, cx: 960, cy: 620 }, { z: 1.8, cx: has(l, 'eyes') ? 1350 : 700, cy: 560 }), fig(700, 1260, 1.25, alive(t, 2, has(l, 'Saturday') ? 'worried' : 'neutral', [[0.8, -1.4], [0.8, -1.4]]), C.DEREK) + fig(1350, 1250, 1.2, alive(t, 62, 'focus', P.rest), C.KID)) + (has(l, 'Saturday') ? words('"EVERY SATURDAY. FOR YEARS."', 960, 180, 60, '#fff', 0.2, t) : ''); }
-  const S = SETS.park(G, 0), pri = (ex, arms = [[0.7, -2.1], [0.7, -2.1]]) => fig(900, 905, 0.82, { ...alive(t, 12, ex, arms), crouch: 0.9 }, C.PRIYA);
+  const S = SETS.park(G, 0), pri = (ex, arms = [[0.45, -0.25], [0.45, -0.25]]) => fig(900, 905, 0.82, { ...alive(t, 12, ex, arms), crouch: 0.9 }, C.PRIYA);
   const stack = `<rect x="850" y="740" width="110" height="80" fill="${M.paper.base}" stroke="${OUT}" stroke-width="4"/><text x="905" y="790" text-anchor="middle" font-family="Liberation Sans" font-weight="bold" font-size="18" fill="${M.sign.base}">MISSING</text>`;
   if (has(l, 'At five', 'at the park', 'when you see it')) return compose(S, cams(t, k, { z: 1.0, cx: 960, cy: 600 }, { z: 1.8, cx: 1400, cy: 640 }), fig(1600, 905, 0.85, alive(t, 2, 'smile'), C.DEREK) + kid(1400, 905, 0.9, 'neutral', P.rest, t));
   if (has(l, 'faded poster', 'MISSING', 'Your old face', 'old name', 'know by heart')) return compose(S, camAt(3.6 + 0.3 * t / DUR, 1180, 540), '') + (has(l, 'heart') ? words('555-0142', 1450, 300, 90, '#fff', 0.2, t) : '');
@@ -169,13 +169,13 @@ function race(t) { const l = LINE, k = K;
   if (has(l, 'finish line last', 'together, laughing')) { const x = lerp(1000, 1560, t / DUR); return compose(S, camAt(1.3, x, 700), fig(x, 960, 0.82, { ...walkP(t, 7), ex: 'grin' }, C.KID) + fig(x - 150, 960, 0.8, { ...walkP(t + 0.4, 7), ex: 'grin' }, C.THEO)); }
   if (has(l, 'expected to be furious', 'both lives', 'how to win')) return compose(S, camAt(2.5, 1300, 600), fig(1300, 960, 0.85, alive(t, 62, 'worried'), C.KID));
   if (has(l, 'first person standing', 'clapping so hard', 'hold his arm')) return compose(S, cams(t, k, { z: 1.9, cx: 480, cy: 480 }, { z: 2.6, cx: 400, cy: 440 }), crowd) + bubble(1150, 250, 560, 170, 700, 420, 'YOUR TURN.', 0.4, t);
-  if (has(l, 'hug Theo', 'mom thanks', 'swallows')) return compose(S, camAt(1.6, 1200, 640), fig(1100, 960, 0.85, alive(t, 62, 'grin', P.cradle), C.KID) + fig(1260, 960, 0.8, alive(t, 63, 'grin', P.cradle), C.THEO) + fig(1550, 960, 0.85, alive(t, 64, 'smile', P.holdOut), C.THEO_MOM));
+  if (has(l, 'hug Theo', 'mom thanks', 'swallows')) return compose(S, camAt(1.6, 1200, 640), fig(1100, 960, 0.85, alive(t, 62, 'grin', [[1.0, -0.6], [1.0, -0.6]]), C.KID) + fig(1260, 960, 0.8, alive(t, 63, 'grin', [[1.0, -0.6], [1.0, -0.6]]), C.THEO) + fig(1550, 960, 0.85, alive(t, 64, 'smile', P.holdOut), C.THEO_MOM));
   return compose(S, cams(t, k, { z: 1.1, cx: 960, cy: 640 }, { z: 2.0, cx: 900, cy: 600 }), fig(900, 960, 0.85, alive(t, 62, 'focus', P.hips), C.KID) + fig(1200, 960, 0.8, alive(t, 63, 'smile'), C.THEO)) + (K === 0 ? '' : ''); }
 
 // ---------- VIII · The Bench & IX · Second Life ----------
 function benchSet(rainy) { return SETS.park(G, rainy); }
 function bench(t) { const l = LINE, k = K, S = benchSet(1);
-  const pri = (ex, arms = [[0.7, -2.1], [0.7, -2.1]]) => fig(900, 905, 0.82, { ...alive(t, 12, ex, arms), crouch: 0.9 }, C.PRIYA_RAIN);
+  const pri = (ex, arms = [[0.45, -0.25], [0.45, -0.25]]) => fig(900, 905, 0.82, { ...alive(t, 12, ex, arms), crouch: 0.9 }, C.PRIYA_RAIN);
   const der = (ex, arms = P.rest, x = 1080, sit = 1) => fig(x, 905, 0.85, { ...alive(t, 2, ex, arms), crouch: sit }, C.DEREK);
   const rainL = S.rain(G);
   const lampIn = (x, y, s, on) => starLamp(x, y, s, on, G);
@@ -199,7 +199,7 @@ function second(t) { const l = LINE, k = K;
     const end = has(l, 'Would you', 'Tell me', 'next life', 'reborn as');
     return compose(S, has(l, 'close your eyes', 'what to wish', '"Stay."') ? camAt(2.3, 1030, 640) : cams(t, k, { z: 1.0, cx: 1000, cy: 600 }, { z: 1.8, cx: 1060, cy: 680 }), group) + (has(l, '"Stay."') ? bubble(380, 240, 460, 170, 820, 470, 'STAY.', 0.2, t) : '') + (end ? `<rect width="1920" height="1080" fill="#1a1210" opacity="${f(0.45 * clamp(t / 0.8))}"/>` + words(has(l, 'Would you') ? 'WOULD YOU FORGIVE THEM?' : 'WHO NEXT? ↓', 960, 520, 96, '#fff', 0.3, t, 0) : ''); }
   const S = benchSet(1), rainL = S.rain(G);
-  if (has(l, 'hug so tight', "doesn't say anything")) { const Pr = figure(1000, 905, 0.85, { ...alive(t, 12, 'worried', [[0.6, -2.4], [0.6, -2.4]]), crouch: 1 }, C.PRIYA_RAIN); return compose(S, cams(t, k, { z: 1.6, cx: 1000, cy: 620 }, { z: 2.3, cx: 1000, cy: 580 }), kid(1000, 905, 0.9, 'smile', [[0.7, -2.0], [0.7, -2.0]], t) + Pr.svg) + rainL; }
+  if (has(l, 'hug so tight', "doesn't say anything")) { const Pr = figure(1000, 905, 0.85, { ...alive(t, 12, 'worried', [[1.0, -0.6], [1.0, -0.6]]), crouch: 1 }, C.PRIYA_RAIN); return compose(S, cams(t, k, { z: 1.6, cx: 1000, cy: 620 }, { z: 2.3, cx: 1000, cy: 580 }), kid(1000, 905, 0.9, 'smile', [[1.0, -0.6], [1.0, -0.6]], t) + Pr.svg) + rainL; }
   if (has(l, 'Is it really you', 'You nod', 'laughs and cries', 'What do I call you')) return compose(S, camAt(2.4, 950, 560), fig(950, 905, 0.85, { ...alive(t, 12, has(l, 'laughs') ? 'grin' : 'worried', P.holdOut), crouch: 1 }, C.PRIYA_RAIN) + kid(1200, 905, 0.9, has(l, 'nod') ? 'smile' : 'neutral', P.rest, t, { headLag: [0, has(l, 'nod') ? Math.abs(Math.sin(t * 8)) * 8 : 0] })) + rainL;
   if (has(l, 'Captain', 'Same as always')) return compose(S, camAt(2.8, 1200, 560), kid(1200, 905, 0.9, 'grin', P.rest, t)) + rainL + words('"CAPTAIN."', 960, 200, 100, '#fff', 0.3, t);
   if (has(l, 'a step away', 'hands open', 'eyes red', 'forgiveness', 'just waits')) return compose(S, cams(t, k, { z: 1.5, cx: 1400, cy: 600 }, { z: 2.4, cx: 1500, cy: 480 }), fig(1500, 905, 0.85, alive(t, 2, 'worried', [[0.5, -0.4], [0.5, -0.4]]), C.DEREK) + kid(1150, 905, 0.9, 'neutral', P.rest, t)) + rainL;
@@ -209,7 +209,7 @@ function second(t) { const l = LINE, k = K;
 
 const SECS = { toast, notyou, stopwatch: stopwatchS, plans, lamp: lampS, coach, posters, race, bench, second };
 // draw one beat. info: { sec, line, k, n, dur, start, first } ; t local seconds; g global
-export function drawShot(info, t, g) { LINE = info.line; K = info.k; N = info.n; DUR = info.dur; G = g;
+export function drawShot(info, t, g) { setNow(g); LINE = info.line; K = info.k; N = info.n; DUR = info.dur; G = g;
   const ch = CH[info.sec];
   let v = SECS[info.sec](t);
   // HUD: grudge counts down on the line that announces it (animated), else steady
