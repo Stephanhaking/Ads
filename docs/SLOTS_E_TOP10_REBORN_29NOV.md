@@ -34,3 +34,17 @@ CORREÇÃO (jogos): P1_Lore (1,75 mil inscritos) tem "What If You Were Born as M
 
 ## Duplicados "Enemy" (API 30/11 07:40 UTC; quota renovada)
 Já existe "What If You Were Reborn as Your Worst Enemy's Baby" (HUMAN POWER, 25/11, 2 384 views: não é hit) e "…Enemy's Grandson" (Ifnano, 20/11, 267 views). O título exato existe mas sem incumbente forte. Alternativa que segue o hit "Biggest Hater's Baby" (505 mil): "Your Biggest Enemy's Baby".
+
+## Canais do subnicho reborn/baby (links, API 30/11)
+| Canal | Inscritos | Vídeos | Criado | Link |
+|---|---|---|---|---|
+| IFNation | 29,9 mil | 47 | 2015 | https://www.youtube.com/@ifnation-f4z |
+| Real Aside | 8,8 mil | 23 | 04/11/2026 | https://www.youtube.com/@realaside |
+| OTHERWISE | 5,9 mil | 18 | 18/10/2026 | https://www.youtube.com/@otherwisetale-b5x |
+| Ifora | 3,2 mil | 19 | 25/02/2025 | https://www.youtube.com/@ifora-verse |
+| Ifable | 3,1 mil | 77 | 25/10/2026 | https://www.youtube.com/@ifablestories |
+| Whiffle | 2,2 mil | 15 | 17/11/2026 | https://www.youtube.com/@whatifwhiffle |
+| Little Loop | 789 | 6 | 03/11/2025 | https://www.youtube.com/@littleloop.animation |
+| Wild Card you | 598 | 32 | 28/10/2026 | https://www.youtube.com/@wildcardyou |
+| What If Kai | 485 | 17 | 2019 | https://www.youtube.com/@whatifkaitv |
+| HUMAN POWER | 399 | 15 | 29/10/2026 | https://www.youtube.com/@humanpowerwhatif |
