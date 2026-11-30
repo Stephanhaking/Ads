@@ -31,3 +31,6 @@ Variantes do cenário (Real Aside, fora de "[pessoa]'s baby"): orphanage, stuck 
 | What If Kai | 481 | 2019 | 8 | 7,9 mil | Bully's Baby 71 mil |
 Fora de "reborn" estrito: What IF Lab "Born With a Pet Dragon" 149 mil (2,8 mil inscritos); StewyVerse "Born with Infinite Strength" 114 mil; Suddenly You "Born With Infinite IQ" 51 mil; Blacksticks "Kidnapped as a Baby" 43 mil.
 CORREÇÃO (jogos): P1_Lore (1,75 mil inscritos) tem "What If You Were Born as Michael De Santa | GTA V" com 248 mil (9 vídeos de jogo, mediana 14,7 mil). A pesquisa anterior por personagem não o apanhou: "Michael 4 imitadores, melhor 1,2 mil" estava errado.
+
+## Duplicados "Enemy" (API 30/11 07:40 UTC; quota renovada)
+Já existe "What If You Were Reborn as Your Worst Enemy's Baby" (HUMAN POWER, 25/11, 2 384 views: não é hit) e "…Enemy's Grandson" (Ifnano, 20/11, 267 views). O título exato existe mas sem incumbente forte. Alternativa que segue o hit "Biggest Hater's Baby" (505 mil): "Your Biggest Enemy's Baby".
