@@ -1,0 +1,10 @@
+import { makeRenderer } from '../ifsuperpower/src/core.mjs';
+import { figure, baby } from '../ifsuperpower/src/characters/figure.mjs';
+import { layer, useCam } from '../ifsuperpower/src/lib/components.mjs';
+import * as C from './src/cast.mjs';
+const R = await makeRenderer(), out = process.argv[2];
+const html = R.frameSVG(() => { const cam = useCam({ z: 1, cx: 960, cy: 540, ax: 960, ay: 540 }), st = (ex) => ({ arms: [[0.16, -0.3], [0.16, -0.3]], ex });
+  const row1 = [['YOU22', 'neutral'], ['DEREK22', 'smug'], ['DEREK', 'smile'], ['MAYA', 'smile'], ['PRIYA', 'worried'], ['OKAFOR', 'neutral'], ['LINDA', 'smug'], ['BRAD', 'grin'], ['COACH', 'angry']].map(([k, e], i) => figure(110 + i * 212, 620, 0.62, st(e), C[k]).svg).join('');
+  const row2 = figure(150, 1050, 0.62, st('smile'), C.THEO).svg + figure(380, 1050, 0.75, st('angry'), C.TODDLER).svg + figure(600, 1050, 0.62, st('shock'), C.KID).svg + baby(900, 1050, 0.7, { ex: 'angry' }, C.BABY).svg + figure(1150, 1050, 0.62, st('smile'), C.THEO_MOM).svg + figure(1400, 1050, 0.62, st('neutral'), C.PRIYA_RAIN).svg + figure(1650, 1050, 0.62, st('smile'), C.MAYA_GOWN).svg;
+  return `<rect width="1920" height="1080" fill="#cbbfae"/>` + layer(1, row1 + row2, cam); }, [0]);
+await R.shot(html, out); await R.close();

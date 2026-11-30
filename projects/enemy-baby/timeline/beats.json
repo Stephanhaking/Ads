@@ -1,0 +1,1594 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "speechStart": 0.0,
+  "speechEnd": 1.6,
+  "text": "It's your twenty-second birthday.",
+  "end": 2.5
+ },
+ {
+  "i": 1,
+  "start": 2.5,
+  "speechStart": 2.62,
+  "speechEnd": 4.74,
+  "text": "Candles, balloons, forty friends,",
+  "end": 5.26
+ },
+ {
+  "i": 2,
+  "start": 5.26,
+  "speechStart": 5.38,
+  "speechEnd": 8.74,
+  "text": "and one uninvited guest: Derek Cole.",
+  "end": 9.58
+ },
+ {
+  "i": 3,
+  "start": 9.58,
+  "speechStart": 9.7,
+  "speechEnd": 11.12,
+  "text": "Derek beat you for valedictorian.",
+  "end": 11.68
+ },
+ {
+  "i": 4,
+  "start": 11.68,
+  "speechStart": 11.8,
+  "speechEnd": 14.2,
+  "text": "Derek took the job offer with your name on it.",
+  "end": 14.48
+ },
+ {
+  "i": 5,
+  "start": 14.48,
+  "speechStart": 14.6,
+  "speechEnd": 16.54,
+  "text": "And now Derek taps his glass",
+  "end": 16.42
+ },
+ {
+  "i": 6,
+  "start": 16.42,
+  "speechStart": 16.54,
+  "speechEnd": 18.94,
+  "text": "and says, \"A toast to our birthday star,",
+  "end": 18.82
+ },
+ {
+  "i": 7,
+  "start": 18.82,
+  "speechStart": 18.94,
+  "speechEnd": 22.04,
+  "text": "who still sleeps with a night-light shaped like a star.\"",
+  "end": 22.72
+ },
+ {
+  "i": 8,
+  "start": 22.72,
+  "speechStart": 22.84,
+  "speechEnd": 23.74,
+  "text": "The whole room laughs.",
+  "end": 24.68
+ },
+ {
+  "i": 9,
+  "start": 24.68,
+  "speechStart": 24.8,
+  "speechEnd": 27.34,
+  "text": "You smile with your teeth and blow out the candles.",
+  "end": 27.22
+ },
+ {
+  "i": 10,
+  "start": 27.22,
+  "speechStart": 27.34,
+  "speechEnd": 30.12,
+  "text": "You wish, with everything you've got:",
+  "end": 31.04
+ },
+ {
+  "i": 11,
+  "start": 31.04,
+  "speechStart": 31.16,
+  "speechEnd": 34.48,
+  "text": "anyone but Derek, forever. One bright flash.",
+  "end": 35.52
+ },
+ {
+  "i": 12,
+  "start": 35.52,
+  "speechStart": 35.64,
+  "speechEnd": 38.32,
+  "text": "You open your eyes, and the ceiling is gigantic.",
+  "end": 39.0
+ },
+ {
+  "i": 13,
+  "start": 39.0,
+  "speechStart": 39.12,
+  "speechEnd": 40.04,
+  "text": "Your hands are tiny.",
+  "end": 40.9
+ },
+ {
+  "i": 14,
+  "start": 40.9,
+  "speechStart": 41.02,
+  "speechEnd": 44.54,
+  "text": "A man is leaning over you, grinning. Derek Cole.",
+  "end": 45.38
+ },
+ {
+  "i": 15,
+  "start": 45.38,
+  "speechStart": 45.5,
+  "speechEnd": 48.48,
+  "text": "Older beard, same smirk. \"Hi, little champ.",
+  "end": 48.98
+ },
+ {
+  "i": 16,
+  "start": 48.98,
+  "speechStart": 49.1,
+  "speechEnd": 49.7,
+  "text": "I'm your dad.\"",
+  "end": 50.42
+ },
+ {
+  "i": 17,
+  "start": 50.42,
+  "speechStart": 50.54,
+  "speechEnd": 54.17,
+  "text": "You try to say, \"Absolutely not.\" It comes out as \"Waaah!\"",
+  "end": 54.0
+ },
+ {
+  "i": 18,
+  "start": 54.0,
+  "speechStart": 54.12,
+  "speechEnd": 56.62,
+  "text": "Behind him,",
+  "end": 56.5
+ },
+ {
+  "i": 19,
+  "start": 56.5,
+  "speechStart": 56.62,
+  "speechEnd": 58.6,
+  "text": "a woman named Maya cries",
+  "end": 58.48
+ },
+ {
+  "i": 20,
+  "start": 58.48,
+  "speechStart": 58.6,
+  "speechEnd": 60.5,
+  "text": "happy tears into a hospital gown.",
+  "end": 60.38
+ },
+ {
+  "i": 21,
+  "start": 60.38,
+  "speechStart": 60.5,
+  "speechEnd": 62.06,
+  "text": "She's your new mom,",
+  "end": 61.94
+ },
+ {
+  "i": 22,
+  "start": 61.94,
+  "speechStart": 62.06,
+  "speechEnd": 64.92,
+  "text": "and she's lovely, which makes it worse.",
+  "end": 65.56
+ },
+ {
+  "i": 23,
+  "start": 65.56,
+  "speechStart": 65.68,
+  "speechEnd": 67.16,
+  "text": "The nurse hands you to Derek.",
+  "end": 67.04
+ },
+ {
+  "i": 24,
+  "start": 67.04,
+  "speechStart": 67.16,
+  "speechEnd": 69.48,
+  "text": "You throw a punch. You miss.",
+  "end": 69.36
+ },
+ {
+  "i": 25,
+  "start": 69.36,
+  "speechStart": 69.48,
+  "speechEnd": 71.24,
+  "text": "You slap yourself in the eye.",
+  "end": 71.12
+ },
+ {
+  "i": 26,
+  "start": 71.12,
+  "speechStart": 71.24,
+  "speechEnd": 73.62,
+  "text": "He says, \"He's got a great arm.\"",
+  "end": 73.5
+ },
+ {
+  "i": 27,
+  "start": 73.5,
+  "speechStart": 73.62,
+  "speechEnd": 75.84,
+  "text": "You lie there, furious,",
+  "end": 75.72
+ },
+ {
+  "i": 28,
+  "start": 75.72,
+  "speechStart": 75.84,
+  "speechEnd": 78.58,
+  "text": "a twenty-two-year-old trapped inside a burrito.",
+  "end": 79.5
+ },
+ {
+  "i": 29,
+  "start": 79.5,
+  "speechStart": 79.62,
+  "speechEnd": 81.66,
+  "text": "And that's before you notice who else is in the room.",
+  "end": 82.14
+ },
+ {
+  "i": 30,
+  "start": 82.14,
+  "speechStart": 82.26,
+  "speechEnd": 85.06,
+  "text": "The nurse holding the clipboard is your old boss,",
+  "end": 85.46
+ },
+ {
+  "i": 31,
+  "start": 85.46,
+  "speechStart": 85.58,
+  "speechEnd": 86.38,
+  "text": "Linda from accounting.",
+  "end": 87.04
+ },
+ {
+  "i": 32,
+  "start": 87.04,
+  "speechStart": 87.16,
+  "speechEnd": 88.88,
+  "text": "She looks at your chart, then at you,",
+  "end": 89.0
+ },
+ {
+  "i": 33,
+  "start": 89.0,
+  "speechStart": 89.12,
+  "speechEnd": 91.74,
+  "text": "and says, \"This one's early. Typical.\"",
+  "end": 92.5
+ },
+ {
+  "i": 34,
+  "start": 92.5,
+  "speechStart": 92.62,
+  "speechEnd": 95.6,
+  "text": "She still gives you a performance review. Two stars.",
+  "end": 96.74
+ },
+ {
+  "i": 35,
+  "start": 96.74,
+  "speechStart": 96.86,
+  "speechEnd": 99.88,
+  "text": "Your first week teaches you three things. One:",
+  "end": 100.46
+ },
+ {
+  "i": 36,
+  "start": 100.46,
+  "speechStart": 100.58,
+  "speechEnd": 101.9,
+  "text": "Derek times everything.",
+  "end": 102.38
+ },
+ {
+  "i": 37,
+  "start": 102.38,
+  "speechStart": 102.5,
+  "speechEnd": 104.3,
+  "text": "Feedings, burps, naps.",
+  "end": 104.78
+ },
+ {
+  "i": 38,
+  "start": 104.78,
+  "speechStart": 104.9,
+  "speechEnd": 106.94,
+  "text": "He clicks an old silver stopwatch in",
+  "end": 106.82
+ },
+ {
+  "i": 39,
+  "start": 106.82,
+  "speechStart": 106.94,
+  "speechEnd": 109.94,
+  "text": "his pocket the way other people breathe. Two:",
+  "end": 110.24
+ },
+ {
+  "i": 40,
+  "start": 110.24,
+  "speechStart": 110.36,
+  "speechEnd": 113.72,
+  "text": "he cheers when you beat your record. \"Personal best, buddy!",
+  "end": 113.6
+ },
+ {
+  "i": 41,
+  "start": 113.6,
+  "speechStart": 113.72,
+  "speechEnd": 116.02,
+  "text": "Ninety minutes!\" Three:",
+  "end": 116.42
+ },
+ {
+  "i": 42,
+  "start": 116.42,
+  "speechStart": 116.54,
+  "speechEnd": 117.92,
+  "text": "your pediatrician is Dr.",
+  "end": 118.0
+ },
+ {
+  "i": 43,
+  "start": 118.0,
+  "speechStart": 118.12,
+  "speechEnd": 119.58,
+  "text": "Okafor, your old landlord.",
+  "end": 120.24
+ },
+ {
+  "i": 44,
+  "start": 120.24,
+  "speechStart": 120.36,
+  "speechEnd": 123.16,
+  "text": "He studies your chart, then looks at you over his glasses",
+  "end": 123.04
+ },
+ {
+  "i": 45,
+  "start": 123.04,
+  "speechStart": 123.16,
+  "speechEnd": 126.04,
+  "text": "and says, \"You still owe me for the bathroom door.\"",
+  "end": 126.68
+ },
+ {
+  "i": 46,
+  "start": 126.68,
+  "speechStart": 126.8,
+  "speechEnd": 127.7,
+  "text": "You scream.",
+  "end": 128.28
+ },
+ {
+  "i": 47,
+  "start": 128.28,
+  "speechStart": 128.4,
+  "speechEnd": 131.06,
+  "text": "Derek says, \"Ninety-one minutes!\" and clicks.",
+  "end": 131.66
+ },
+ {
+  "i": 48,
+  "start": 131.66,
+  "speechStart": 131.78,
+  "speechEnd": 134.68,
+  "text": "Then comes the worst part: a class called \"Baby",
+  "end": 134.56
+ },
+ {
+  "i": 49,
+  "start": 134.56,
+  "speechStart": 134.68,
+  "speechEnd": 137.42,
+  "text": "and Me,\" taught by your old gym instructor, Brad.",
+  "end": 138.02
+ },
+ {
+  "i": 50,
+  "start": 138.02,
+  "speechStart": 138.14,
+  "speechEnd": 141.5,
+  "text": "He stands in front of the mirror yelling, \"Tummy time is a lifestyle!\"",
+  "end": 142.08
+ },
+ {
+  "i": 51,
+  "start": 142.08,
+  "speechStart": 142.2,
+  "speechEnd": 143.34,
+  "text": "Derek writes it down.",
+  "end": 144.08
+ },
+ {
+  "i": 52,
+  "start": 144.08,
+  "speechStart": 144.2,
+  "speechEnd": 145.98,
+  "text": "You do tummy time, furious,",
+  "end": 146.26
+ },
+ {
+  "i": 53,
+  "start": 146.26,
+  "speechStart": 146.38,
+  "speechEnd": 149.4,
+  "text": "in a room full of babies who look so happy it's embarrassing.",
+  "end": 150.28
+ },
+ {
+  "i": 54,
+  "start": 150.28,
+  "speechStart": 150.4,
+  "speechEnd": 151.38,
+  "text": "Your new life is a race,",
+  "end": 151.66
+ },
+ {
+  "i": 55,
+  "start": 151.66,
+  "speechStart": 151.78,
+  "speechEnd": 154.22,
+  "text": "and you're the only one who didn't sign up.",
+  "end": 155.0
+ },
+ {
+  "i": 56,
+  "start": 155.0,
+  "speechStart": 155.12,
+  "speechEnd": 159.02,
+  "text": "At one, you decide to tell him who you are. Plan one:",
+  "end": 159.5
+ },
+ {
+  "i": 57,
+  "start": 159.5,
+  "speechStart": 159.62,
+  "speechEnd": 160.1,
+  "text": "crayons.",
+  "end": 160.6
+ },
+ {
+  "i": 58,
+  "start": 160.6,
+  "speechStart": 160.72,
+  "speechEnd": 162.5,
+  "text": "You draw the lopsided rocket you've drawn",
+  "end": 162.38
+ },
+ {
+  "i": 59,
+  "start": 162.38,
+  "speechStart": 162.5,
+  "speechEnd": 164.3,
+  "text": "on every notebook since third grade.",
+  "end": 165.32
+ },
+ {
+  "i": 60,
+  "start": 165.32,
+  "speechStart": 165.44,
+  "speechEnd": 167.16,
+  "text": "Derek looks at it, tilts his head,",
+  "end": 167.64
+ },
+ {
+  "i": 61,
+  "start": 167.64,
+  "speechStart": 167.76,
+  "speechEnd": 171.42,
+  "text": "and says, \"Is that a potato with legs?\" Plan two:",
+  "end": 171.8
+ },
+ {
+  "i": 62,
+  "start": 171.8,
+  "speechStart": 171.92,
+  "speechEnd": 174.4,
+  "text": "the secret knock, two long, one short.",
+  "end": 174.96
+ },
+ {
+  "i": 63,
+  "start": 174.96,
+  "speechStart": 175.08,
+  "speechEnd": 176.54,
+  "text": "You pound it on the crib bars.",
+  "end": 177.44
+ },
+ {
+  "i": 64,
+  "start": 177.44,
+  "speechStart": 177.56,
+  "speechEnd": 179.04,
+  "text": "Maya says, \"He's got rhythm.\"",
+  "end": 179.6
+ },
+ {
+  "i": 65,
+  "start": 179.6,
+  "speechStart": 179.72,
+  "speechEnd": 183.48,
+  "text": "You do not have rhythm. Plan three:",
+  "end": 183.36
+ },
+ {
+  "i": 66,
+  "start": 183.36,
+  "speechStart": 183.48,
+  "speechEnd": 184.9,
+  "text": "spelling your name in bath foam.",
+  "end": 185.48
+ },
+ {
+  "i": 67,
+  "start": 185.48,
+  "speechStart": 185.6,
+  "speechEnd": 188.28,
+  "text": "A wave of bubbles from Derek's elbow erases it",
+  "end": 188.16
+ },
+ {
+  "i": 68,
+  "start": 188.16,
+  "speechStart": 188.28,
+  "speechEnd": 191.0,
+  "text": "before he can read the \"Y.\"",
+  "end": 190.88
+ },
+ {
+  "i": 69,
+  "start": 190.88,
+  "speechStart": 191.0,
+  "speechEnd": 192.7,
+  "text": "Plan four: his phone.",
+  "end": 193.12
+ },
+ {
+  "i": 70,
+  "start": 193.12,
+  "speechStart": 193.24,
+  "speechEnd": 194.92,
+  "text": "You grab it, slap the screen,",
+  "end": 195.32
+ },
+ {
+  "i": 71,
+  "start": 195.32,
+  "speechStart": 195.44,
+  "speechEnd": 198.1,
+  "text": "and somehow call his mother for eleven minutes.",
+  "end": 198.6
+ },
+ {
+  "i": 72,
+  "start": 198.6,
+  "speechStart": 198.72,
+  "speechEnd": 201.48,
+  "text": "She tells Derek, \"Your baby is very talkative.\"",
+  "end": 202.08
+ },
+ {
+  "i": 73,
+  "start": 202.08,
+  "speechStart": 202.2,
+  "speechEnd": 203.6,
+  "text": "You are saying nothing at all.",
+  "end": 204.26
+ },
+ {
+  "i": 74,
+  "start": 204.26,
+  "speechStart": 204.38,
+  "speechEnd": 206.22,
+  "text": "You're soaked, covered in crayon,",
+  "end": 206.1
+ },
+ {
+  "i": 75,
+  "start": 206.1,
+  "speechStart": 206.22,
+  "speechEnd": 208.92,
+  "text": "and not a single person suspects a thing.",
+  "end": 209.52
+ },
+ {
+  "i": 76,
+  "start": 209.52,
+  "speechStart": 209.64,
+  "speechEnd": 212.82,
+  "text": "He towels you off, humming. He's terrible at it.",
+  "end": 213.52
+ },
+ {
+  "i": 77,
+  "start": 213.52,
+  "speechStart": 213.64,
+  "speechEnd": 215.9,
+  "text": "You catch yourself relaxing. Grudge:",
+  "end": 215.78
+ },
+ {
+  "i": 78,
+  "start": 215.78,
+  "speechStart": 215.9,
+  "speechEnd": 217.46,
+  "text": "eighty-two percent.",
+  "end": 217.34
+ },
+ {
+  "i": 79,
+  "start": 217.34,
+  "speechStart": 217.46,
+  "speechEnd": 218.72,
+  "text": "You blame the bubbles.",
+  "end": 219.58
+ },
+ {
+  "i": 80,
+  "start": 219.58,
+  "speechStart": 219.7,
+  "speechEnd": 221.6,
+  "text": "One night, the power cuts out.",
+  "end": 222.36
+ },
+ {
+  "i": 81,
+  "start": 222.36,
+  "speechStart": 222.48,
+  "speechEnd": 224.12,
+  "text": "Derek rushes in with a flashlight,",
+  "end": 224.42
+ },
+ {
+  "i": 82,
+  "start": 224.42,
+  "speechStart": 224.54,
+  "speechEnd": 227.82,
+  "text": "then a drawer, then a small plastic star lamp.",
+  "end": 228.44
+ },
+ {
+  "i": 83,
+  "start": 228.44,
+  "speechStart": 228.56,
+  "speechEnd": 231.62,
+  "text": "He plugs it in beside your crib. Your heart stops.",
+  "end": 235.5
+ },
+ {
+  "i": 84,
+  "start": 235.5,
+  "speechStart": 235.62,
+  "speechEnd": 236.237,
+  "text": "It's your lamp. The one with the cracked left point.",
+  "end": 236.117
+ },
+ {
+  "i": 85,
+  "start": 236.117,
+  "speechStart": 236.237,
+  "speechEnd": 238.08,
+  "text": "The one you lost the night of your birthday.",
+  "end": 238.62
+ },
+ {
+  "i": 86,
+  "start": 238.62,
+  "speechStart": 238.74,
+  "speechEnd": 240.34,
+  "text": "Why does Derek Cole have your lamp?",
+  "end": 240.98
+ },
+ {
+  "i": 87,
+  "start": 240.98,
+  "speechStart": 241.1,
+  "speechEnd": 243.6,
+  "text": "He sits on the floor beside the crib in the golden glow",
+  "end": 243.48
+ },
+ {
+  "i": 88,
+  "start": 243.48,
+  "speechStart": 243.6,
+  "speechEnd": 247.86,
+  "text": "and mumbles, \"I took it by accident. I wanted to say sorry.",
+  "end": 248.7
+ },
+ {
+  "i": 89,
+  "start": 248.7,
+  "speechStart": 248.82,
+  "speechEnd": 252.56,
+  "text": "I never found them.\" He thinks you're asleep. You're not.",
+  "end": 253.1
+ },
+ {
+  "i": 90,
+  "start": 253.1,
+  "speechStart": 253.22,
+  "speechEnd": 254.56,
+  "text": "You're a very small detective,",
+  "end": 254.44
+ },
+ {
+  "i": 91,
+  "start": 254.44,
+  "speechStart": 254.56,
+  "speechEnd": 256.74,
+  "text": "and you just found the first clue.",
+  "end": 257.26
+ },
+ {
+  "i": 92,
+  "start": 257.26,
+  "speechStart": 257.38,
+  "speechEnd": 258.94,
+  "text": "In the morning, Derek tests it.",
+  "end": 259.3
+ },
+ {
+  "i": 93,
+  "start": 259.3,
+  "speechStart": 259.42,
+  "speechEnd": 262.52,
+  "text": "He holds up the lamp in front of you and asks, \"Do you like it?\"",
+  "end": 262.98
+ },
+ {
+  "i": 94,
+  "start": 262.98,
+  "speechStart": 263.1,
+  "speechEnd": 263.76,
+  "text": "You have a choice.",
+  "end": 264.34
+ },
+ {
+  "i": 95,
+  "start": 264.34,
+  "speechStart": 264.46,
+  "speechEnd": 266.88,
+  "text": "Cry, or smile. You do both.",
+  "end": 267.32
+ },
+ {
+  "i": 96,
+  "start": 267.32,
+  "speechStart": 267.44,
+  "speechEnd": 269.02,
+  "text": "You cry and smile at the same time,",
+  "end": 269.3
+ },
+ {
+  "i": 97,
+  "start": 269.3,
+  "speechStart": 269.42,
+  "speechEnd": 272.6,
+  "text": "and he looks as if you just handed him a medal. Grudge:",
+  "end": 272.48
+ },
+ {
+  "i": 98,
+  "start": 272.48,
+  "speechStart": 272.6,
+  "speechEnd": 274.6,
+  "text": "seventy percent.",
+  "end": 274.48
+ },
+ {
+  "i": 99,
+  "start": 274.48,
+  "speechStart": 274.6,
+  "speechEnd": 276.78,
+  "text": "At three, you meet Derek's father,",
+  "end": 277.2
+ },
+ {
+  "i": 100,
+  "start": 277.2,
+  "speechStart": 277.32,
+  "speechEnd": 278.54,
+  "text": "and everything makes sense.",
+  "end": 279.32
+ },
+ {
+  "i": 101,
+  "start": 279.32,
+  "speechStart": 279.44,
+  "speechEnd": 281.36,
+  "text": "Coach Cole arrives in a track suit.",
+  "end": 281.82
+ },
+ {
+  "i": 102,
+  "start": 281.82,
+  "speechStart": 281.94,
+  "speechEnd": 285.12,
+  "text": "He looks at the toddler stacking blocks and says, \"Slow.",
+  "end": 285.88
+ },
+ {
+  "i": 103,
+  "start": 285.88,
+  "speechStart": 286.0,
+  "speechEnd": 287.0,
+  "text": "Second is just the first loser.\"",
+  "end": 287.4
+ },
+ {
+  "i": 104,
+  "start": 287.4,
+  "speechStart": 287.52,
+  "speechEnd": 289.94,
+  "text": "You bite his whistle. He gasps.",
+  "end": 290.46
+ },
+ {
+  "i": 105,
+  "start": 290.46,
+  "speechStart": 290.58,
+  "speechEnd": 293.32,
+  "text": "You laugh, first time in months, a real one.",
+  "end": 294.12
+ },
+ {
+  "i": 106,
+  "start": 294.12,
+  "speechStart": 294.24,
+  "speechEnd": 297.8,
+  "text": "Derek's shoulders drop an inch. Maya doesn't even notice.",
+  "end": 298.42
+ },
+ {
+  "i": 107,
+  "start": 298.42,
+  "speechStart": 298.54,
+  "speechEnd": 300.62,
+  "text": "You do. You know that posture.",
+  "end": 301.14
+ },
+ {
+  "i": 108,
+  "start": 301.14,
+  "speechStart": 301.26,
+  "speechEnd": 303.2,
+  "text": "You've seen it across a graduation stage,",
+  "end": 303.42
+ },
+ {
+  "i": 109,
+  "start": 303.42,
+  "speechStart": 303.54,
+  "speechEnd": 305.6,
+  "text": "the day he beat you by one tenth of a point.",
+  "end": 306.22
+ },
+ {
+  "i": 110,
+  "start": 306.22,
+  "speechStart": 306.34,
+  "speechEnd": 309.28,
+  "text": "He was never competing with you. He was running from this.",
+  "end": 309.82
+ },
+ {
+  "i": 111,
+  "start": 309.82,
+  "speechStart": 309.94,
+  "speechEnd": 312.08,
+  "text": "That night Derek stands in the hallway,",
+  "end": 312.44
+ },
+ {
+  "i": 112,
+  "start": 312.44,
+  "speechStart": 312.56,
+  "speechEnd": 314.06,
+  "text": "the silver stopwatch in his hand.",
+  "end": 314.0
+ },
+ {
+  "i": 113,
+  "start": 314.0,
+  "speechStart": 314.12,
+  "speechEnd": 317.12,
+  "text": "He clicks it off. He puts it in a drawer.",
+  "end": 318.14
+ },
+ {
+  "i": 114,
+  "start": 318.14,
+  "speechStart": 318.26,
+  "speechEnd": 322.98,
+  "text": "\"Nobody's timing you in this house,\" he whispers. Grudge:",
+  "end": 322.86
+ },
+ {
+  "i": 115,
+  "start": 322.86,
+  "speechStart": 322.98,
+  "speechEnd": 324.0,
+  "text": "fifty-five percent.",
+  "end": 323.88
+ },
+ {
+  "i": 116,
+  "start": 323.88,
+  "speechStart": 324.0,
+  "speechEnd": 327.04,
+  "text": "At five, you're at the park, when you see it.",
+  "end": 327.34
+ },
+ {
+  "i": 117,
+  "start": 327.34,
+  "speechStart": 327.46,
+  "speechEnd": 330.24,
+  "text": "A faded poster on a lamp post: MISSING.",
+  "end": 330.86
+ },
+ {
+  "i": 118,
+  "start": 330.86,
+  "speechStart": 330.98,
+  "speechEnd": 332.8,
+  "text": "Your old face. Your old name.",
+  "end": 333.28
+ },
+ {
+  "i": 119,
+  "start": 333.28,
+  "speechStart": 333.4,
+  "speechEnd": 336.86,
+  "text": "A phone number you know by heart. And on the bench below,",
+  "end": 336.98
+ },
+ {
+  "i": 120,
+  "start": 336.98,
+  "speechStart": 337.1,
+  "speechEnd": 340.82,
+  "text": "holding a stack of new posters, your best friend. Priya.",
+  "end": 341.54
+ },
+ {
+  "i": 121,
+  "start": 341.54,
+  "speechStart": 341.66,
+  "speechEnd": 344.3,
+  "text": "Older. Tired. Still looking.",
+  "end": 344.92
+ },
+ {
+  "i": 122,
+  "start": 344.92,
+  "speechStart": 345.04,
+  "speechEnd": 347.4,
+  "text": "At the bottom, in tiny letters: \"REWARD:",
+  "end": 347.28
+ },
+ {
+  "i": 123,
+  "start": 347.28,
+  "speechStart": 347.4,
+  "speechEnd": 350.76,
+  "text": "all the pancakes you can eat.\" Priya wrote that.",
+  "end": 351.32
+ },
+ {
+  "i": 124,
+  "start": 351.32,
+  "speechStart": 351.44,
+  "speechEnd": 353.6,
+  "text": "She always said pancakes could solve anything.",
+  "end": 354.5
+ },
+ {
+  "i": 125,
+  "start": 354.5,
+  "speechStart": 354.62,
+  "speechEnd": 358.2,
+  "text": "Your whole chest goes hollow. You open your mouth. Out comes:",
+  "end": 358.08
+ },
+ {
+  "i": 126,
+  "start": 358.08,
+  "speechStart": 358.2,
+  "speechEnd": 360.38,
+  "text": "\"Pry!\" Priya turns.",
+  "end": 360.88
+ },
+ {
+  "i": 127,
+  "start": 360.88,
+  "speechStart": 361.0,
+  "speechEnd": 362.68,
+  "text": "For one second, she looks at you.",
+  "end": 363.22
+ },
+ {
+  "i": 128,
+  "start": 363.22,
+  "speechStart": 363.34,
+  "speechEnd": 366.12,
+  "text": "Then Derek scoops you up. \"Come on, champ. Ice cream.\"",
+  "end": 366.66
+ },
+ {
+  "i": 129,
+  "start": 366.66,
+  "speechStart": 366.78,
+  "speechEnd": 367.86,
+  "text": "You reach back toward her.",
+  "end": 368.18
+ },
+ {
+  "i": 130,
+  "start": 368.18,
+  "speechStart": 368.3,
+  "speechEnd": 371.32,
+  "text": "She smiles at the toddler, politely, and goes back to taping.",
+  "end": 371.82
+ },
+ {
+  "i": 131,
+  "start": 371.82,
+  "speechStart": 371.94,
+  "speechEnd": 374.3,
+  "text": "You've never wanted to scream so loud.",
+  "end": 375.42
+ },
+ {
+  "i": 132,
+  "start": 375.42,
+  "speechStart": 375.54,
+  "speechEnd": 378.44,
+  "text": "Derek notices who you were staring at. He says nothing.",
+  "end": 379.3
+ },
+ {
+  "i": 133,
+  "start": 379.3,
+  "speechStart": 379.42,
+  "speechEnd": 381.88,
+  "text": "That night, in the car, he's quiet for a long time.",
+  "end": 382.52
+ },
+ {
+  "i": 134,
+  "start": 382.52,
+  "speechStart": 382.64,
+  "speechEnd": 385.52,
+  "text": "He parks, turns the engine off, and says,",
+  "end": 385.4
+ },
+ {
+  "i": 135,
+  "start": 385.4,
+  "speechStart": 385.52,
+  "speechEnd": 386.56,
+  "text": "to nobody,",
+  "end": 386.96
+ },
+ {
+  "i": 136,
+  "start": 386.96,
+  "speechStart": 387.08,
+  "speechEnd": 389.52,
+  "text": "\"That bench has been there every Saturday for years.\"",
+  "end": 390.06
+ },
+ {
+  "i": 137,
+  "start": 390.06,
+  "speechStart": 390.18,
+  "speechEnd": 392.48,
+  "text": "You tell him, with your eyes, to ask her.",
+  "end": 392.36
+ },
+ {
+  "i": 138,
+  "start": 392.36,
+  "speechStart": 392.48,
+  "speechEnd": 395.16,
+  "text": "He doesn't, yet.",
+  "end": 395.04
+ },
+ {
+  "i": 139,
+  "start": 395.04,
+  "speechStart": 395.16,
+  "speechEnd": 398.5,
+  "text": "At seven, it's field day, and you're fast.",
+  "end": 398.72
+ },
+ {
+  "i": 140,
+  "start": 398.72,
+  "speechStart": 398.84,
+  "speechEnd": 399.7,
+  "text": "Faster than anyone.",
+  "end": 400.18
+ },
+ {
+  "i": 141,
+  "start": 400.18,
+  "speechStart": 400.3,
+  "speechEnd": 403.14,
+  "text": "For a kid who learned to run twice, it's almost unfair.",
+  "end": 404.26
+ },
+ {
+  "i": 142,
+  "start": 404.26,
+  "speechStart": 404.38,
+  "speechEnd": 408.2,
+  "text": "Derek is in the stands with the stopwatch in his pocket. He doesn't take it out.",
+  "end": 409.14
+ },
+ {
+  "i": 143,
+  "start": 409.14,
+  "speechStart": 409.26,
+  "speechEnd": 411.76,
+  "text": "Halfway through the race, a boy named Theo falls.",
+  "end": 412.4
+ },
+ {
+  "i": 144,
+  "start": 412.4,
+  "speechStart": 412.52,
+  "speechEnd": 416.1,
+  "text": "Everyone runs past him. You stop. You help him up.",
+  "end": 416.7
+ },
+ {
+  "i": 145,
+  "start": 416.7,
+  "speechStart": 416.82,
+  "speechEnd": 420.62,
+  "text": "You cross the finish line last, together, laughing.",
+  "end": 421.84
+ },
+ {
+  "i": 146,
+  "start": 421.84,
+  "speechStart": 421.96,
+  "speechEnd": 424.44,
+  "text": "You expected to be furious at yourself.",
+  "end": 424.32
+ },
+ {
+  "i": 147,
+  "start": 424.32,
+  "speechStart": 424.44,
+  "speechEnd": 426.32,
+  "text": "You've spent your whole life,",
+  "end": 426.54
+ },
+ {
+  "i": 148,
+  "start": 426.54,
+  "speechStart": 426.66,
+  "speechEnd": 429.76,
+  "text": "both lives, learning how to win. In the stands,",
+  "end": 430.44
+ },
+ {
+  "i": 149,
+  "start": 430.44,
+  "speechStart": 430.56,
+  "speechEnd": 432.02,
+  "text": "Derek is the first person standing.",
+  "end": 432.54
+ },
+ {
+  "i": 150,
+  "start": 432.54,
+  "speechStart": 432.66,
+  "speechEnd": 436.76,
+  "text": "He's clapping so hard Maya has to hold his arm. You hug Theo.",
+  "end": 437.26
+ },
+ {
+  "i": 151,
+  "start": 437.26,
+  "speechStart": 437.38,
+  "speechEnd": 438.2,
+  "text": "His mom thanks you.",
+  "end": 438.84
+ },
+ {
+  "i": 152,
+  "start": 438.84,
+  "speechStart": 438.96,
+  "speechEnd": 441.9,
+  "text": "Derek swallows something and doesn't say what.",
+  "end": 442.42
+ },
+ {
+  "i": 153,
+  "start": 442.42,
+  "speechStart": 442.54,
+  "speechEnd": 443.32,
+  "text": "That night he says,",
+  "end": 444.02
+ },
+ {
+  "i": 154,
+  "start": 444.02,
+  "speechStart": 444.14,
+  "speechEnd": 446.86,
+  "text": "\"I used to think losing was the worst thing that could happen.\"",
+  "end": 446.74
+ },
+ {
+  "i": 155,
+  "start": 446.74,
+  "speechStart": 446.86,
+  "speechEnd": 449.32,
+  "text": "\"And now?\" you ask, in your small voice.",
+  "end": 449.84
+ },
+ {
+  "i": 156,
+  "start": 449.84,
+  "speechStart": 449.96,
+  "speechEnd": 451.26,
+  "text": "\"Now I think it's the second worst.\"",
+  "end": 452.12
+ },
+ {
+  "i": 157,
+  "start": 452.12,
+  "speechStart": 452.24,
+  "speechEnd": 454.48,
+  "text": "At eight, on a rainy evening,",
+  "end": 454.86
+ },
+ {
+  "i": 158,
+  "start": 454.86,
+  "speechStart": 454.98,
+  "speechEnd": 457.04,
+  "text": "Derek takes you to the park bench where",
+  "end": 456.92
+ },
+ {
+  "i": 159,
+  "start": 456.92,
+  "speechStart": 457.04,
+  "speechEnd": 460.22,
+  "text": "Priya sits with her posters. You freeze.",
+  "end": 460.82
+ },
+ {
+  "i": 160,
+  "start": 460.82,
+  "speechStart": 460.94,
+  "speechEnd": 462.96,
+  "text": "He knew exactly where she'd be.",
+  "end": 463.62
+ },
+ {
+  "i": 161,
+  "start": 463.62,
+  "speechStart": 463.74,
+  "speechEnd": 466.94,
+  "text": "He sits down beside her, and he holds out your star lamp.",
+  "end": 467.76
+ },
+ {
+  "i": 162,
+  "start": 467.76,
+  "speechStart": 467.88,
+  "speechEnd": 469.44,
+  "text": "\"I'm Derek Cole,\" he says.",
+  "end": 470.3
+ },
+ {
+  "i": 163,
+  "start": 470.3,
+  "speechStart": 470.42,
+  "speechEnd": 473.54,
+  "text": "\"Years ago, I embarrassed your friend in front of everyone.",
+  "end": 473.42
+ },
+ {
+  "i": 164,
+  "start": 473.42,
+  "speechStart": 473.54,
+  "speechEnd": 476.02,
+  "text": "It was the cruelest thing I've ever done,",
+  "end": 476.26
+ },
+ {
+  "i": 165,
+  "start": 476.26,
+  "speechStart": 476.38,
+  "speechEnd": 478.46,
+  "text": "and I did it because I was scared of losing.",
+  "end": 479.08
+ },
+ {
+  "i": 166,
+  "start": 479.08,
+  "speechStart": 479.2,
+  "speechEnd": 482.52,
+  "text": "I've been trying to find them ever since. I can't.",
+  "end": 483.04
+ },
+ {
+  "i": 167,
+  "start": 483.04,
+  "speechStart": 483.16,
+  "speechEnd": 484.3,
+  "text": "So I'm giving you this.",
+  "end": 484.8
+ },
+ {
+  "i": 168,
+  "start": 484.8,
+  "speechStart": 484.92,
+  "speechEnd": 486.7,
+  "text": "If they ever come back, it's theirs.\"",
+  "end": 487.4
+ },
+ {
+  "i": 169,
+  "start": 487.4,
+  "speechStart": 487.52,
+  "speechEnd": 490.76,
+  "text": "Priya takes the lamp in both hands. Her face crumples.",
+  "end": 491.3
+ },
+ {
+  "i": 170,
+  "start": 491.3,
+  "speechStart": 491.42,
+  "speechEnd": 494.23,
+  "text": "She says, \"Do you know where they are?\"",
+  "end": 494.11
+ },
+ {
+  "i": 171,
+  "start": 494.11,
+  "speechStart": 494.23,
+  "speechEnd": 495.42,
+  "text": "\"No,\" Derek says.",
+  "end": 495.8
+ },
+ {
+  "i": 172,
+  "start": 495.8,
+  "speechStart": 495.92,
+  "speechEnd": 499.44,
+  "text": "\"But I think they might be closer than we think.\" He doesn't look at you.",
+  "end": 499.68
+ },
+ {
+  "i": 173,
+  "start": 499.68,
+  "speechStart": 499.8,
+  "speechEnd": 500.64,
+  "text": "He doesn't need to.",
+  "end": 501.34
+ },
+ {
+  "i": 174,
+  "start": 501.34,
+  "speechStart": 501.46,
+  "speechEnd": 503.44,
+  "text": "Then you reach out and press the switch.",
+  "end": 503.32
+ },
+ {
+  "i": 175,
+  "start": 503.32,
+  "speechStart": 503.44,
+  "speechEnd": 507.34,
+  "text": "Two long, one short. She stops breathing.",
+  "end": 507.9
+ },
+ {
+  "i": 176,
+  "start": 507.9,
+  "speechStart": 508.02,
+  "speechEnd": 509.08,
+  "text": "You say, very quietly,",
+  "end": 509.68
+ },
+ {
+  "i": 177,
+  "start": 509.68,
+  "speechStart": 509.8,
+  "speechEnd": 511.18,
+  "text": "\"Hi, Pry.\"",
+  "end": 511.06
+ },
+ {
+  "i": 178,
+  "start": 511.06,
+  "speechStart": 511.18,
+  "speechEnd": 513.56,
+  "text": "Priya doesn't say anything for a long time.",
+  "end": 514.14
+ },
+ {
+  "i": 179,
+  "start": 514.14,
+  "speechStart": 514.26,
+  "speechEnd": 515.58,
+  "text": "Then she pulls you into a hug",
+  "end": 515.46
+ },
+ {
+  "i": 180,
+  "start": 515.46,
+  "speechStart": 515.58,
+  "speechEnd": 519.44,
+  "text": "so tight the rain can't get between you. Priya whispers,",
+  "end": 520.14
+ },
+ {
+  "i": 181,
+  "start": 520.14,
+  "speechStart": 520.26,
+  "speechEnd": 522.58,
+  "text": "\"Is it really you?\" You nod.",
+  "end": 523.1
+ },
+ {
+  "i": 182,
+  "start": 523.1,
+  "speechStart": 523.22,
+  "speechEnd": 524.76,
+  "text": "She laughs and cries and asks,",
+  "end": 524.64
+ },
+ {
+  "i": 183,
+  "start": 524.64,
+  "speechStart": 524.76,
+  "speechEnd": 527.0,
+  "text": "\"What do I call you now?\"",
+  "end": 526.88
+ },
+ {
+  "i": 184,
+  "start": 526.88,
+  "speechStart": 527.0,
+  "speechEnd": 529.44,
+  "text": "\"Captain,\" you say. \"Same as always.\"",
+  "end": 530.58
+ },
+ {
+  "i": 185,
+  "start": 530.58,
+  "speechStart": 530.7,
+  "speechEnd": 533.68,
+  "text": "Derek stands a step away, hands open, eyes red.",
+  "end": 534.04
+ },
+ {
+  "i": 186,
+  "start": 534.04,
+  "speechStart": 534.16,
+  "speechEnd": 538.38,
+  "text": "He doesn't ask for forgiveness. He just waits. You hold out a hand.",
+  "end": 538.62
+ },
+ {
+  "i": 187,
+  "start": 538.62,
+  "speechStart": 538.74,
+  "speechEnd": 539.54,
+  "text": "He takes it.",
+  "end": 540.06
+ },
+ {
+  "i": 188,
+  "start": 540.06,
+  "speechStart": 540.18,
+  "speechEnd": 543.0,
+  "text": "A week later, there's a birthday party in a backyard.",
+  "end": 543.36
+ },
+ {
+  "i": 189,
+  "start": 543.36,
+  "speechStart": 543.48,
+  "speechEnd": 547.14,
+  "text": "Three candles on a lopsided cake. Priya. Maya.",
+  "end": 547.82
+ },
+ {
+  "i": 190,
+  "start": 547.82,
+  "speechStart": 547.94,
+  "speechEnd": 549.88,
+  "text": "Derek, with no stopwatch in his pocket.",
+  "end": 550.42
+ },
+ {
+  "i": 191,
+  "start": 550.42,
+  "speechStart": 550.54,
+  "speechEnd": 552.26,
+  "text": "The star lamp glows on the table.",
+  "end": 552.14
+ },
+ {
+  "i": 192,
+  "start": 552.14,
+  "speechStart": 552.26,
+  "speechEnd": 553.68,
+  "text": "You close your eyes,",
+  "end": 553.56
+ },
+ {
+  "i": 193,
+  "start": 553.56,
+  "speechStart": 553.68,
+  "speechEnd": 557.7,
+  "text": "and this time you know exactly what to wish. \"Stay.\"",
+  "end": 558.54
+ },
+ {
+  "i": 194,
+  "start": 558.54,
+  "speechStart": 558.66,
+  "speechEnd": 560.98,
+  "text": "You blow out the candles, and everyone stays.",
+  "end": 562.22
+ },
+ {
+  "i": 195,
+  "start": 562.22,
+  "speechStart": 562.34,
+  "speechEnd": 565.46,
+  "text": "Would you forgive your biggest enemy, if you got to be their child?",
+  "end": 566.06
+ },
+ {
+  "i": 196,
+  "start": 566.06,
+  "speechStart": 566.18,
+  "speechEnd": 566.88,
+  "text": "Tell me in the comments.",
+  "end": 566.76
+ },
+ {
+  "i": 197,
+  "start": 566.76,
+  "speechStart": 566.88,
+  "speechEnd": 568.7,
+  "text": "And if you want the next life,",
+  "end": 568.58
+ },
+ {
+  "i": 198,
+  "start": 568.58,
+  "speechStart": 568.7,
+  "speechEnd": 570.82,
+  "text": "tell me who you want to be reborn as.",
+  "end": 572.42
+ }
+]

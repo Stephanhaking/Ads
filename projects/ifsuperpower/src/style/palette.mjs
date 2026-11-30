@@ -23,6 +23,12 @@ export const M = {
   coat: mat('#ede9e1', { dl: 0.13 }), shirtBlue: mat('#7b9dc5'), tie: mat('#8c2c2c'),
   swaddle: mat('#a2c4e2'), sclera: mat('#fbf5ec'), irisBrown: mat('#6b4426'), irisGreen: mat('#5e7a5a'),
   ball: mat('#e8742e', { hl: 0.14 }),
+  skinDeep: mat('#8f5a3c', { dl: 0.12, dh: 6, ds: 0.02 }), skinTan: mat('#d9a47a', { dl: 0.13, dh: 8, ds: 0.02 }), skinFair: mat('#f4d2b4', { dl: 0.12, dh: 8, ds: 0.02 }),
+  hairBrown: mat('#6a4226'), hairBlack: mat('#2a1e18', { dl: 0.1 }), hairGrey: mat('#9a948c', { dl: 0.14 }), hairAuburn: mat('#8a4428'), hairDark: mat('#3a281c', { dl: 0.1 }),
+  hoodieOrange: mat('#e8843a'), teeDark: mat('#373a44', { dl: 0.1 }), scrubs: mat('#5ca8a2'), gown: mat('#a9c9de'), sweaterTeal: mat('#3f8f8a'),
+  raincoat: mat('#e6b83c'), sweaterPlum: mat('#7a4a78'), tracksuit: mat('#2f4b8c'), tankRed: mat('#d24a46'), shortsDark: mat('#2f3038', { dl: 0.1 }),
+  teeBlue: mat('#4a7cd2'), white: mat('#f4f1ea', { dl: 0.12 }), headband: mat('#e8e4dc'), khaki: mat('#a8956e'), denimLight: mat('#6a86b4'),
+  swaddleOrange: mat('#f2a464'), lampStar: mat('#ffd36a', { hl: 0.12 }), silver: mat('#c9ccd2', { hl: 0.16 }), clipboard: mat('#c89a64'), paper: mat('#f6f1e6', { dl: 0.1 }),
   // environment (lower contrast than the characters)
   sky: { top: '#86b4da', mid: '#cfdbe0', low: '#f1dcb8' },
   brick: mat('#b95a3c'), mortar: mat('#d9c1a7'), trim: mat('#ece2d0'), glass: mat('#5c7390', { hl: 0.22 }),

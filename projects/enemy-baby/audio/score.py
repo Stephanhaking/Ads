@@ -1,0 +1,46 @@
+# audio/score.py — original score for "What If You Were Reborn as Your Biggest Enemy's Baby?" (~9:31).
+# A bright party groove with a sour twist for the toast; a tense hush at birth that turns comic; a ticking marimba
+# for the stopwatch; bouncy pizzicato for the failed plans; a music-box celesta for the star lamp; a stern pulse for
+# Coach Cole; a quiet, aching piano for the posters; a driving run for the race; rain-soft strings for the bench; a warm
+# F major ending for the second life.
+S.set_key("C major")
+tick = Motif("1 . 5 . 1 . 5 .", ".25 .25 .25 .25 .25 .25 .25 .25")
+box = Motif("8 5 3 5 8 7 5 3", ".5 .5 .5 .5 .5 .5 .5 .5")
+hook = Motif("5 4 3 1 . . 3 2", ".5 .5 .5 1 .5 .5 .5 .5")
+W = lambda p, a=0: S.word(p, after=a)
+cuts = [W("You open your eyes"), W("Your first week teaches"), W("At one, you decide"), W("One night, the power"), W("At three, you meet"),
+        W("At five, you're at the park"), W("At seven, it's field day"), W("At eight, on a rainy"), W("Priya doesn't say anything"), W("A week later")]
+t = [0] + cuts + [S.duration]
+A = S.section("toast", t[0], t[1], bpm=112, chords="I:1 vi:1 IV:1 V:1")
+A.arp("pizz", "1 3 5 8", step=0.5, octave=4, vel=13); A.motif(hook, "piano", every=4, octave=4, vel=12); A.pad("pad_warm", 3, 12, "open")
+S.hit(W("Derek Cole."), "impact", vel=62); S.hit(W("The whole room laughs"), "impact", vel=50); S.hit(W("One bright flash"), "boom", vel=84)
+B = S.section("notyou", t[1], t[2], bpm=96, key="C major", chords="I:2 IV:2 vi:2 V:2")
+B.arp("celesta", "1 5 8 5", step=0.5, octave=5, vel=11); B.pad("pad_space", 3, 14, "open"); B.motif(hook, "pizz", every=4, octave=4, vel=12)
+S.hit(W("I'm your dad"), "impact", vel=70); S.hit(W("You slap yourself"), "impact", vel=52); S.hit(W("Two stars"), "impact", vel=44)
+C = S.section("stopwatch", t[2], t[3], bpm=104, chords="I:1 vi:1 IV:1 V:1")
+C.ostinato(tick, "marimba", octave=4, vel=14); C.ticks("stick", step=0.5, vel=10); C.pad("pad_warm", 3, 12, "open")
+S.hit(W("Ninety-one minutes"), "impact", vel=58); S.hit(W("Tummy time is a lifestyle"), "impact", vel=54)
+D_ = S.section("plans", t[3], t[4], bpm=118, chords="I:1 V:1 vi:1 IV:1")
+D_.arp("pizz", "1 3 5 3", step=0.25, octave=4, vel=14); D_.motif(hook, "marimba", every=4, octave=4, vel=12)
+S.hit(W("potato with legs"), "impact", vel=50); S.hit(W("eleven minutes"), "impact", vel=48); S.hit(W("You blame the bubbles"), "impact", vel=46)
+E_ = S.section("lamp", t[4], t[5], bpm=72, key="A minor", chords="i:2 bVI:2 bIII:2 bVII:2")
+E_.ostinato(box, "celesta", octave=5, vel=13); E_.pad("pad_glass", 3, 16, "open"); E_.strings("strings", 3, 12, swell=0.4)
+S.hit(W("Your heart stops"), "boom", vel=74); S.hit(W("He thinks you're asleep"), "impact", vel=40)
+F = S.section("coach", t[5], t[6], bpm=90, key="A minor", chords="i:1 iv:1 bVI:1 V:1")
+F.pulse("synth_bass", octave=2, vel=18, step=0.5); F.strings("tremolo", 3, 16, swell=0.5); F.ticks("stick", step=1, vel=9)
+S.hit(W("Second is just the first loser"), "boom", vel=70); S.hit(W("You bite his whistle"), "impact", vel=56); S.hit(W("He puts it in a drawer"), "impact", vel=44)
+G = S.section("posters", t[6], t[7], bpm=70, key="A minor", chords="i:2 bVI:2 iv:2 V:2")
+G.motif(hook, "piano", every=4, octave=4, vel=12); G.pad("pad_warm", 3, 16, "open"); G.strings("strings", 3, 12, swell=0.5)
+S.hit(W("MISSING."), "impact", vel=60); S.hit(W("Out comes"), "impact", vel=58)
+H = S.section("race", t[7], t[8], bpm=126, chords="I:1 vi:1 IV:1 V:1")
+H.ostinato(tick, "marimba", octave=4, vel=16); H.drums({"kick": "x...x...", "snare": "....x...", "hat": "x.x.x.x."}, "kit", step=0.25, vel=16); H.pad("pad_warm", 3, 12, "open")
+S.hit(W("a boy named Theo falls"), "impact", vel=58); S.hit(W("You stop."), "boom", vel=66)
+I = S.section("bench", t[8], t[9], bpm=64, key="A minor", chords="i:2 bVI:2 bIII:2 V:2")
+I.strings("strings", 3, 20, swell=0.6); I.pad("pad_space", 3, 16, "open"); I.motif(box, "celesta", every=4, octave=5, vel=10)
+S.hit(W("Two long, one short"), "boom", vel=76); S.hit(W("She stops breathing"), "impact", vel=50)
+J = S.section("second", t[9], t[10], bpm=76, key="F major", chords="I:2 vi:2 IV:2 V:2")
+J.strings("strings", 3, 18, swell=0.5); J.pad("pad_warm", 3, 16, "open"); J.motif(hook, "piano", every=4, octave=4, vel=14)
+S.hit(W("He takes it"), "impact", vel=56)
+Z = S.section("party", t[10], t[11], bpm=96, key="F major", chords="I:1 vi:1 IV:1 V:1")
+Z.arp("celesta", "1 3 5 8", step=0.5, octave=5, vel=13); Z.pad("pad_warm", 3, 20, "open", swell=0.3); Z.strings("strings", 3, 16, swell=0.4); Z.motif(hook, "piano", every=4, octave=4, vel=16)
+S.hit(W("everyone stays"), "impact", vel=60)

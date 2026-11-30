@@ -1,0 +1,28 @@
+00:00.48  replace  script: twenty-second  |  heard: 22nd
+00:04.26  replace  script: forty  |  heard: 40
+00:54.12  delete   script: "Waaah!"  |  heard: —
+01:16.12  replace  script: twenty-two-year-old  |  heard: 22 year old
+01:54.08  replace  script: Ninety  |  heard: 90
+02:09.40  replace  script: "Ninety-one  |  heard: 91
+02:42.50  replace  script: on  |  heard: in
+02:53.24  replace  script: two  |  heard: Too
+03:02.42  replace  script: three:  |  heard: 3.
+03:09.54  replace  script: "Y."  |  heard: why.
+03:11.36  replace  script: four:  |  heard: 4.
+03:29.76  replace  script: towels  |  heard: tells
+03:36.50  replace  script: eighty-two percent.  |  heard: 82%.
+03:56.20  delete   script: your lamp. The one with the cracked left point. The one you  |  heard: —
+04:33.08  replace  script: seventy percent.  |  heard: 70%.
+05:14.06  insert   script: —  |  heard: And
+05:22.98  replace  script: fifty-five percent.  |  heard: 55%.
+05:28.92  replace  script: lamp post:  |  heard: lamppost,
+05:58.20  replace  script: "Pry!"  |  heard: Priya.
+06:08.96  delete   script: the  |  heard: —
+06:35.16  delete   script: He doesn't, yet.  |  heard: —
+07:00.62  insert   script: —  |  heard: laughing.
+07:05.12  replace  script: You've  |  heard: You
+07:53.82  replace  script: It  |  heard: who
+08:12.58  replace  script: "Do  |  heard: "'Do
+08:13.58  replace  script: are?" "No,"  |  heard: are?' "'No,'
+08:24.00  replace  script: Two  |  heard: Too
+08:30.16  replace  script: Pry."  |  heard: Priya.
