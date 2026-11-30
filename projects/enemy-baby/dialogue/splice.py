@@ -42,6 +42,11 @@ def tmap(t):
     for a, b, na, nb in segs:
         if t <= b: return na + (min(max(t, a), b) - a) * ((nb - na) / max(1e-6, b - a))
     return segs[-1][3]
+def ramp(x, n=int(0.01 * SR)):
+    x = x.copy(); n = min(n, len(x) // 2)
+    if n > 0: x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+    return x
+out = [ramp(x) for x in out]
 audio = np.concatenate(out); wav.write(J('audio/voiceover.wav'), SR, (np.clip(audio, -1, 1) * 32767).astype(np.int16))
 for w in W: w['start'] = round(tmap(w['start']), 3); w['end'] = round(tmap(w['end']), 3)
 json.dump(WD, open(J('timeline/words.json'), 'w'))
