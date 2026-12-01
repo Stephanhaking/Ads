@@ -143,3 +143,4 @@ export function draw(g) { let a = 0, i = 0; while (i < TAKES.length - 1 && g >= 
   if (t > T.d - 0.2 && i < TAKES.length - 1) v += `<rect width="1920" height="1080" fill="#000" opacity="${f((t - (T.d - 0.2)) / 0.2)}"/>`;
   return v; }
 export { act, talk, listen, take, mergeP, key, phone, fist, garage, stairs, VICTOR, R, ease };
+export { counter, nursery, mobile, prison, glass, VICTOR_HOME, VICTOR_PRISON, ANNA, VOSS, NOAH6, BABY };

@@ -1,0 +1,42 @@
+# audio/score.py — original score for "What If You Were Reborn as Your Killer's Only Child?" (after the 30 s opening).
+# A cold, low pulse for the garage flashback; a hushed celesta lullaby with a sour note for the birth; the "key" music
+# box for the nursery; a slow, ticking study; a stern bass for Voss; a tight ostinato for Friday's threat; a fragile
+# piano for the rabbit night; a rising, warm string line for "Leo" and the letter; a quiet D major ending.
+S.set_key("D minor")
+box = Motif("5 3 1 3 5 6 5 3", ".5 .5 .5 .5 .5 .5 .5 .5")
+breathe = Motif("1 . 7 . 6 . 5 .", "1 .5 1 .5 1 .5 1 .5")
+tick = Motif("1 . 5 . 1 . 5 .", ".25 .25 .25 .25 .25 .25 .25 .25")
+W = lambda p, a=0: S.word(p, after=a)
+cuts = [W("You try to shout"), W("Plan one is to scream"), W("At six months you finally crawl"), W("You crawl to the door"),
+        W("Voss visits the nursery"), W("Victor unhooks the key"), W("Victor stops breathing"), W("Victor takes the box"), W("In the prison visiting room")]
+t = [0] + cuts + [S.duration]
+A = S.section("garage", t[0], t[1], bpm=78, chords="i:2 bVI:2 iv:2 V:2")
+A.pulse("synth_bass", octave=2, vel=15, step=1); A.strings("tremolo", 3, 12, swell=0.5); A.ticks("stick", step=1, vel=8)
+S.hit(W("shoved you"), "boom", vel=80); S.hit(W("The concrete stairs"), "impact", vel=60); S.hit(W("And you opened your eyes"), "impact", vel=50)
+B = S.section("rebirth", t[1], t[2], bpm=70, chords="i:2 bVI:2 bIII:2 V:2")
+B.ostinato(box, "celesta", octave=5, vel=11); B.pad("pad_space", 3, 14, "open"); B.motif(breathe, "piano", every=4, octave=4, vel=10)
+S.hit(W("Breathe, little one"), "impact", vel=48); S.hit(W("One letter on the screen"), "boom", vel=70)
+C = S.section("key", t[2], t[3], bpm=72, key="D minor", chords="i:2 iv:2 bVII:2 bIII:2")
+C.ostinato(box, "celesta", octave=5, vel=12); C.pad("pad_glass", 3, 14, "open"); C.strings("strings", 3, 11, swell=0.4)
+S.hit(W("Your key."), "impact", vel=56); S.hit(W("afraid of it"), "impact", vel=52); S.hit(W("Voss is V."), "boom", vel=82)
+D_ = S.section("study", t[3], t[4], bpm=66, chords="i:2 bVI:2 iv:2 V:2")
+D_.ostinato(tick, "marimba", octave=3, vel=11); D_.pad("pad_warm", 3, 13, "open"); D_.strings("strings", 3, 12, swell=0.5)
+S.hit(W("MY FAULT"), "boom", vel=70); S.hit(W("You know that house"), "impact", vel=50); S.hit(W("she doesn't believe him"), "impact", vel=54)
+E_ = S.section("man", t[4], t[5], bpm=84, chords="i:1 iv:1 bVI:1 V:1")
+E_.pulse("synth_bass", octave=2, vel=17, step=0.5); E_.strings("tremolo", 3, 14, swell=0.5); E_.ticks("stick", step=1, vel=9)
+S.hit(W("going to the newspapers"), "boom", vel=72); S.hit(W("You."), "impact", vel=60)
+F = S.section("friday", t[5], t[6], bpm=96, chords="i:1 bVI:1 iv:1 V:1")
+F.ostinato(tick, "marimba", octave=4, vel=14); F.pulse("synth_bass", octave=2, vel=17, step=0.5); F.strings("tremolo", 3, 15, swell=0.6)
+S.hit(W("You had it all along"), "boom", vel=78); S.hit(W("by Friday"), "impact", vel=60); S.hit(W("The door closes"), "impact", vel=64)
+G = S.section("rabbit", t[6], t[7], bpm=64, chords="i:2 bVI:2 bIII:2 bVII:2")
+G.motif(breathe, "piano", every=4, octave=4, vel=12); G.pad("pad_space", 3, 15, "open"); G.strings("strings", 3, 13, swell=0.5)
+S.hit(W("Nervous, Marsh"), "impact", vel=42); S.hit(W("you grab it"), "impact", vel=58); S.hit(W("Leo.\""), "boom", vel=80)
+H = S.section("leo", t[7], t[8], bpm=70, key="D minor", chords="i:2 bVI:2 bIII:2 V:2")
+H.strings("strings", 3, 18, swell=0.6); H.pad("pad_warm", 3, 15, "open"); H.motif(box, "celesta", every=4, octave=5, vel=10)
+S.hit(W("It's you"), "boom", vel=72); S.hit(W("Locker B-14 holds a box"), "impact", vel=56); S.hit(W("Victor slides to the floor"), "impact", vel=56)
+I = S.section("second", t[8], t[9], bpm=72, key="D major", chords="I:2 vi:2 IV:2 V:2")
+I.strings("strings", 3, 16, swell=0.5); I.pad("pad_warm", 3, 15, "open"); I.motif(breathe, "piano", every=4, octave=4, vel=12)
+S.hit(W("Twelve years"), "impact", vel=56)
+J = S.section("glass", t[9], t[10], bpm=66, key="D major", chords="I:2 IV:2 vi:2 V:2")
+J.strings("strings", 3, 18, swell=0.5); J.pad("pad_space", 3, 16, "open"); J.motif(breathe, "piano", every=4, octave=4, vel=13)
+S.hit(W("Breathe, Dad"), "boom", vel=70)

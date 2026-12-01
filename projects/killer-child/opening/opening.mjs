@@ -24,6 +24,13 @@ function armTrack(t, keys) {
   const sh = mixJ(0, 0, false), el = mixJ(1, 2 / 30, false), wr = [0, 1].map((side) => { const [A, B, u] = at(t - 4 / 30); const a = (A.wrist || [0, 0])[side], b = (B.wrist || [0, 0])[side]; return a + (b - a) * spring(u * 1.25, 160, 11); });
   // arcs: the hand travels on a curve because shoulder and elbow move at different times; add a tiny lift mid-move
   return { arms: [[sh[0], el[0]], [sh[1], el[1]]], wrist: wr }; }
+function arm3Track(t, keys) {
+  const at = (tt) => { let i = 0; while (i < keys.length - 1 && tt >= keys[i + 1][0]) i++; const [ta, A] = keys[i], [tb, B] = keys[Math.min(i + 1, keys.length - 1)];
+    if (tb <= ta || tt >= tb) return [A, B, 1]; const d = Math.min(tb - ta, 0.5); return [A, B, clamp((tt - (tb - d)) / d)]; };
+  const f3 = (side, key, lag) => { const [A, B, u] = at(t - lag), a = A.a3[side][key] || 0, b = B.a3[side][key] || 0; return a + (b - a) * ease(u); };
+  const arm3 = [0, 1].map((sd) => ({ fwd: f3(sd, 'fwd', 0), out: f3(sd, 'out', 0), elbow: f3(sd, 'elbow', 2 / 30), inward: f3(sd, 'inward', 2 / 30) }));
+  const wrist = [0, 1].map((sd) => { const [A, B, u] = at(t - 4 / 30); const a = (A.wrist || [0, 0])[sd], b = (B.wrist || [0, 0])[sd]; return a + (b - a) * spring(u * 1.25, 160, 11); });
+  return { arm3, wrist }; }
 const vig = (op = 0.6) => `<defs><radialGradient id="vigO" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#05080c" stop-opacity="0"/><stop offset="1" stop-color="#05080c" stop-opacity="${op}"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#vigO)"/>`;
 const lids = (k) => k <= 0.001 ? '' : `<path d="M 0 0 L 1920 0 L 1920 ${f(560 * k)} Q 960 ${f(700 * k)} 0 ${f(560 * k)} Z" fill="#06070a"/><path d="M 0 1080 L 1920 1080 L 1920 ${f(1080 - 540 * k)} Q 960 ${f(1080 - 660 * k)} 0 ${f(1080 - 540 * k)} Z" fill="#06070a"/>`;
 const hud = (clock, chap) => `<g><rect x="${f(1860 - clock.length * 22 - 60)}" y="34" width="${clock.length * 22 + 60}" height="70" rx="35" fill="${M.label}" stroke="${OUT}" stroke-width="3.5"/><text x="1830" y="82" text-anchor="end" font-family="Liberation Mono" font-weight="bold" font-size="38" fill="#2e221c">${clock}</text></g><g><rect x="56" y="956" width="${chap.length * 21 + 64}" height="66" rx="33" fill="${M.chip}"/><text x="88" y="1000" font-family="Liberation Sans" font-weight="bold" font-size="32" fill="${M.label}">${chap}</text></g>`;
@@ -40,9 +47,11 @@ function povArm(base, wrist, ang, side, hr, pose, held, sleeve = 'teeBlue') { co
 // A) 0 – 4.5 s: the garage through your eyes. Push-in 1.0 -> 1.08 on Victor's face; your left hand holds out the
 //    swinging B-14 key, your right hand taps your badge twice; his phone buzzes; close-up on "V"; he grabs your collar
 //    (fists), hesitates, pushes.
-const VK = [[0, { arms: [[0.25, -0.9], [0.4, -1.85]], wrist: [0.1, -0.3] }], [1.35, { arms: [[0.75, -2.45], [0.35, -1.4]], wrist: [-0.5, -0.1] }], [2.85, { arms: [[0.75, -2.45], [0.35, -1.4]], wrist: [-0.5, -0.1] }],
-  [3.05, { arms: [[1.45, -2.4], [1.45, -2.4]], wrist: [0.3, -0.3] }], [4.0, { arms: [[1.4, -2.3], [1.4, -2.3]], wrist: [0.2, -0.2] }], [4.25, { arms: [[1.75, -1.4], [1.75, -1.4]], wrist: [-0.2, -0.2] }]];
-function victorGarage(t, g, cam0) { const A = armTrack(t, VK), phoneOut = t > 1.35 && t < 3.0, grab = t > 3.0;
+const RL = { fwd: 0.25, out: 0.05, elbow: 0.45, inward: 0.2 }, KEYARM = { fwd: 1.05, out: 0.1, elbow: 0.55, inward: 0.3 }, PH = { fwd: 0.85, out: 0.1, elbow: 1.75, inward: 0.65 };
+const GRAB = { fwd: 1.35, out: 0.12, elbow: 0.65, inward: 0.4 }, GRAB2 = { fwd: 1.3, out: 0.12, elbow: 0.75, inward: 0.42 }, PUSH = { fwd: 1.52, out: 0.15, elbow: 0.1, inward: 0.25 };
+const VK = [[0, { a3: [RL, KEYARM], wrist: [0.1, -0.3] }], [1.35, { a3: [PH, KEYARM], wrist: [-0.3, -0.1] }], [2.85, { a3: [PH, KEYARM], wrist: [-0.3, -0.1] }],
+  [3.05, { a3: [GRAB, GRAB], wrist: [0.3, -0.3] }], [4.0, { a3: [GRAB2, GRAB2], wrist: [0.2, -0.2] }], [4.25, { a3: [PUSH, PUSH], wrist: [-0.2, -0.2] }]];
+function victorGarage(t, g, cam0) { const A = arm3Track(t, VK), phoneOut = t > 1.35 && t < 3.0, grab = t > 3.0;
   const P = { ...A, ex: t < 2.05 ? 'neutral' : t < 2.9 ? 'shock' : t < 4.0 ? 'clench' : t < 4.15 ? 'worried' : 'clench', look: t < 1.4 ? [0, 0.1] : t < 2.9 ? [0.15, 0.85] : [0, 0],
     blink: t < 2.05 ? blink(t, 21) : 0, breath: breath(t, 21), hands: [grab ? 'fist' : phoneOut ? 'hold' : 'relaxed', grab ? 'fist' : 'hold'], hold: [phoneOut ? PHONE(t > 1.6) : null, grab ? null : KEY(14 * Math.sin(t * 5.1) + 6 * Math.sin(t * 2.3))],
     tilt: t > 3.05 && t < 4.2 ? 0.015 * Math.sin(t * 29) : 0.006 * Math.sin(t * 1.3), headLag: [0.8 * Math.sin(t * 0.9), 0] };
@@ -65,7 +74,8 @@ function fall(t) { const k = clamp(t / 1.2), hit = [0.3, 0.62, 0.9].some((h) => 
 const CAR = `<g><rect x="-80" y="560" width="520" height="700" rx="60" fill="#3a4a64" stroke="${OUT}" stroke-width="5"/><rect x="-80" y="560" width="520" height="80" rx="30" fill="#c8ccd0" stroke="${OUT}" stroke-width="4"/><circle cx="250" cy="1000" r="170" fill="#1e1e22" stroke="${OUT}" stroke-width="5"/><circle cx="250" cy="1000" r="80" fill="#8a9098" stroke="${OUT}" stroke-width="4"/><rect x="330" y="660" width="90" height="46" rx="12" fill="#ffd890" stroke="${OUT}" stroke-width="3"/><ellipse cx="380" cy="690" rx="160" ry="70" fill="#ffd890" opacity=".18"/></g>`;
 const STEP = `<g><path d="M 1500 1080 L 1560 820 L 1980 820 L 1980 1080 Z" fill="#8a9296" stroke="${OUT}" stroke-width="4"/><path d="M 1560 820 L 1980 820 L 1980 850 L 1553 850 Z" fill="#e8c84a"/></g>`;
 function above(g) { const u = g - TL.fallEnd, open = ease(u / 0.35);
-  const A = armTrack(u, [[0, { arms: [[1.0, -0.5], [1.0, -0.5]] }], [1.2, { arms: [[1.15, -0.8], [0.9, -0.5]], wrist: [0.3, 0] }], [3.0, { arms: [[1.0, -0.5], [1.0, -0.5]] }]]);
+  const OV = { fwd: 0.95, out: 0.12, elbow: 0.5, inward: 0.25 }, OV2 = { fwd: 1.1, out: 0.1, elbow: 0.75, inward: 0.35 };
+  const A = arm3Track(u, [[0, { a3: [OV, OV] }], [1.2, { a3: [OV2, OV], wrist: [0.3, 0] }], [3.0, { a3: [OV, OV] }]]);
   const P = { ...A, ex: 'worried', blink: blink(u, 23), breath: breath(u, 23), look: [0, 0.9], crouch: 0.4, hands: ['relaxed', 'relaxed'], ...(talkV('v1', g) || {}), tilt: 0.015 * Math.sin(g * 1.7) };
   const V = figure(0, 0, 2.4, P, VICTOR);
   let inner = `<rect x="-1000" y="-1000" width="3000" height="3000" fill="#7a8488"/><rect x="200" y="140" width="1520" height="30" rx="14" fill="#f4fbff"/><ellipse cx="960" cy="150" rx="900" ry="180" fill="#dff4ff" opacity=".35"/>`;
@@ -84,7 +94,7 @@ export function walkState(tt, y0, stride, scale) { const T = 24 / 30, p = ((tt /
   return { bodyY, bob, feet: [L.y - bodyY, R.y - bodyY], lift: [L.lift * 0.22, R.lift * 0.22], swing: [arm(0) / 0.32, arm(Math.PI) / 0.32], arms: [0, Math.PI].map((ph) => { const w = arm(ph) / 0.32; return [0.1 - 0.08 * w, -0.3 - 0.75 * Math.max(0, w) + 0.05 * Math.max(0, -w)]; }), tilt: 0.03 * Math.sin(2 * Math.PI * p), headLag: [-2.5 * Math.sin(2 * Math.PI * p), 0], sway: 6 * Math.sin(2 * Math.PI * p), p, n }; }
 function walkAway(g, raw = false) { const u = g - TL.n2.start + 0.25, S = garage(g);
   const sc = lerp(1.05, 0.86, ease(u / 2.2)), W = walkState(u, 1040, 105, sc);
-  const P = { arms: W.arms, lift: W.lift, feet: W.feet.map((d) => d), bob: W.bob, tilt: W.tilt, headLag: W.headLag, ex: 'neutral', breath: 1, hands: ['relaxed', 'relaxed'] };
+  const P = { arm3: W.swing.map((w) => ({ fwd: 0.42 * w, out: 0.07, elbow: 0.22 + 0.3 * Math.max(0, w), inward: 0.1 })), lift: W.lift, feet: W.feet.map((d) => d), bob: W.bob, tilt: W.tilt, headLag: W.headLag, ex: 'neutral', breath: 1, hands: ['relaxed', 'relaxed'] };
   const V = figure(1000, W.bodyY, sc, { ...P, hands: ['back', 'back'], wrist: W.swing.map((w) => -0.25 * w) }, { ...VICTOR, backView: true });
   const door = `<rect x="1180" y="150" width="300" height="600" fill="#5e6a70" stroke="${OUT}" stroke-width="4"/><rect x="1205" y="180" width="250" height="250" fill="#8ec0d8" opacity=".6"/><rect x="1205" y="720" width="250" height="30" fill="#3e464a"/><rect x="1230" y="100" width="200" height="40" rx="6" fill="#3a8a4a"/><text x="1330" y="130" text-anchor="middle" font-family="Liberation Sans" font-weight="bold" font-size="26" fill="#fff">EXIT</text>`;
   const floor = `<rect x="-900" y="740" width="3800" height="900" fill="#7a8286"/><path d="M -900 900 L 2900 900" stroke="#e8c84a" stroke-width="10"/><path d="M 300 740 L 120 1700 M 1700 740 L 1880 1700" stroke="#e8c84a" stroke-width="8" opacity=".7"/>`;
@@ -99,9 +109,10 @@ function dark(g) { const flood = clamp((g - (TL.n4.start - 0.5)) / 0.8), beat = 
 // F) the delivery room through the newborn's eyes: same Victor (same white coat and tie over his clothes), crying
 //    with joy, a tear track on each cheek; his hands holding you at the bottom of the frame; slow push-in.
 function delivery(g) { const u = g - TL.n4.start, white = clamp(1 - u / 1.6), sharp = clamp((u - 0.5) / 1.2);
-  const BASE = { arms: [[0.95, -1.95], [0.95, -1.95]], wrist: [0.2, 0.2] }, w0 = TL.n4.end - 1.6 - TL.n4.start, o0 = TL.v3.start - TL.n4.start;
-  const WIPE = { arms: [[0.95, -1.95], [0.45, -2.35]], wrist: [0.2, -0.3] }, WIPE2 = { arms: [[0.95, -1.95], [0.5, -2.45]], wrist: [0.2, -0.1] }, OPEN = { arms: [[1.15, -1.95], [1.15, -1.95]], wrist: [-0.7, -0.7] };
-  const A = armTrack(u, [[0, BASE], [w0, BASE], [w0 + 0.55, WIPE], [w0 + 0.85, WIPE2], [w0 + 1.15, WIPE], [w0 + 1.45, WIPE2], [w0 + 1.9, BASE], [o0 - 0.1, BASE], [o0 + 0.45, OPEN], [o0 + 1.5, OPEN], [o0 + 2.1, BASE]]);
+  const HB = { fwd: 0.85, out: 0.15, elbow: 0.4, inward: 0.35 }, w0 = TL.n4.end - 1.6 - TL.n4.start, o0 = TL.v3.start - TL.n4.start;
+  const BASE = { a3: [HB, HB], wrist: [0.2, 0.2] }, WIPE = { a3: [HB, { fwd: 0.9, out: 0.05, elbow: 2.5, inward: 0.9 }], wrist: [0.2, -0.3] }, WIPE2 = { a3: [HB, { fwd: 0.92, out: 0.05, elbow: 2.4, inward: 1.05 }], wrist: [0.2, -0.1] };
+  const OPEN = { a3: [{ fwd: 0.55, out: 0.45, elbow: 1.1 }, { fwd: 0.55, out: 0.45, elbow: 1.1 }], wrist: [-0.4, -0.4] };
+  const A = arm3Track(u, [[0, BASE], [w0, BASE], [w0 + 0.55, WIPE], [w0 + 0.85, WIPE2], [w0 + 1.15, WIPE], [w0 + 1.45, WIPE2], [w0 + 1.9, BASE], [o0 - 0.1, BASE], [o0 + 0.45, OPEN], [o0 + 1.5, OPEN], [o0 + 2.1, BASE]]);
   const P = { ...A, ex: g > TL.v2.start ? 'smile' : 'grin', blink: blink(u, 25), breath: breath(u, 25), look: [0, 0.3], tilt: 0.02 * Math.sin(u * 0.9), hands: ['relaxed', 'relaxed'], ...(talkV('v2', g) || talkV('v3', g) || {}) };
   const V = figure(0, 0, 2.75, P, VICTOR), z = lerp(1.0, 1.06, ease(u / 13));
   let inner = `<rect x="-1000" y="-1000" width="3000" height="3000" fill="#cfe2dc"/><rect x="-200" y="80" width="2300" height="40" fill="#f6fbff"/><ellipse cx="960" cy="100" rx="1100" ry="300" fill="#ffffff" opacity=".55"/><circle cx="420" cy="140" r="90" fill="#fff"/><circle cx="1500" cy="140" r="90" fill="#fff"/>`;
