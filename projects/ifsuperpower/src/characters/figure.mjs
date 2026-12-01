@@ -180,7 +180,21 @@ export function figure(x, y, s, P, o) {
   // arms with real joints: the tee sleeve ends mid upper-arm and the skin chain (upper arm -> elbow -> forearm)
   // comes out of it in one seamless piece; the coat sleeve runs to a cuff at the wrist. A tapered wrist, then a
   // mitten hand oriented along the forearm with the thumb on the inner side.
-  const arm = (sd, a0) => { const a = [a0[0], clamp(a0[1], -2.53, 0)]; const S = [hx + sd * (sw - 10) * s, shY + 24 * s], E = [S[0] + sd * Math.sin(a[0]) * B.ua * s, S[1] + Math.cos(a[0]) * B.ua * s], W = [E[0] + sd * Math.sin(a[0] + a[1]) * B.fa * s, E[1] + Math.cos(a[0] + a[1]) * B.fa * s];
+  // 2.5D arm: P.arm3 = [{fwd, out, elbow, inward}] (radians). fwd swings the upper arm forward (toward the camera in a
+  // front view, away from it in a back view), out abducts it sideways, elbow flexes 0..145 deg bringing the hand forward/up,
+  // inward rotates the forearm toward the midline. Joints are 3D; we project orthographically (foreshortening for free)
+  // and keep z for the layer order. Without arm3 the old planar angles (P.arms) are used.
+  const arm3 = (sd, q) => { const zs = o.backView ? -1 : 1, fwd = q.fwd || 0, out = q.out || 0, el = clamp(q.elbow || 0, 0, 2.53), inw = q.inward || 0;
+    const u = [Math.sin(out), Math.cos(out) * Math.cos(fwd), Math.cos(out) * Math.sin(fwd)];
+    let fv = [-inw, -0.35, 1]; const dp = fv[0] * u[0] + fv[1] * u[1] + fv[2] * u[2]; fv = fv.map((c, i) => c - dp * u[i]); const fl = Math.hypot(...fv) || 1; fv = fv.map((c) => c / fl);
+    const d = u.map((c, i) => c * Math.cos(el) + fv[i] * Math.sin(el));
+    const S = [hx + sd * (sw - 10) * s, shY + 24 * s], E = [S[0] + sd * u[0] * B.ua * s, S[1] + u[1] * B.ua * s], W = [E[0] + sd * d[0] * B.fa * s, E[1] + d[1] * B.fa * s];
+    return { S, E, W, z: (u[2] + d[2] * 0.8) * zs, up: W[1] < S[1] - 10 * s }; };
+  const arm = (sd, a0) => { let S, E, W, a, z3 = 0, up3 = false;
+    const q = (P.arm3 || [])[sd < 0 ? 0 : 1];
+    if (q) { const r3 = arm3(sd, q); S = r3.S; E = r3.E; W = r3.W; z3 = r3.z; up3 = r3.up; const ua = Math.atan2(sd * (E[0] - S[0]), E[1] - S[1]), fa = Math.atan2(sd * (W[0] - E[0]), W[1] - E[1]); a = [ua, fa - ua]; }
+    else { a = [a0[0], clamp(a0[1], -2.53, 0)]; S = [hx + sd * (sw - 10) * s, shY + 24 * s]; E = [S[0] + sd * Math.sin(a[0]) * B.ua * s, S[1] + Math.cos(a[0]) * B.ua * s]; W = [E[0] + sd * Math.sin(a[0] + a[1]) * B.fa * s, E[1] + Math.cos(a[0] + a[1]) * B.fa * s]; }
+    const _z = z3, _up = up3;
     const sl = o.coat ? 'coat' : top, aw = B.armW * s * (o.sleeveless ? 0.9 : 1), hr = 19 * s * (o.body === 'adult' ? 1.15 : 1) * 1.3;
     const ux = (E[0] - S[0]) / (B.ua * s), uy = (E[1] - S[1]) / (B.ua * s), dl = Math.hypot(W[0] - E[0], W[1] - E[1]) || 1, dx = (W[0] - E[0]) / dl, dy = (W[1] - E[1]) / dl;
     let w = '';
@@ -201,14 +215,15 @@ export function figure(x, y, s, P, o) {
     const i = sd < 0 ? 0 : 1, pose = (P.hands || [])[i] || 'relaxed', held = (P.hold || [])[i] || null, wr = ((P.wrist || [])[i] || 0) * sd;
     const ang = Math.atan2(dy, dx) + wr, side = sd > 0 ? 1 : -1, Hc = [W[0] + Math.cos(ang) * hr * 1.0, W[1] + Math.sin(ang) * hr * 1.0];
     w += handSVG([W[0] - dx * 3 * s, W[1] - dy * 3 * s], ang, Math.cos(Math.atan2(dy, dx)) * side >= 0 ? side : -side, hr, skin, pose, held);
-    return { svg: w, upper: capsule(S, E, aw, aw * 0.86), H: Hc }; };
-  const AL = arm(-1, P.arms[0]), AR = arm(1, P.arms[1]);
+    return { svg: w, upper: capsule(S, E, aw, aw * 0.86), H: Hc, z: _z, up: _up }; };
+  const AL = arm(-1, (P.arms || [[0.16, -0.3], [0.16, -0.3]])[0]), AR = arm(1, (P.arms || [[0.16, -0.3], [0.16, -0.3]])[1]);
   // cast shadows of the arms onto the torso where they overlap (offset away from the key light)
-  const armsDown = (P.arms[0][0] < 1.2) || (P.arms[1][0] < 1.2);
+  const armsDown = P.arm3 ? true : (P.arms[0][0] < 1.2) || (P.arms[1][0] < 1.2);
   if (armsDown) v += castOnto(torsoD, AL.upper + ' ' + AR.upper, 9 * s, M[o.coat ? 'coat' : top].shadow, 0.45);
   const hy = shY - HR * 0.92 + hl[1], H = head(hx + hl[0], hy, HR, { ...o, variant: o.variant || (o.body === 'adult' ? 'adult' : o.body === 'adultF' ? 'adultF' : 'kid'), ex: P.ex, mouth: P.mouth, look: P.look, blink: P.blink, skin, hair: o.hair, hairStyle: o.hairStyle, iris: o.iris, hairLag: P.hairLag, tilt });
-  const armsUp = P.arms[0][0] > 1.6 || P.arms[1][0] > 1.6;
-  v = H.back + v + (armsUp ? H.svg + AL.svg + AR.svg : AL.svg + AR.svg + H.svg);
+  let armsUp, behind = '', front = '', over = '';
+  if (P.arm3) { for (const A of [AL, AR]) { if (A.z < -0.12) behind += A.svg; else if (A.up) over += A.svg; else front += A.svg; } v = H.back + behind + v + front + H.svg + over; }
+  else { armsUp = P.arms[0][0] > 1.6 || P.arms[1][0] > 1.6; v = H.back + v + (armsUp ? H.svg + AL.svg + AR.svg : AL.svg + AR.svg + H.svg); }
   // transforms: breathing (scaleY at the feet), squash/stretch (≤6 %), tilt about the feet
   const br = P.breath || 1, sq = clamp(P.squash || 0, -0.06, 0.06);
   const tr = `translate(${f(x)} ${f(y)}) rotate(${f(tilt * 57.3)}) scale(${(1 + sq).toFixed(4)} ${(br * (1 - sq)).toFixed(4)}) translate(${f(-x)} ${f(-y)})`;
