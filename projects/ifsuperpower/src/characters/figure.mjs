@@ -111,7 +111,7 @@ export function handSVG(W, ang, side, hr, skin, pose = 'relaxed', held = null) {
   // thumb: from the base of the palm, along the inner edge
   const tb = pose === 'fist' ? [0.5 * r, -0.62 * r, 0.95 * r, -0.2 * r] : pose === 'hold' ? [0.3 * r, -0.62 * r, 1.05 * r, -0.55 * r] : pose === 'point' ? [0.3 * r, -0.62 * r, 0.85 * r, -0.95 * r] : [0.2 * r, -0.55 * r, 0.85 * r, -0.78 * r];
   const thumb = seg(tb[0], tb[1], tb[2], tb[3], fw * 1.15);
-  const obj = held ? held(r) : '';
+  const obj = held ? `<g transform="scale(1 ${side})">${held(r)}</g>` : '';
   return `<g transform="translate(${f(W[0])} ${f(W[1])}) rotate(${f(ang * 57.2958)}) scale(1 ${side})">${back}${palm}${obj}${front}${thumb}</g>`;
 }
 // ---------- body ----------
