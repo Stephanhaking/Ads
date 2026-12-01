@@ -71,3 +71,8 @@ Posts: Domain Expansion publicado a 22/11 23:02 UTC (01:02 hora do utilizador, ~
 - pre_publish_check: 5 PASS, 3 WARN, 2 FAIL. FAIL do título = falso alarme (lê a 1.ª linha da descrição). FAIL 'promessa' = por desenho do script (cena-gatilho de 138 s antes de 'reborn' nas legendas; a promessa vem do título/thumbnail). WARN: volume -15,8 (meta -14), plano de 31 s a partir de 150 s, aviso fan-made ausente (original, não aplicável).
 - Canal: o utilizador vai renomear o canal existente para 'If Second Life' (@ifsecondlife); o token atual continua válido.
 - Por fazer pelo utilizador: thumbnail, declaração de IA (vozes sintéticas), publicar, dizer a hora exata.
+
+## Killer's Only Child (01/12/2026)
+- What If You Were Reborn as Your Killer's Only Child? Script v04 (docs/SCRIPT_KILLER_v04_01DEZ.md, 1.575 palavras) aprovado pelo utilizador a 01/12 ("aprovo"). Enviado à Ifsuperhero com notas de produção (Take 01 POV, sem arma, motivos: chave B-14, crachá, mãos do Victor, torre da Central Station).
+- Duplicados (API 01/12): só dois "Reborn as Your Killer's Son?" (1,5 mil e 1,1 mil views); o título exato não existe.
+- Autorização de upload: NÃO dada para este vídeo.
