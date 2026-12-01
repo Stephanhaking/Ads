@@ -103,6 +103,10 @@ export function handSVG(W, ang, side, hr, skin, pose = 'relaxed', held = null) {
   const r = hr, fw = r * 0.34, ys = [-0.48, -0.16, 0.16, 0.46].map((k) => k * r); // finger rows (index ... little), thumb on -y
   let back = '', palm = '', front = '';
   palm = `<path d="M ${f(-0.3 * r)} ${f(-0.55 * r)} L ${f(0.95 * r)} ${f(-0.62 * r)} Q ${f(1.15 * r)} 0 ${f(0.95 * r)} ${f(0.62 * r)} L ${f(-0.3 * r)} ${f(0.5 * r)} Q ${f(-0.45 * r)} 0 ${f(-0.3 * r)} ${f(-0.55 * r)} Z" fill="${m.base}" ${L}/><path d="M ${f(0.2 * r)} ${f(0.1 * r)} L ${f(0.95 * r)} ${f(0.18 * r)} Q ${f(1.1 * r)} ${f(0.4 * r)} ${f(0.95 * r)} ${f(0.62 * r)} L ${f(0.1 * r)} ${f(0.5 * r)} Z" fill="${m.shadow}" opacity=".7"/>`;
+  if (pose === 'pointCam') { const fist = `<ellipse cx="0" cy="${f(0.35 * r)}" rx="${f(0.95 * r)}" ry="${f(0.8 * r)}" fill="${m.base}" ${L}/>` + [-0.45, -0.1, 0.25].map((x) => `<path d="M ${f(x * r)} ${f(0.75 * r)} Q ${f((x + 0.17) * r)} ${f(1.0 * r)} ${f((x + 0.34) * r)} ${f(0.75 * r)}" stroke="${OUT}" stroke-width="2.2" fill="none" opacity=".55"/>`).join('') + `<path d="M ${f(-0.2 * r)} ${f(0.6 * r)} Q ${f(0.45 * r)} ${f(0.45 * r)} ${f(0.75 * r)} ${f(0.75 * r)}" fill="none" stroke="${m.shadow}" stroke-width="4"/>`;
+    const tip = `<circle cx="${f(-0.1 * r)}" cy="${f(-0.25 * r)}" r="${f(0.52 * r)}" fill="${m.base}" ${L}/><circle cx="${f(-0.1 * r)}" cy="${f(-0.25 * r)}" r="${f(0.34 * r)}" fill="${m.highlight}" opacity=".6"/><ellipse cx="${f(-0.1 * r)}" cy="${f(-0.42 * r)}" rx="${f(0.2 * r)}" ry="${f(0.13 * r)}" fill="#f6d8c4" stroke="${m.line}" stroke-width="1.6"/>`;
+    const thumb = `<path d="M ${f(0.5 * r)} ${f(-0.05 * r)} Q ${f(0.95 * r)} ${f(-0.1 * r)} ${f(0.9 * r)} ${f(0.35 * r)}" stroke="${OUT}" stroke-width="${f(0.42 * r + 5)}" fill="none" stroke-linecap="round"/><path d="M ${f(0.5 * r)} ${f(-0.05 * r)} Q ${f(0.95 * r)} ${f(-0.1 * r)} ${f(0.9 * r)} ${f(0.35 * r)}" stroke="${m.base}" stroke-width="${f(0.42 * r)}" fill="none" stroke-linecap="round"/>`;
+    return `<g transform="translate(${f(W[0])} ${f(W[1])}) scale(${side} 1)">${fist}${tip}${thumb}</g>`; }
   if (pose === 'back') { const k = `<path d="M ${f(-0.3 * r)} ${f(-0.5 * r)} L ${f(0.9 * r)} ${f(-0.58 * r)} Q ${f(1.75 * r)} ${f(-0.45 * r)} ${f(1.85 * r)} 0 Q ${f(1.75 * r)} ${f(0.5 * r)} ${f(0.9 * r)} ${f(0.58 * r)} L ${f(-0.3 * r)} ${f(0.5 * r)} Q ${f(-0.45 * r)} 0 ${f(-0.3 * r)} ${f(-0.5 * r)} Z" fill="${m.base}" ${L}/>` + `<path d="M ${f(0.05 * r)} ${f(0.05 * r)} L ${f(0.9 * r)} ${f(0.15 * r)} Q ${f(1.7 * r)} ${f(0.25 * r)} ${f(1.8 * r)} ${f(0.1 * r)} Q ${f(1.7 * r)} ${f(0.5 * r)} ${f(0.9 * r)} ${f(0.58 * r)} L ${f(-0.2 * r)} ${f(0.48 * r)} Z" fill="${m.shadow}" opacity=".6"/>` + [-0.3, 0, 0.3].map((y) => `<path d="M ${f(1.05 * r)} ${f(y * r)} L ${f(1.6 * r)} ${f(y * r * 0.9)}" stroke="${m.line}" stroke-width="2" opacity=".6"/>`).join('') + `<path d="M ${f(0.85 * r)} ${f(-0.45 * r)} Q ${f(0.95 * r)} 0 ${f(0.85 * r)} ${f(0.45 * r)}" stroke="${m.line}" stroke-width="2" fill="none" opacity=".5"/>`;
     return `<g transform="translate(${f(W[0])} ${f(W[1])}) rotate(${f(ang * 57.2958)}) scale(1 ${side})">${k}</g>`; }
   const lens = { relaxed: [0.85, 0.95, 0.9, 0.7], fist: [0, 0, 0, 0], hold: [0.25, 0.25, 0.25, 0.2], point: [1.15, 0, 0, 0] }[pose] || [0.85, 0.95, 0.9, 0.7];
@@ -189,10 +193,10 @@ export function figure(x, y, s, P, o) {
     let fv = [-inw, -0.35, 1]; const dp = fv[0] * u[0] + fv[1] * u[1] + fv[2] * u[2]; fv = fv.map((c, i) => c - dp * u[i]); const fl = Math.hypot(...fv) || 1; fv = fv.map((c) => c / fl);
     const d = u.map((c, i) => c * Math.cos(el) + fv[i] * Math.sin(el));
     const S = [hx + sd * (sw - 10) * s, shY + 24 * s], E = [S[0] + sd * u[0] * B.ua * s, S[1] + u[1] * B.ua * s], W = [E[0] + sd * d[0] * B.fa * s, E[1] + d[1] * B.fa * s];
-    return { S, E, W, z: (u[2] + d[2] * 0.8) * zs, up: W[1] < S[1] - 10 * s }; };
-  const arm = (sd, a0) => { let S, E, W, a, z3 = 0, up3 = false;
+    return { S, E, W, z: (u[2] + d[2] * 0.8) * zs, up: W[1] < S[1] - 10 * s, hz: (u[2] * B.ua + d[2] * B.fa) / (B.ua + B.fa) * zs, fore: Math.hypot(d[0], d[1]) }; };
+  const arm = (sd, a0) => { let S, E, W, a, z3 = 0, up3 = false, hz3 = 0, fore3 = 1;
     const q = (P.arm3 || [])[sd < 0 ? 0 : 1];
-    if (q) { const r3 = arm3(sd, q); S = r3.S; E = r3.E; W = r3.W; z3 = r3.z; up3 = r3.up; const ua = Math.atan2(sd * (E[0] - S[0]), E[1] - S[1]), fa = Math.atan2(sd * (W[0] - E[0]), W[1] - E[1]); a = [ua, fa - ua]; }
+    if (q) { const r3 = arm3(sd, q); S = r3.S; E = r3.E; W = r3.W; z3 = r3.z; up3 = r3.up; hz3 = r3.hz; fore3 = r3.fore; const ua = Math.atan2(sd * (E[0] - S[0]), E[1] - S[1]), fa = Math.atan2(sd * (W[0] - E[0]), W[1] - E[1]); a = [ua, fa - ua]; }
     else { a = [a0[0], clamp(a0[1], -2.53, 0)]; S = [hx + sd * (sw - 10) * s, shY + 24 * s]; E = [S[0] + sd * Math.sin(a[0]) * B.ua * s, S[1] + Math.cos(a[0]) * B.ua * s]; W = [E[0] + sd * Math.sin(a[0] + a[1]) * B.fa * s, E[1] + Math.cos(a[0] + a[1]) * B.fa * s]; }
     const _z = z3, _up = up3;
     const sl = o.coat ? 'coat' : top, aw = B.armW * s * (o.sleeveless ? 0.9 : 1), hr = 19 * s * (o.body === 'adult' ? 1.15 : 1) * 1.3;
@@ -214,7 +218,9 @@ export function figure(x, y, s, P, o) {
     // the hand: pivot at the wrist, along the forearm (+ wrist bend), thumb on the inner side; held objects ride in it
     const i = sd < 0 ? 0 : 1, pose = (P.hands || [])[i] || 'relaxed', held = (P.hold || [])[i] || null, wr = ((P.wrist || [])[i] || 0) * sd;
     const ang = Math.atan2(dy, dx) + wr, side = sd > 0 ? 1 : -1, Hc = [W[0] + Math.cos(ang) * hr * 1.0, W[1] + Math.sin(ang) * hr * 1.0];
-    w += handSVG([W[0] - dx * 3 * s, W[1] - dy * 3 * s], ang, Math.cos(Math.atan2(dy, dx)) * side >= 0 ? side : -side, hr, skin, pose, held);
+    // perspective: a hand closer to the camera is bigger; pointing almost straight at the camera -> foreshortened finger
+    const hrP = hr * (1 + 0.6 * Math.max(0, hz3)), poseP = pose === 'point' && fore3 < 0.55 ? 'pointCam' : pose;
+    w += handSVG([W[0] - dx * 3 * s, W[1] - dy * 3 * s], poseP === 'pointCam' ? 0 : ang, Math.cos(Math.atan2(dy, dx)) * side >= 0 ? side : -side, hrP, skin, poseP, held);
     return { svg: w, upper: capsule(S, E, aw, aw * 0.86), H: Hc, z: _z, up: _up }; };
   const AL = arm(-1, (P.arms || [[0.16, -0.3], [0.16, -0.3]])[0]), AR = arm(1, (P.arms || [[0.16, -0.3], [0.16, -0.3]])[1]);
   // cast shadows of the arms onto the torso where they overlap (offset away from the key light)
