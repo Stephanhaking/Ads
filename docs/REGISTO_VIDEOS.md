@@ -76,3 +76,4 @@ Posts: Domain Expansion publicado a 22/11 23:02 UTC (01:02 hora do utilizador, ~
 - What If You Were Reborn as Your Killer's Only Child? Script v04 (docs/SCRIPT_KILLER_v04_01DEZ.md, 1.575 palavras) aprovado pelo utilizador a 01/12 ("aprovo"). Enviado à Ifsuperhero com notas de produção (Take 01 POV, sem arma, motivos: chave B-14, crachá, mãos do Victor, torre da Central Station).
 - Duplicados (API 01/12): só dois "Reborn as Your Killer's Son?" (1,5 mil e 1,1 mil views); o título exato não existe.
 - Autorização de upload: NÃO dada para este vídeo.
+- Killer carregado PRIVADO a 01/12 (autorização "pvt" do utilizador nesta sessão): ID jU56SN8Cyy8, sem data, sem thumbnail. mp4 10:41, -14 LUFS, commit aeed690. pre_publish_check: 6 PASS, 3 WARN, 1 FAIL (promessa aos 46,6 s, esperado pelo hook POV; pico 0,2 dBFS; 1 silêncio > 0,8 s). Por fazer pelo utilizador: thumbnail, declaração de IA, publicar, hora exata.
