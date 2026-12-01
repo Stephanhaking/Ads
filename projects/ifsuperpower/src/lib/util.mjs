@@ -20,7 +20,7 @@ export const def = (s) => { CTX.defs.push(s); };
 export const px = (n) => n / CTX.z; // screen pixels -> world units at the current camera zoom
 // blink: seeded intervals of 2.5–4 s, a 3-frame close/open on the eyelid. Returns lid closure 0..1
 export const blink = (t, seed) => { let at = 0.6 + rand(seed, 0) * 1.5, i = 1;
-  while (at < t - 0.2) { at += 2.5 + rand(seed, i++) * 1.5; }
+  while (at < t - 0.2) { at += 2 + rand(seed, i++) * 3; }
   const fr = Math.round((t - at) * 30); return fr === 0 ? 0.6 : fr === 1 ? 1 : fr === 2 ? 0.5 : 0; };
 // idle breathing: scaleY 1 -> 1.012 anchored at the feet, ~0.9 Hz, phase-offset per character
-export const breath = (t, seed) => 1 + 0.006 * (1 - Math.cos(2 * Math.PI * 0.9 * t + rand(seed, 99) * 6.28));
+export const breath = (t, seed) => 1 + 0.0012 * (1 - Math.cos(2 * Math.PI * t / 3.5 + rand(seed, 99) * 6.28));

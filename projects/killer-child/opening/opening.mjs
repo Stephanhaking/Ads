@@ -1,73 +1,134 @@
-// The first 30 s of "What If You Were Reborn as Your Killer's Only Child?", in script order, timed to the narration
-// (Iapetus) and Victor's own voice (Orus). Everything is seen through YOUR eyes: Leo in the garage, then the newborn.
+// The first 30 s of "What If You Were Reborn as Your Killer's Only Child?" (v2): rigged hands (wrist pivot, palm, thumb,
+// fingers, 4 poses, held objects ride the hand), eased/arced/lagged arm motion with overshoot, idle breathing + blinks,
+// a 24-frame walk cycle with planted feet, no black longer than 12 frames, a phone close-up, the car edge in the
+// floor shot, and the delivery room labelled as such.
 import fs from 'fs';
-import { figure } from '../../ifsuperpower/src/characters/figure.mjs';
+import { figure, handSVG } from '../../ifsuperpower/src/characters/figure.mjs';
 import { M } from '../../ifsuperpower/src/style/palette.mjs';
 import { OUT } from '../../ifsuperpower/src/style/lines.mjs';
-import { compose, camAt, f, clamp, lerp, easeOut, blink, breath } from '../../enemy-baby/src/base.mjs';
-import { easeIn } from '../../ifsuperpower/src/lib/util.mjs';
-import { act, mergeP, key, phone, fist, garage, stairs, VICTOR, R, ease } from '../takes/takes.mjs';
+import { compose, camAt, f, clamp, lerp, easeOut, blink, breath, spring } from '../../enemy-baby/src/base.mjs';
+import { easeIn, easeInOut } from '../../ifsuperpower/src/lib/util.mjs';
+import { garage, VICTOR } from '../takes/takes.mjs';
 const TL = JSON.parse(fs.readFileSync(new URL('./timeline.json', import.meta.url)));
 export const TOTAL = TL.total;
+const ease = (x) => easeInOut(clamp(x));
 const talkV = (id, g) => { const s = TL[id]; if (!s || g < s.start || g >= s.end) return null; const e = s.env, i = Math.floor((g - s.start) * 30), lv = e[i] || 0, d = lv - (e[i - 2] || 0);
   return { mouth: lv > 0.5 ? 'open' : lv > 0.22 ? 'o' : lv > 0.08 ? 'smile' : 'neutral', headLag: [0, -Math.max(0, d) * 8] }; };
+// ---------- arm motion: keyed poses, ease in-out, shoulder leads / elbow +2 frames / wrist +4 frames, spring settle
+// key: [time, {arms:[[sh,el],[sh,el]], wrist:[a,b]}]. Returns { arms, wrist } for time t.
+function armTrack(t, keys) {
+  const at = (tt) => { let i = 0; while (i < keys.length - 1 && tt >= keys[i + 1][0]) i++; const [ta, A] = keys[i], [tb, B] = keys[Math.min(i + 1, keys.length - 1)];
+    if (tb <= ta || tt >= tb) return [A, B, 1]; const d = Math.min(tb - ta, 0.5), u = clamp((tt - ta) / d); return [A, B, u]; };
+  const mixJ = (j, lag, sp) => [0, 1].map((side) => { const [A, B, u] = at(t - lag), a = A.arms[side][j], b = B.arms[side][j];
+    const k = sp ? spring(u * 1.25, 160, 13) : ease(u); return a + (b - a) * k; });
+  const sh = mixJ(0, 0, false), el = mixJ(1, 2 / 30, false), wr = [0, 1].map((side) => { const [A, B, u] = at(t - 4 / 30); const a = (A.wrist || [0, 0])[side], b = (B.wrist || [0, 0])[side]; return a + (b - a) * spring(u * 1.25, 160, 11); });
+  // arcs: the hand travels on a curve because shoulder and elbow move at different times; add a tiny lift mid-move
+  return { arms: [[sh[0], el[0]], [sh[1], el[1]]], wrist: wr }; }
 const vig = (op = 0.6) => `<defs><radialGradient id="vigO" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#05080c" stop-opacity="0"/><stop offset="1" stop-color="#05080c" stop-opacity="${op}"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#vigO)"/>`;
-// the eyelids of whoever we are (POV blink / waking up): two dark shapes closing from top and bottom
 const lids = (k) => k <= 0.001 ? '' : `<path d="M 0 0 L 1920 0 L 1920 ${f(560 * k)} Q 960 ${f(700 * k)} 0 ${f(560 * k)} Z" fill="#06070a"/><path d="M 0 1080 L 1920 1080 L 1920 ${f(1080 - 540 * k)} Q 960 ${f(1080 - 660 * k)} 0 ${f(1080 - 540 * k)} Z" fill="#06070a"/>`;
 const hud = (clock, chap) => `<g><rect x="${f(1860 - clock.length * 22 - 60)}" y="34" width="${clock.length * 22 + 60}" height="70" rx="35" fill="${M.label}" stroke="${OUT}" stroke-width="3.5"/><text x="1830" y="82" text-anchor="end" font-family="Liberation Mono" font-weight="bold" font-size="38" fill="#2e221c">${clock}</text></g><g><rect x="56" y="956" width="${chap.length * 21 + 64}" height="66" rx="33" fill="${M.chip}"/><text x="88" y="1000" font-family="Liberation Sans" font-weight="bold" font-size="32" fill="${M.label}">${chap}</text></g>`;
+// ---------- held objects, drawn in the hand's local frame (+x = along the fingers) ----------
+const KEY = (swing) => (r) => `<g transform="translate(${f(r * 0.9)} ${f(-r * 0.2)}) rotate(${f(70 + swing)})"><circle cx="0" cy="0" r="${f(r * 0.32)}" fill="#d4a845" stroke="${OUT}" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="0" cy="0" r="${f(r * 0.13)}" fill="${M.paper.base}"/><path d="M ${f(r * 0.3)} ${f(-r * 0.08)} L ${f(r * 1.45)} ${f(-r * 0.08)} L ${f(r * 1.45)} ${f(r * 0.22)} L ${f(r * 1.25)} ${f(r * 0.22)} L ${f(r * 1.25)} ${f(r * 0.08)} L ${f(r * 1.05)} ${f(r * 0.08)} L ${f(r * 1.05)} ${f(r * 0.24)} L ${f(r * 0.85)} ${f(r * 0.24)} L ${f(r * 0.85)} ${f(r * 0.08)} L ${f(r * 0.3)} ${f(r * 0.08)} Z" fill="#d4a845" stroke="${OUT}" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M ${f(-r * 0.2)} ${f(r * 0.25)} L ${f(-r * 0.5)} ${f(r * 0.9)}" stroke="#6a5a48" stroke-width="2.5"/><g transform="translate(${f(-r * 0.5)} ${f(r * 0.9)}) rotate(${f(-70 - swing * 1.6)})"><rect x="${f(-r * 0.7)}" y="0" width="${f(r * 1.4)}" height="${f(r * 0.8)}" rx="${f(r * 0.1)}" fill="#f2e6c8" stroke="${OUT}" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="0" y="${f(r * 0.55)}" text-anchor="middle" font-family="Liberation Mono" font-weight="bold" font-size="${f(r * 0.42)}" fill="#3a2a1a">B-14</text></g></g>`;
+const PHONE = (lit) => (r) => `<g transform="translate(${f(r * 1.0)} 0) rotate(90)"><rect x="${f(-r * 0.62)}" y="${f(-r * 1.15)}" width="${f(r * 1.24)}" height="${f(r * 2.3)}" rx="${f(r * 0.18)}" fill="#22242c" stroke="${OUT}" stroke-width="3" vector-effect="non-scaling-stroke"/><rect x="${f(-r * 0.5)}" y="${f(-r * 0.98)}" width="${f(r)}" height="${f(r * 1.9)}" rx="${f(r * 0.06)}" fill="${lit ? '#a8d8f8' : '#14161c'}"/>${lit ? `<text x="0" y="${f(r * 0.25)}" text-anchor="middle" font-family="Liberation Sans" font-weight="bold" font-size="${f(r * 0.9)}" fill="#1a2a4a" transform="rotate(-90)">V</text>` : ''}</g>`;
+// Leo's own forearm + hand from the bottom of the frame (POV): a sleeve tube from off-screen to the wrist, then a rigged hand
+function povArm(base, wrist, ang, side, hr, pose, held, sleeve = 'teeBlue') { const dx = wrist[0] - base[0], dy = wrist[1] - base[1], l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l, w0 = hr * 1.5, w1 = hr * 1.05;
+  const tube = `M ${f(base[0] + nx * w0)} ${f(base[1] + ny * w0)} L ${f(wrist[0] + nx * w1)} ${f(wrist[1] + ny * w1)} L ${f(wrist[0] - nx * w1)} ${f(wrist[1] - ny * w1)} L ${f(base[0] - nx * w0)} ${f(base[1] - ny * w0)} Z`;
+  const cuff = `M ${f(wrist[0] + nx * w1 * 1.05)} ${f(wrist[1] + ny * w1 * 1.05)} L ${f(wrist[0] - nx * w1 * 1.05)} ${f(wrist[1] - ny * w1 * 1.05)}`;
+  return `<path d="${tube}" fill="${M[sleeve].base}" stroke="${OUT}" stroke-width="4" vector-effect="non-scaling-stroke"/><path d="M ${f(base[0])} ${f(base[1])} L ${f(wrist[0])} ${f(wrist[1])} L ${f(wrist[0] - nx * w1)} ${f(wrist[1] - ny * w1)} L ${f(base[0] - nx * w0)} ${f(base[1] - ny * w0)} Z" fill="${M[sleeve].shadow}"/>` +
+    handSVG(wrist, ang, side, hr, 'skin', pose, held) + `<path d="${cuff}" stroke="${OUT}" stroke-width="4" vector-effect="non-scaling-stroke"/>`; }
 
-// A) 0 – 8.4: the garage, your eyes. Victor close; you tap your badge twice and hold out the key; his phone buzzes;
-//    he reads "V", goes white, grabs your collar, hesitates, pushes. You fall. Black. You open your eyes on the ceiling.
-function garageScene(t, g) { const S = garage(g);
-  const P = mergeP(act(t, [[0, { ex: 'neutral', arms: [[0.16, -0.32], [0.16, -0.32]], look: [0, 0.1] }], [1.6, { arms: [[0.16, -0.32], [0.85, -2.2]], look: [0.1, 0.8], ex: 'neutral' }], [2.6, { ex: 'shock', look: [0, 0.5] }], [3.4, { ex: 'clench', arms: [[1.35, -1.2], [1.35, -1.2]], look: [0, 0] }], [4.1, { ex: 'worried' }], [4.25, { ex: 'clench' }]]),
-    { blink: t < 2.6 ? blink(t, 21) : 0, breath: breath(t, 21), tilt: t > 3.4 && t < 4.3 ? 0.02 * Math.sin(t * 31) : 0 });
-  const V = figure(960, 2350, 3.0, P, VICTOR), push = t > 4.3, lead = push ? easeIn((t - 4.3) / 0.22) : 0, grab = clamp((t - 3.4) / 0.35);
-  const cam = camAt(1.0 + 0.05 * ease(t / 3) + grab * 0.12 - lead * 0.5, 960, 760 - lead * 260, { rot: lead * 14, sx: (t > 1.6 && t < 2.5 ? Math.sin(t * 90) * 1.5 : 0) + (t > 3.4 && t < 4.3 ? Math.sin(t * 40) * 3 : 0) });
-  const read = t > 1.8 && t < 3.4;
-  let v = compose(S, cam, V.svg + (read ? phone(V.hR[0] - 10, V.hR[1] - 50, 2.2, 1) + `<ellipse cx="${f(V.head[0])}" cy="${f(V.head[1])}" rx="200" ry="220" fill="#a8d8f8" opacity=".12"/>` : ''), { over: S.over });
-  const handY = 1180 - 240 * ease(t / 0.6) + (push ? 420 * easeIn((t - 4.3) / 0.22) : 0), tap = t > 0.5 && t < 1.2 ? Math.abs(Math.sin((t - 0.5) * 9)) * 30 : 0;
-  v += fist(1350, handY + 40, 1.7) + key(1390, handY - 60, 2.2, -20, t > 0.9 && t < 1.8 ? 0.7 : 0) + fist(520, handY + 70 - tap, 1.7);
+// A) 0 – 4.5 s: the garage through your eyes. Push-in 1.0 -> 1.08 on Victor's face; your left hand holds out the
+//    swinging B-14 key, your right hand taps your badge twice; his phone buzzes; close-up on "V"; he grabs your collar
+//    (fists), hesitates, pushes.
+const VK = [[0, { arms: [[0.16, -0.32], [0.16, -0.32]] }], [1.35, { arms: [[0.16, -0.32], [0.95, -2.2]], wrist: [0, -0.4] }], [2.85, { arms: [[0.16, -0.32], [0.95, -2.2]], wrist: [0, -0.4] }],
+  [3.05, { arms: [[1.35, -1.25], [1.35, -1.25]], wrist: [0.2, 0.2] }], [4.0, { arms: [[1.3, -1.1], [1.3, -1.1]], wrist: [0.1, 0.1] }], [4.25, { arms: [[1.5, -0.35], [1.5, -0.35]], wrist: [-0.2, -0.2] }]];
+function victorGarage(t, g, cam0) { const A = armTrack(t, VK), phoneOut = t > 1.35 && t < 3.0, grab = t > 3.0;
+  const P = { ...A, ex: t < 2.05 ? 'neutral' : t < 2.9 ? 'shock' : t < 4.0 ? 'clench' : t < 4.15 ? 'worried' : 'clench', look: t < 1.4 ? [0, 0.1] : t < 2.9 ? [0.15, 0.85] : [0, 0],
+    blink: t < 2.05 ? blink(t, 21) : 0, breath: breath(t, 21), hands: [grab ? 'fist' : 'relaxed', grab ? 'fist' : phoneOut ? 'hold' : 'relaxed'], hold: [null, phoneOut ? PHONE(t > 1.6) : null],
+    tilt: t > 3.05 && t < 4.2 ? 0.015 * Math.sin(t * 29) : 0.006 * Math.sin(t * 1.3), headLag: [0.8 * Math.sin(t * 0.9), 0] };
+  return figure(960, 2350, 3.0, P, VICTOR); }
+function garageScene(t, g) { const S = garage(g), push = t > 4.25, lead = push ? easeIn((t - 4.25) / 0.22) : 0, grab = clamp((t - 3.05) / 0.4);
+  const V = victorGarage(t, g);
+  const cam = camAt(lerp(1.0, 1.08, ease(t / 4.2)) + grab * 0.06 - lead * 0.5, 960, 760 - lead * 260, { rot: lead * 14, sx: (t > 1.35 && t < 2.0 ? Math.sin(t * 90) * 1.2 : 0) + (t > 3.05 && t < 4.25 ? Math.sin(t * 40) * 2.5 : 0) });
+  let v = compose(S, cam, V.svg + (t > 1.6 && t < 3.0 ? `<ellipse cx="${f(V.head[0])}" cy="${f(V.head[1])}" rx="220" ry="240" fill="#a8d8f8" opacity="${f(0.13 * clamp((t - 1.6) / 0.3))}"/>` : ''), { over: S.over });
+  // your arms (POV): left offers the key (it swings on its ring), right taps the badge twice then rises when he grabs you
+  const rise = ease(t / 0.6), drop = push ? 480 * easeIn((t - 4.25) / 0.22) : 0, swing = 14 * Math.sin(t * 5.1) * Math.exp(-Math.max(0, t - 1.5) * 0.4) + 6 * Math.sin(t * 2.3);
+  const tap = t > 0.55 && t < 1.25 ? Math.abs(Math.sin((t - 0.55) * Math.PI / 0.35)) : 0, flinch = grab * 60;
+  const L = [lerp(1500, 1330, rise), lerp(1300, 820, rise) + drop + flinch], Rw = [lerp(420, 560, rise) - tap * 30, lerp(1300, 900, rise) + tap * 110 + drop + flinch * 1.2];
+  v += povArm([1700, 1400], L, -2.25, 1, 92, 'hold', KEY(swing)) + povArm([220, 1400], Rw, tap > 0.3 ? -1.25 : -1.05, -1, 92, tap > 0.3 ? 'point' : 'relaxed', null);
   return v + vig(); }
-function fall(t) { const k = clamp(t / 1.4), hit = [0.3, 0.62, 0.9].some((h) => Math.abs(k - h) < 0.035); return stairs(t, k) + `<rect width="1920" height="1080" fill="#000" opacity="${f(hit ? 0.65 : 0.15 + 0.6 * k)}"/>`; }
-// B/C) on your back at the foot of the stairs: the tube light, his face above you; "I'm sorry, Leo. Breathe."; then he
-//      straightens up and walks away out of frame, the light flickers
-function above(g) { const u = g - 6.6, open = ease(u / 0.9), leave = clamp((g - TL.n2.start - 0.2) / 1.4);
-  const P = mergeP({ ex: 'worried', blink: blink(u, 23), breath: breath(u, 23), look: [0, 0.9], arms: [[1.0, -0.4], [1.0, -0.4]], crouch: 0.4 - 0.4 * leave }, talkV('v1', g) || {}, g > TL.v1.start ? { tilt: 0.02 * Math.sin(g * 4) } : {});
-  const V = figure(0, 0, 2.4, P, VICTOR), up = easeIn(leave);
-  const flick = g > TL.n2.start + 0.4 && Math.sin(g * 37) > 0.6 ? 0.5 : 0;
-  let inner = `<rect x="-1000" y="-1000" width="3000" height="3000" fill="#7a8488"/><rect x="200" y="140" width="1520" height="30" rx="14" fill="#f4fbff" opacity="${f(1 - flick)}"/><ellipse cx="960" cy="150" rx="900" ry="180" fill="#dff4ff" opacity="${f(0.35 * (1 - flick))}"/>`;
-  inner += `<g transform="translate(${f(960 - V.head[0] + up * 140)} ${f(470 - up * 900 - V.head[1])})">${V.svg}</g>`;
-  const dark = g > TL.n2.end ? clamp((g - TL.n2.end) / 0.5) : 0;
-  return `<g transform="rotate(8 960 540)" ${open < 0.5 ? 'filter="url(#fgblur)"' : ''}>${inner}</g><rect width="1920" height="1080" fill="#000" opacity="${f(Math.max(1 - open * 0.92, dark))}"/>${lids(g < TL.v1.end ? 0.18 + 0.1 * Math.sin(g * 1.7) : 0.25 + 0.6 * clamp((g - TL.n2.start) / 1.8))}${vig(0.7)}`; }
-// D) darkness, then a crack of light that floods white
-function dark(g) { const k = clamp((g - (TL.n4.start - 0.4)) / 1.0); return `<rect width="1920" height="1080" fill="#000"/>` + (k > 0 ? `<rect width="1920" height="1080" fill="#fffaf2" opacity="${f(k)}"/>` + lids(1 - k) : ''); }
-// E/F) the delivery room, through the newborn's eyes: too much light, then the same face, crying with joy, so close;
-//      "Hello, my son," he whispers. "Welcome home."
-function delivery(g) { const u = g - TL.n4.start, white = clamp(1 - u / 2.2), sharp = clamp((u - 0.8) / 1.5);
-  const P = mergeP({ ex: g > TL.v2.start ? 'smile' : 'grin', blink: blink(u, 25), breath: breath(u, 25), look: [0, 0.3], arms: [[1.15, -1.5], [1.15, -1.5]], tilt: 0.03 * Math.sin(u * 0.9) }, talkV('v2', g) || talkV('v3', g) || {});
-  const V = figure(0, 0, 3.4, P, { ...VICTOR, top: 'scrubs', coat: false, bottom: 'scrubs', vneck: true });
-  const z = lerp(1.0, 1.08, ease(u / 12));
+// A2) 2.05 – 2.85 s (inserted): close-up of the phone in his hand — one letter, V
+function phoneCU(t) { const S = garage(t + 2), V = victorGarage(t + 2.05, t), hR = V.hR;
+  const cam = camAt(lerp(2.9, 3.15, ease(t / 0.8)), hR[0] + 60, hR[1] - 10, { sx: Math.sin(t * 70) * 1.2 });
+  return compose(S, cam, V.svg, { over: S.over }) + `<rect width="1920" height="1080" fill="#a8d8f8" opacity=".05"/>` + vig(0.7); }
+// B) the fall (1.2 s, impacts), ≤ 12 frames of near-black, then the floor shot
+function fall(t) { const k = clamp(t / 1.2), hit = [0.3, 0.62, 0.9].some((h) => Math.abs(k - h) < 0.035); let v = `<rect width="1920" height="1080" fill="#5a6468"/>`;
+  for (let i = -2; i < 10; i++) { const y = ((i * 180 + t * 2600) % 2160) - 540; v += `<rect x="-200" y="${f(y)}" width="2400" height="120" fill="#8a9296"/><rect x="-200" y="${f(y)}" width="2400" height="22" fill="#e8c84a"/><rect x="-200" y="${f(y + 120)}" width="2400" height="60" fill="#3e464a"/>`; }
+  return `<g transform="rotate(${f(-20 + 140 * k)} 960 540) scale(1.6)" transform-origin="960 540">${v}</g><rect width="1920" height="1080" fill="#000" opacity="${f(hit ? 0.55 : 0.1 + 0.5 * k)}"/>`; }
+// C) on your back at the foot of the stairs. From the first frame: a car's bumper + wheel on the left, the bottom step
+//    on the right, the tube light above. His face above you: "I'm sorry, Leo. Breathe."
+const CAR = `<g><rect x="-80" y="560" width="520" height="700" rx="60" fill="#3a4a64" stroke="${OUT}" stroke-width="5"/><rect x="-80" y="560" width="520" height="80" rx="30" fill="#c8ccd0" stroke="${OUT}" stroke-width="4"/><circle cx="250" cy="1000" r="170" fill="#1e1e22" stroke="${OUT}" stroke-width="5"/><circle cx="250" cy="1000" r="80" fill="#8a9098" stroke="${OUT}" stroke-width="4"/><rect x="330" y="660" width="90" height="46" rx="12" fill="#ffd890" stroke="${OUT}" stroke-width="3"/><ellipse cx="380" cy="690" rx="160" ry="70" fill="#ffd890" opacity=".18"/></g>`;
+const STEP = `<g><path d="M 1500 1080 L 1560 820 L 1980 820 L 1980 1080 Z" fill="#8a9296" stroke="${OUT}" stroke-width="4"/><path d="M 1560 820 L 1980 820 L 1980 850 L 1553 850 Z" fill="#e8c84a"/></g>`;
+function above(g) { const u = g - TL.fallEnd, open = ease(u / 0.35);
+  const A = armTrack(u, [[0, { arms: [[1.0, -0.5], [1.0, -0.5]] }], [1.2, { arms: [[1.15, -0.8], [0.9, -0.5]], wrist: [0.3, 0] }], [3.0, { arms: [[1.0, -0.5], [1.0, -0.5]] }]]);
+  const P = { ...A, ex: 'worried', blink: blink(u, 23), breath: breath(u, 23), look: [0, 0.9], crouch: 0.4, hands: ['relaxed', 'relaxed'], ...(talkV('v1', g) || {}), tilt: 0.015 * Math.sin(g * 1.7) };
+  const V = figure(0, 0, 2.4, P, VICTOR);
+  let inner = `<rect x="-1000" y="-1000" width="3000" height="3000" fill="#7a8488"/><rect x="200" y="140" width="1520" height="30" rx="14" fill="#f4fbff"/><ellipse cx="960" cy="150" rx="900" ry="180" fill="#dff4ff" opacity=".35"/>`;
+  inner += `<g transform="translate(${f(960 - V.head[0])} ${f(470 - V.head[1])})">${V.svg}</g>`;
+  return `<g transform="rotate(8 960 540)">${inner}</g>${CAR}${STEP}<rect width="1920" height="1080" fill="#000" opacity="${f(0.85 * (1 - open))}"/>${lids(0.14 + 0.08 * Math.sin(g * 1.7))}${vig(0.7)}`; }
+// D) "Then he walks away." Floor-level: you see him from behind, he walks to the stairwell door. 24-frame walk cycle
+//    (0.8 s per stride) with contact / down / passing / up, planted feet, bob, counter-swing arms (1.5-frame lag),
+//    hip/shoulder counter-rotation, steady head. Lids slowly close.
+export function walkState(tt, y0, stride, scale) { const T = 24 / 30, p = ((tt / T) % 1 + 1) % 1, n = Math.floor(tt / T), half = T / 2, v = stride / half; // px per s (one step per half cycle)
+  const bodyY = y0 - v * tt, bob = 6 * (0.5 - 0.5 * Math.cos(4 * Math.PI * (p - 0.1)));                       // low at down (p≈.1), high at up (p≈.35)
+  // footprints: left contacts at k*T, right at k*T + half; a foot lands stride/2 ahead (up-screen) of the body
+  const foot = (phase0) => { const q = ((tt - phase0) / T % 1 + 1) % 1, k = Math.floor((tt - phase0) / T), land = y0 - v * (k * T + phase0) - stride / 2;
+    if (q < 0.5) return { y: land, lift: 0 };                                                                       // stance: planted
+    const s = (q - 0.5) / 0.5, next = land - 2 * stride, e = s * s * (3 - 2 * s); return { y: lerp(land, next, e), lift: Math.sin(Math.PI * s) }; }; // swing
+  const L = foot(0), R = foot(half), arm = (ph) => 0.32 * Math.sin(2 * Math.PI * (p - 1.5 / 24) + ph);
+  return { bodyY, bob, feet: [L.y - bodyY, R.y - bodyY], lift: [L.lift * 0.22, R.lift * 0.22], arms: [[0.16 + Math.max(0, arm(0)), -0.35 - 0.3 * Math.max(0, arm(0))], [0.16 + Math.max(0, arm(Math.PI)), -0.35 - 0.3 * Math.max(0, arm(Math.PI))]], tilt: 0.02 * Math.sin(2 * Math.PI * p), headLag: [-1.5 * Math.sin(2 * Math.PI * p), 0], p, n }; }
+function walkAway(g) { const u = g - TL.n2.start + 0.25, S = garage(g);
+  const sc = lerp(1.05, 0.86, ease(u / 2.2)), W = walkState(u, 1020, 70, sc);
+  const P = { arms: W.arms, lift: W.lift, feet: W.feet.map((d) => d), bob: W.bob, tilt: W.tilt, headLag: W.headLag, ex: 'neutral', breath: 1, hands: ['relaxed', 'relaxed'] };
+  const V = figure(1000, W.bodyY, sc, P, { ...VICTOR, backView: true });
+  const door = `<rect x="1180" y="150" width="300" height="600" fill="#5e6a70" stroke="${OUT}" stroke-width="4"/><rect x="1205" y="180" width="250" height="250" fill="#8ec0d8" opacity=".6"/><rect x="1205" y="720" width="250" height="30" fill="#3e464a"/><rect x="1230" y="100" width="200" height="40" rx="6" fill="#3a8a4a"/><text x="1330" y="130" text-anchor="middle" font-family="Liberation Sans" font-weight="bold" font-size="26" fill="#fff">EXIT</text>`;
+  const floor = `<rect x="-900" y="740" width="3800" height="900" fill="#7a8286"/><path d="M -900 900 L 2900 900" stroke="#e8c84a" stroke-width="10"/><path d="M 300 740 L 120 1700 M 1700 740 L 1880 1700" stroke="#e8c84a" stroke-width="8" opacity=".7"/>`;
+  const SS = { ...S, floor: floor + door };
+  const cam = camAt(1.05, 1000, 640, { rot: 6 });
+  return compose(SS, cam, V.svg, { over: S.over }) + CAR + lids(0.2 + 0.55 * ease((u - 0.8) / 1.6)) + vig(0.7); }
+// E) "Darkness." Not a black screen: the inside of closed eyelids — a deep red-brown field that pulses with the
+//    heartbeat, faint floaters. Then a crack of light floods white.
+function dark(g) { const u = g - TL.n2.end, beat = Math.pow(Math.max(0, Math.sin((g - TL.n3.start) * Math.PI / 0.75)), 6), flood = clamp((g - (TL.n4.start - 0.5)) / 0.8);
+  let v = `<defs><radialGradient id="lidR" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#5a1c18"/><stop offset=".6" stop-color="#2e0e0e"/><stop offset="1" stop-color="#140606"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#lidR)"/><rect width="1920" height="1080" fill="#a8302a" opacity="${f(0.22 * beat)}"/>`;
+  for (let i = 0; i < 6; i++) v += `<circle cx="${f(400 + i * 230 + 40 * Math.sin(g * 0.6 + i))}" cy="${f(420 + 120 * Math.sin(i * 1.7 + g * 0.4))}" r="${f(18 + i * 4)}" fill="none" stroke="#c8706a" stroke-width="2" opacity=".18"/>`;
+  return v + (flood > 0 ? `<rect width="1920" height="1080" fill="#fffaf2" opacity="${f(flood)}"/>` + lids(1 - flood) : ''); }
+// F) the delivery room through the newborn's eyes: same Victor (same white coat and tie over his clothes), crying
+//    with joy, a tear track on each cheek; his hands holding you at the bottom of the frame; slow push-in.
+function delivery(g) { const u = g - TL.n4.start, white = clamp(1 - u / 1.6), sharp = clamp((u - 0.5) / 1.2);
+  const A = armTrack(u, [[0, { arms: [[1.15, -1.6], [1.15, -1.6]] }], [6.0, { arms: [[1.2, -1.75], [1.1, -1.5]], wrist: [0.2, -0.1] }], [9.0, { arms: [[1.15, -1.6], [1.2, -1.7]] }]]);
+  const P = { ...A, ex: g > TL.v2.start ? 'smile' : 'grin', blink: blink(u, 25), breath: breath(u, 25), look: [0, 0.3], tilt: 0.02 * Math.sin(u * 0.9), hands: ['hold', 'hold'], ...(talkV('v2', g) || talkV('v3', g) || {}) };
+  const V = figure(0, 0, 3.4, P, VICTOR), z = lerp(1.0, 1.06, ease(u / 13));
   let inner = `<rect x="-1000" y="-1000" width="3000" height="3000" fill="#cfe2dc"/><rect x="-200" y="80" width="2300" height="40" fill="#f6fbff"/><ellipse cx="960" cy="100" rx="1100" ry="300" fill="#ffffff" opacity=".55"/><circle cx="420" cy="140" r="90" fill="#fff"/><circle cx="1500" cy="140" r="90" fill="#fff"/>`;
-  const hx = 960 - V.head[0], hy = 560 - V.head[1];
-  inner += `<g transform="translate(${f(960)} ${f(540)}) scale(${z.toFixed(4)}) translate(-960 -540)"><g transform="translate(${f(hx)} ${f(hy)})">${V.svg}</g>`;
-  // tears: two drops sliding from the eyes
-  const ty = (u * 60) % 120, ex0 = 960, ey0 = 560 + V.headR * 0.05, er = V.headR;
-  for (const sd of [-1, 1]) inner += `<path d="M ${f(ex0 + sd * er * 0.42)} ${f(ey0 + er * 0.2 + ty)} q ${f(-8)} 18 0 26 q 8 -8 0 -26 Z" fill="#bfe6fb" stroke="#6aa8d0" stroke-width="2" opacity="${f(0.9 * clamp(u / 1.5))}"/>`;
+  inner += `<g transform="translate(960 540) scale(${z.toFixed(4)}) translate(-960 -540)"><g transform="translate(${f(960 - V.head[0])} ${f(560 - V.head[1])})">${V.svg}</g>`;
+  // tears: wet lower lids + a glistening track from each eye's outer corner, drops collecting at the jaw
+  const er = V.headR, ex0 = 960, ey0 = 560, run = clamp(u / 2.5);
+  for (const sd of [-1, 1]) { const x = ex0 + sd * er * 0.52, y = ey0 + er * 0.08;
+    inner += `<path d="M ${f(x - er * 0.16)} ${f(y)} Q ${f(x)} ${f(y + er * 0.06)} ${f(x + er * 0.16)} ${f(y)}" stroke="#d8f2ff" stroke-width="5" fill="none" opacity=".85"/>`;
+    inner += `<path d="M ${f(x + sd * er * 0.06)} ${f(y + er * 0.04)} Q ${f(x + sd * er * 0.12)} ${f(y + er * 0.35 * run)} ${f(x + sd * er * 0.08)} ${f(y + er * 0.7 * run)}" stroke="#bfe6fb" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="${f(x + sd * er * 0.08)}" cy="${f(y + er * 0.7 * run)}" r="7" fill="#bfe6fb" stroke="#6aa8d0" stroke-width="2"/>`; }
   inner += '</g>';
-  // your own tiny hands at the bottom of the frame
-  const hb = 1000 - 40 * Math.sin(u * 2.2);
+  const hb = 1010 - 30 * Math.sin(u * 2.2);
   for (const [x, ph] of [[700, 0], [1220, 1.3]]) inner += `<ellipse cx="${x}" cy="${f(hb + 12 * Math.sin(u * 3 + ph))}" rx="70" ry="60" fill="${M.skinBaby.base}" stroke="${OUT}" stroke-width="4"/><path d="M ${x - 40} ${f(hb - 30 + 12 * Math.sin(u * 3 + ph))} q 10 -24 22 -4 q 10 -26 22 -2 q 10 -22 20 2" stroke="${M.skinBaby.line}" stroke-width="3" fill="none"/>`;
-  const blinkK = (() => { const b = blink(u, 77); return b; })();
-  return `<g ${sharp < 0.6 ? 'filter="url(#fgblur)"' : ''}>${inner}</g><rect width="1920" height="1080" fill="#fffaf2" opacity="${f(white)}"/>${lids(blinkK * 0.95)}${vig(0.4)}`; }
+  return `<g ${sharp < 0.5 ? 'filter="url(#fgblur)"' : ''}>${inner}</g><rect width="1920" height="1080" fill="#fffaf2" opacity="${f(white)}"/>${lids(blink(u, 77) * 0.95)}${vig(0.4)}`; }
 
+TL.fallStart = 4.47; TL.fallEnd = 4.47 + 1.2 + 0.3; // 9 frames of near-black after the fall, then the floor shot
 export function draw(g) { let v, clock = '11:47 P.M.', chap = 'I · The Garage';
-  if (g < 4.5) v = garageScene(g, g);
-  else if (g < 5.9) v = fall(g - 4.5);
-  else if (g < 6.6) v = `<rect width="1920" height="1080" fill="#000"/>`;
-  else if (g < TL.n3.start) v = above(g);
-  else if (g < TL.n4.start) v = dark(g);
-  else { v = delivery(g); clock = '11:58 P.M.'; }
-  if (g >= TL.n3.start - 0.1 && g < TL.n4.start + 1.6) return v + (g > TL.n4.start ? hud(clock, chap) : '');
-  v += hud(clock, chap);
-  if (g > TOTAL - 0.6) v += `<rect width="1920" height="1080" fill="#000" opacity="${f((g - (TOTAL - 0.6)) / 0.6)}"/>`;
-  return v; }
+  if (g < 2.05) v = garageScene(g, g);
+  else if (g < 2.85) v = phoneCU(g - 2.05);
+  else if (g < TL.fallStart) v = garageScene(g, g);
+  else if (g < TL.fallStart + 1.2) v = fall(g - TL.fallStart);
+  else if (g < TL.fallEnd) v = `<rect width="1920" height="1080" fill="#000"/>`;
+  else if (g < TL.n2.start - 0.25) v = above(g);
+  else if (g < TL.n2.end + 0.15) v = walkAway(g);
+  else if (g < TL.n4.start + 0.3) { v = dark(g); return v; }
+  else { v = delivery(g); clock = '11:58 P.M.'; chap = 'I · Three Floors Up'; }
+  return v + hud(clock, chap); }

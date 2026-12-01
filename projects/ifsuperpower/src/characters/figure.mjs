@@ -21,6 +21,7 @@ const EXPR = {
 };
 // ---------- head ----------
 export function head(x, y, r, o) {
+  if (o.backView) return headBack(x, y, r, o);
   const v0 = o.variant || 'kid', ex = EXPR[o.ex || 'neutral'] || EXPR.neutral, skin = o.skin || 'skin', hair = o.hair || 'hairKid', hl = o.hairLag || [0, 0], tilt = o.tilt || 0;
   const chin = v0 === 'adult' ? 1.12 : v0 === 'adultF' ? 1.06 : v0 === 'baby' ? 0.92 : 1.02, jaw = v0 === 'adult' ? 0.8 : v0 === 'adultF' ? 0.84 : v0 === 'baby' ? 0.98 : 0.9;
   const faceD = `M ${f(x - r * 0.95)} ${f(y - r * 0.12)} C ${f(x - r * 0.98)} ${f(y - r * 1.12)} ${f(x + r * 0.98)} ${f(y - r * 1.12)} ${f(x + r * 0.95)} ${f(y - r * 0.12)} C ${f(x + r * 0.96)} ${f(y + r * 0.55)} ${f(x + r * jaw * 0.6)} ${f(y + r * chin)} ${f(x)} ${f(y + r * chin)} C ${f(x - r * jaw * 0.6)} ${f(y + r * chin)} ${f(x - r * 0.96)} ${f(y + r * 0.55)} ${f(x - r * 0.95)} ${f(y - r * 0.12)} Z`;
@@ -66,6 +67,12 @@ function hairBack(x, y, r, style) {
   if (style === 'bun') return `M ${f(x - r * 0.38)} ${f(y - r * 1.08)} a ${f(r * 0.4)} ${f(r * 0.36)} 0 1 0 ${f(r * 0.8)} 0 a ${f(r * 0.4)} ${f(r * 0.36)} 0 1 0 ${f(-r * 0.8)} 0 Z`;
   return '';
 }
+function headBack(x, y, r, o) { const hair = o.hair || 'hairKid', skin = o.skin || 'skin';
+  const faceD = `M ${f(x - r * 0.95)} ${f(y - r * 0.12)} C ${f(x - r * 0.98)} ${f(y - r * 1.12)} ${f(x + r * 0.98)} ${f(y - r * 1.12)} ${f(x + r * 0.95)} ${f(y - r * 0.12)} C ${f(x + r * 0.96)} ${f(y + r * 0.55)} ${f(x + r * 0.5)} ${f(y + r * 1.02)} ${f(x)} ${f(y + r * 1.02)} C ${f(x - r * 0.5)} ${f(y + r * 1.02)} ${f(x - r * 0.96)} ${f(y + r * 0.55)} ${f(x - r * 0.95)} ${f(y - r * 0.12)} Z`;
+  let v = ''; for (const sd of [-1, 1]) v += shape(`M ${f(x + sd * r * 0.94)} ${f(y - r * 0.1)} C ${f(x + sd * r * 1.2)} ${f(y - r * 0.12)} ${f(x + sd * r * 1.2)} ${f(y + r * 0.42)} ${f(x + sd * r * 0.94)} ${f(y + r * 0.38)} Z`, skin, { soft: true });
+  v += shape(faceD, skin, { soft: true }) + shape(`M ${f(x - r * 1.02)} ${f(y + r * 0.55)} C ${f(x - r * 1.14)} ${f(y - r * 1.35)} ${f(x + r * 1.14)} ${f(y - r * 1.35)} ${f(x + r * 1.02)} ${f(y + r * 0.55)} Q ${f(x)} ${f(y + r * 0.8)} ${f(x - r * 1.02)} ${f(y + r * 0.55)} Z`, hair, { shine: true });
+  v += tapered([x - r * 0.1, y - r * 1.0], [x - r * 0.05, y - r * 0.3], [x - r * 0.15, y + r * 0.5], r * 0.01, r * 0.03, r * 0.01, M[hair].line);
+  return { svg: v, faceD, back: '' }; }
 function hairPath(x, y, r, style) {
   const capD = (top = 1.3, edge = 0.08, fr = 0.55) => `M ${f(x - r * 1.02)} ${f(y + r * edge)} C ${f(x - r * 1.12)} ${f(y - r * top)} ${f(x + r * 1.12)} ${f(y - r * top)} ${f(x + r * 1.02)} ${f(y + r * edge)} C ${f(x + r * 0.9)} ${f(y - r * fr * 0.85)} ${f(x + r * 0.45)} ${f(y - r * fr)} ${f(x)} ${f(y - r * fr * 0.95)} C ${f(x - r * 0.45)} ${f(y - r * fr)} ${f(x - r * 0.9)} ${f(y - r * fr * 0.85)} ${f(x - r * 1.02)} ${f(y + r * edge)} Z`;
   const streak = (m) => tapered([x - r * 0.5, y - r * 0.85], [x, y - r * 1.08], [x + r * 0.55, y - r * 0.85], r * 0.015, r * 0.045, r * 0.01, M[m].line);
@@ -87,6 +94,26 @@ function hairPath(x, y, r, style) {
   const d = `M ${f(x - r * 1.03)} ${f(y + r * 0.06)} C ${f(x - r * 1.16)} ${f(y - r * 1.42)} ${f(x + r * 1.16)} ${f(y - r * 1.42)} ${f(x + r * 1.03)} ${f(y + r * 0.06)} L ${f(x + r * 0.9)} ${f(y - r * 0.33)} L ${f(x + r * 0.64)} ${f(y - r * 0.38)} Q ${f(x + r * 0.58)} ${f(y - r * 0.28)} ${f(x + r * 0.5)} ${f(y - r * 0.24)} L ${f(x + r * 0.3)} ${f(y - r * 0.48)} Q ${f(x + r * 0.15)} ${f(y - r * 0.36)} ${f(x + r * 0.02)} ${f(y - r * 0.33)} L ${f(x - r * 0.22)} ${f(y - r * 0.54)} Q ${f(x - r * 0.3)} ${f(y - r * 0.38)} ${f(x - r * 0.42)} ${f(y - r * 0.3)} L ${f(x - r * 0.66)} ${f(y - r * 0.46)} L ${f(x - r * 0.88)} ${f(y - r * 0.28)} Z`;
   return { front: d, svg: (m) => shape(d, m, { shine: true }) + tapered([x - r * 0.55, y - r * 0.8], [x - r * 0.1, y - r * 1.12], [x + r * 0.45, y - r * 0.95], r * 0.015, r * 0.045, r * 0.01, M[m].line) + tapered([x + r * 0.15, y - r * 0.6], [x + r * 0.45, y - r * 0.75], [x + r * 0.72, y - r * 0.5], r * 0.01, r * 0.035, r * 0.01, M[m].line) };
 }
+
+// HAND: a group whose origin is the wrist and whose +x axis runs along the forearm. side mirrors the thumb to the inner
+// edge. pose: relaxed | fist | hold | point. held(s) returns SVG drawn in the hand's local frame (so it moves with it).
+export function handSVG(W, ang, side, hr, skin, pose = 'relaxed', held = null) {
+  const L = `stroke="${OUT}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"`, m = M[skin];
+  const seg = (x0, y0, x1, y1, w) => `<path d="M ${f(x0)} ${f(y0)} L ${f(x1)} ${f(y1)}" stroke="${OUT}" stroke-width="${f(w + 5)}" stroke-linecap="round"/><path d="M ${f(x0)} ${f(y0)} L ${f(x1)} ${f(y1)}" stroke="${m.base}" stroke-width="${f(w)}" stroke-linecap="round"/>`;
+  const r = hr, fw = r * 0.34, ys = [-0.48, -0.16, 0.16, 0.46].map((k) => k * r); // finger rows (index ... little), thumb on -y
+  let back = '', palm = '', front = '';
+  palm = `<path d="M ${f(-0.3 * r)} ${f(-0.55 * r)} L ${f(0.95 * r)} ${f(-0.62 * r)} Q ${f(1.15 * r)} 0 ${f(0.95 * r)} ${f(0.62 * r)} L ${f(-0.3 * r)} ${f(0.5 * r)} Q ${f(-0.45 * r)} 0 ${f(-0.3 * r)} ${f(-0.55 * r)} Z" fill="${m.base}" ${L}/><path d="M ${f(0.2 * r)} ${f(0.1 * r)} L ${f(0.95 * r)} ${f(0.18 * r)} Q ${f(1.1 * r)} ${f(0.4 * r)} ${f(0.95 * r)} ${f(0.62 * r)} L ${f(0.1 * r)} ${f(0.5 * r)} Z" fill="${m.shadow}" opacity=".7"/>`;
+  const lens = { relaxed: [0.85, 0.95, 0.9, 0.7], fist: [0, 0, 0, 0], hold: [0.25, 0.25, 0.25, 0.2], point: [1.15, 0, 0, 0] }[pose] || [0.85, 0.95, 0.9, 0.7];
+  const curl = { relaxed: 0.25, fist: 0, hold: 1.2, point: 0 }[pose] ?? 0.25;
+  ys.forEach((y0, i) => { const l = lens[i] * r; if (l > 0.05) { const x1 = 0.95 * r + l * Math.cos(curl * 0.6), y1 = y0 + l * Math.sin(curl * 0.6) * 0.25;
+      if (curl > 0.8) front += seg(0.95 * r, y0, x1, y1, fw) + `<circle cx="${f(x1)}" cy="${f(y1)}" r="${f(fw * 0.5)}" fill="${m.shadow}"/>`; else back += seg(0.95 * r, y0, x1, y1, fw); }
+    else front += `<path d="M ${f(0.78 * r)} ${f(y0 - fw * 0.55)} Q ${f(1.18 * r)} ${f(y0)} ${f(0.78 * r)} ${f(y0 + fw * 0.55)}" fill="${m.base}" ${L}/>`; });
+  // thumb: from the base of the palm, along the inner edge
+  const tb = pose === 'fist' ? [0.5 * r, -0.62 * r, 0.95 * r, -0.2 * r] : pose === 'hold' ? [0.3 * r, -0.62 * r, 1.05 * r, -0.55 * r] : pose === 'point' ? [0.3 * r, -0.62 * r, 0.85 * r, -0.95 * r] : [0.2 * r, -0.55 * r, 0.85 * r, -0.78 * r];
+  const thumb = seg(tb[0], tb[1], tb[2], tb[3], fw * 1.15);
+  const obj = held ? held(r) : '';
+  return `<g transform="translate(${f(W[0])} ${f(W[1])}) rotate(${f(ang * 57.2958)}) scale(1 ${side})">${back}${palm}${obj}${front}${thumb}</g>`;
+}
 // ---------- body ----------
 // P: { arms:[[a1,a2] left, right] (rad from down, + outward), lift:[l,r], crouch, bob, tilt, air, ex, mouth, look, blink,
 //      breath (scaleY), squash, headLag:[dx,dy], hairLag:[dx,dy] }
@@ -98,7 +125,7 @@ export function figure(x, y, s, P, o) {
   const sx = (k) => f(hx + k * s), yh = (k) => f(hipY + k * s), ys = (k) => f(shY + k * s);
   let v = '';
   // legs
-  const legSegs = (sd, l) => { const H = [hx + sd * B.hipW * 0.58 * s, hipY + 8 * s], K = [hx + sd * (B.hipW * 0.65 + cr * 30) * s, hipY + (B.legs * 0.49 - l * B.legs * 0.46 - cr * 20) * s], F = [hx + sd * (B.hipW * 0.58 + cr * 26) * s, y - l * B.legs * 0.4 * s - (P.air ? 30 * s : 0)], w = (1 + l * 0.18);
+  const legSegs = (sd, l) => { const H = [hx + sd * B.hipW * 0.58 * s, hipY + 8 * s], K = [hx + sd * (B.hipW * 0.65 + cr * 30) * s, hipY + (B.legs * 0.49 - l * B.legs * 0.46 - cr * 20) * s], F = [hx + sd * (B.hipW * 0.58 + cr * 26) * s, y - l * B.legs * 0.4 * s - (P.air ? 30 * s : 0) + ((P.feet || [])[sd < 0 ? 0 : 1] || 0)], w = (1 + l * 0.18); K[1] += ((P.feet || [])[sd < 0 ? 0 : 1] || 0) * 0.5;
     return { H, K, F, w }; };
   const drawLeg = (sd, l) => { const { H, K, F, w } = legSegs(sd, l), lw = B.legW * s * w;
     // thigh and shin bulge slightly at the knee; a raised knee (toward camera) is drawn on top of the shin
@@ -135,6 +162,7 @@ export function figure(x, y, s, P, o) {
     if (o.hood) v += `<path d="M ${sx(-12)} ${ys(14)} L ${sx(-14)} ${ys(64)} M ${sx(12)} ${ys(14)} L ${sx(14)} ${ys(64)}" ${partLine(M[top].line)}/><circle cx="${sx(-14)}" cy="${ys(66)}" r="${f(4 * s)}" fill="${M.trim.base}"/><circle cx="${sx(14)}" cy="${ys(66)}" r="${f(4 * s)}" fill="${M.trim.base}"/><path d="M ${sx(-hw * 0.7)} ${yh(-6)} L ${sx(-hw * 0.5)} ${yh(-48)} L ${sx(hw * 0.5)} ${yh(-48)} L ${sx(hw * 0.7)} ${yh(-6)}" fill="none" ${detailLine(M[top].line)} stroke-width="1.8"/>`;
     // waistband
     v += shape(`M ${sx(-hw)} ${yh(26)} Q ${sx(0)} ${yh(34)} ${sx(hw)} ${yh(26)} L ${sx(hw)} ${yh(12)} Q ${sx(0)} ${yh(20)} ${sx(-hw)} ${yh(12)} Z`, bottom, { line: 'part', noUnder: true });
+  } else if (o.backView) { v += shape(torsoD, 'coat') + `<path d="M ${sx(0)} ${ys(10)} L ${sx(0)} ${yh(hem)}" ${partLine(M.coat.line)}/><path d="M ${sx(-hw)} ${yh(-30)} L ${sx(hw)} ${yh(-30)}" ${detailLine(M.coat.line)}/>`;
   } else { // the doctor: blue shirt + tie inside an open white coat
     v += shape(torsoD, 'shirtBlue');
     v += shape(`M ${sx(-10)} ${ys(14)} L ${sx(10)} ${ys(14)} L ${sx(14)} ${ys(B.torso * 0.75)} L ${sx(0)} ${ys(B.torso * 0.85)} L ${sx(-14)} ${ys(B.torso * 0.75)} Z`, 'tie', { line: 'part', noUnder: true });
@@ -150,8 +178,8 @@ export function figure(x, y, s, P, o) {
   // arms with real joints: the tee sleeve ends mid upper-arm and the skin chain (upper arm -> elbow -> forearm)
   // comes out of it in one seamless piece; the coat sleeve runs to a cuff at the wrist. A tapered wrist, then a
   // mitten hand oriented along the forearm with the thumb on the inner side.
-  const arm = (sd, a) => { const S = [hx + sd * (sw - 10) * s, shY + 24 * s], E = [S[0] + sd * Math.sin(a[0]) * B.ua * s, S[1] + Math.cos(a[0]) * B.ua * s], W = [E[0] + sd * Math.sin(a[0] + a[1]) * B.fa * s, E[1] + Math.cos(a[0] + a[1]) * B.fa * s];
-    const sl = o.coat ? 'coat' : top, aw = B.armW * s * (o.sleeveless ? 0.9 : 1), hr = 19 * s * (o.body === 'adult' ? 1.15 : 1);
+  const arm = (sd, a0) => { const a = [a0[0], clamp(a0[1], -2.53, 0)]; const S = [hx + sd * (sw - 10) * s, shY + 24 * s], E = [S[0] + sd * Math.sin(a[0]) * B.ua * s, S[1] + Math.cos(a[0]) * B.ua * s], W = [E[0] + sd * Math.sin(a[0] + a[1]) * B.fa * s, E[1] + Math.cos(a[0] + a[1]) * B.fa * s];
+    const sl = o.coat ? 'coat' : top, aw = B.armW * s * (o.sleeveless ? 0.9 : 1), hr = 19 * s * (o.body === 'adult' ? 1.15 : 1) * 1.3;
     const ux = (E[0] - S[0]) / (B.ua * s), uy = (E[1] - S[1]) / (B.ua * s), dl = Math.hypot(W[0] - E[0], W[1] - E[1]) || 1, dx = (W[0] - E[0]) / dl, dy = (W[1] - E[1]) / dl;
     let w = '';
     if (o.coat || o.longSleeve) { const C = [W[0] - dx * 10 * s, W[1] - dy * 10 * s];
@@ -167,13 +195,10 @@ export function figure(x, y, s, P, o) {
       // short sleeve: round shoulder cap, flared flat opening
       const nx = -uy, ny = ux, r0 = aw * 0.5, r1 = aw * 0.56, sd0 = `M ${f(S[0] + nx * r0)} ${f(S[1] + ny * r0)} L ${f(Me[0] + nx * r1)} ${f(Me[1] + ny * r1)} Q ${f(Me[0] + ux * 5 * s)} ${f(Me[1] + uy * 5 * s)} ${f(Me[0] - nx * r1)} ${f(Me[1] - ny * r1)} L ${f(S[0] - nx * r0)} ${f(S[1] - ny * r0)} A ${f(r0)} ${f(r0)} 0 0 0 ${f(S[0] + nx * r0)} ${f(S[1] + ny * r0)} Z`;
       if (!o.sleeveless) w += shape(sd0, sl) + `<path d="M ${f(Me[0] + nx * r1 * 0.9 - ux * 3 * s)} ${f(Me[1] + ny * r1 * 0.9 - uy * 3 * s)} Q ${f(Me[0] + ux * 2 * s)} ${f(Me[1] + uy * 2 * s)} ${f(Me[0] - nx * r1 * 0.9 - ux * 3 * s)} ${f(Me[1] - ny * r1 * 0.9 - uy * 3 * s)}" ${detailLine(M[sl].line)}/>`; }
-    // wrist crease + mitten hand (palm oriented along the forearm, thumb on the inner side, two finger lines)
-    let nx = -dy, ny = dx; if (nx * sd > 0) { nx = -nx; ny = -ny; }
-    const Hc = [W[0] + dx * hr * 0.9, W[1] + dy * hr * 0.9], rot = Math.atan2(dy, dx) * 57.2958, rx = hr * 1.18, ry = hr * 0.76;
-    const ell = (c, a1, b1) => `M ${f(c[0] - dx * a1)} ${f(c[1] - dy * a1)} A ${f(a1)} ${f(b1)} ${f(rot)} 1 0 ${f(c[0] + dx * a1)} ${f(c[1] + dy * a1)} A ${f(a1)} ${f(b1)} ${f(rot)} 1 0 ${f(c[0] - dx * a1)} ${f(c[1] - dy * a1)} Z`;
-    const Tc = [Hc[0] - dx * hr * 0.15 + nx * hr * 0.72, Hc[1] - dy * hr * 0.15 + ny * hr * 0.72];
-    w += shape(ell(Tc, hr * 0.52, hr * 0.34), skin, { soft: true, line: 'part' }) + shape(ell(Hc, rx, ry), skin, { soft: true });
-    for (const k of [-0.25, 0.22]) w += `<path d="M ${f(Hc[0] + dx * rx * 0.45 + nx * ry * k)} ${f(Hc[1] + dy * rx * 0.45 + ny * ry * k)} L ${f(Hc[0] + dx * rx * 0.9 + nx * ry * k)} ${f(Hc[1] + dy * rx * 0.9 + ny * ry * k)}" ${detailLine(M[skin].shadow)}/>`;
+    // the hand: pivot at the wrist, along the forearm (+ wrist bend), thumb on the inner side; held objects ride in it
+    const i = sd < 0 ? 0 : 1, pose = (P.hands || [])[i] || 'relaxed', held = (P.hold || [])[i] || null, wr = ((P.wrist || [])[i] || 0) * sd;
+    const ang = Math.atan2(dy, dx) + wr, side = sd > 0 ? 1 : -1, Hc = [W[0] + Math.cos(ang) * hr * 1.0, W[1] + Math.sin(ang) * hr * 1.0];
+    w += handSVG([W[0] - dx * 3 * s, W[1] - dy * 3 * s], ang, Math.cos(Math.atan2(dy, dx)) * side >= 0 ? side : -side, hr, skin, pose, held);
     return { svg: w, upper: capsule(S, E, aw, aw * 0.86), H: Hc }; };
   const AL = arm(-1, P.arms[0]), AR = arm(1, P.arms[1]);
   // cast shadows of the arms onto the torso where they overlap (offset away from the key light)
