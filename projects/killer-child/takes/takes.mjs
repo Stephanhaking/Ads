@@ -142,3 +142,4 @@ export function draw(g) { let a = 0, i = 0; while (i < TAKES.length - 1 && g >= 
   if (t < 0.25 && i > 0) v += `<rect width="1920" height="1080" fill="#000" opacity="${f(1 - t / 0.25)}"/>`;
   if (t > T.d - 0.2 && i < TAKES.length - 1) v += `<rect width="1920" height="1080" fill="#000" opacity="${f((t - (T.d - 0.2)) / 0.2)}"/>`;
   return v; }
+export { act, talk, listen, take, mergeP, key, phone, fist, garage, stairs, VICTOR, R, ease };
