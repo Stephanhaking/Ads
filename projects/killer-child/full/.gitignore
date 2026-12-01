@@ -1,0 +1,4 @@
+build/
+audio/chunks/
+*.wav
+out/*.mp4
