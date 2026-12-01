@@ -35,9 +35,9 @@ for st in (11.9, 12.3, 12.45):  # light flicker ticks
 # --- the delivery room: a bright swell into a warm pad, a monitor beeping, room tone ---
 n = int(1.6 * SR); tt = np.arange(n) / SR; add(lp(noise(1.6), 0.03) * np.linspace(0, 1, n) ** 2 * env(n, 0.8, 0.2) * 5, 14.9, 0.12)
 d = T - 16.2; n = int(d * SR); tt = np.arange(n) / SR
-pad = sum(np.sin(2 * np.pi * fr * tt) for fr in (130.8, 196.0, 261.6, 329.6)) * env(n, 2.0, 1.5); add(pad, 16.2, 0.03 * 0.56 * 0.56)
+pad = sum(np.sin(2 * np.pi * fr * tt) for fr in (130.8, 196.0, 261.6, 329.6)) * env(n, 2.0, 1.5); add(pad, 16.2, 0.03 * 0.56 * 0.56 * 0.56)
 for b in np.arange(16.8, T - 0.5, 1.0):
-    n = int(0.09 * SR); tt = np.arange(n) / SR; add(np.sin(2 * np.pi * 1320 * tt) * env(n, 0.005, 0.03), b, 0.05)
-add(lp(noise(d), 0.01) * env(int(d * SR), 1.0, 1.0), 16.2, 0.12 * 0.56 * 0.56)
+    n = int(0.09 * SR); tt = np.arange(n) / SR; add(np.sin(2 * np.pi * 1320 * tt) * env(n, 0.005, 0.03), b, 0.03)
+add(lp(noise(d), 0.01) * env(int(d * SR), 1.0, 1.0), 16.2, 0.12 * 0.56 * 0.56 * 0.56)
 out = out / max(1e-6, np.abs(out).max()) * 0.5
 wav.write(sys.argv[3], SR, (np.stack([out, out], 1) * 32767).astype(np.int16)); print('amb ok')
