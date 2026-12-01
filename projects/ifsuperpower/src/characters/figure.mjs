@@ -130,6 +130,7 @@ export function figure(x, y, s, P, o) {
     v += clipTo(torsoD, inner) + `<path d="M ${sx(-hw)} ${yh(hem - 10)} Q ${sx(0)} ${yh(hem - 2)} ${sx(hw)} ${yh(hem - 10)}" ${detailLine(M[top].line)}/>`;
     if (o.vneck) v += `<path d="M ${sx(-26)} ${ys(-1)} L ${sx(0)} ${ys(40)} L ${sx(26)} ${ys(-1)}" fill="${M[skin].shadow}" ${partLine()}/>`;
     else v += `<path d="M ${sx(-24)} ${ys(-1)} Q ${sx(0)} ${ys(26)} ${sx(24)} ${ys(-1)}" fill="none" ${partLine()}/><path d="M ${sx(-28)} ${ys(2)} Q ${sx(0)} ${ys(34)} ${sx(28)} ${ys(2)}" ${detailLine(M[top].line)}/>`;
+    if (o.tie) v += shape(`M ${sx(-9)} ${ys(16)} L ${sx(9)} ${ys(16)} L ${sx(12)} ${ys(B.torso * 0.72)} L ${sx(0)} ${ys(B.torso * 0.82)} L ${sx(-12)} ${ys(B.torso * 0.72)} Z`, o.tie, { line: 'part', noUnder: true });
     if (o.zip) v += `<path d="M ${sx(0)} ${ys(20)} L ${sx(0)} ${yh(hem - 6)}" ${partLine(M[top].line)}/><rect x="${sx(-3)}" y="${ys(30)}" width="${f(6 * s)}" height="${f(12 * s)}" fill="${M.trim.base}"/>`;
     if (o.hood) v += `<path d="M ${sx(-12)} ${ys(14)} L ${sx(-14)} ${ys(64)} M ${sx(12)} ${ys(14)} L ${sx(14)} ${ys(64)}" ${partLine(M[top].line)}/><circle cx="${sx(-14)}" cy="${ys(66)}" r="${f(4 * s)}" fill="${M.trim.base}"/><circle cx="${sx(14)}" cy="${ys(66)}" r="${f(4 * s)}" fill="${M.trim.base}"/><path d="M ${sx(-hw * 0.7)} ${yh(-6)} L ${sx(-hw * 0.5)} ${yh(-48)} L ${sx(hw * 0.5)} ${yh(-48)} L ${sx(hw * 0.7)} ${yh(-6)}" fill="none" ${detailLine(M[top].line)} stroke-width="1.8"/>`;
     // waistband

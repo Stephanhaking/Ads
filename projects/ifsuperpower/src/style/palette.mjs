@@ -28,7 +28,7 @@ export const M = {
   hoodieOrange: mat('#e8843a'), teeDark: mat('#373a44', { dl: 0.1 }), scrubs: mat('#5ca8a2'), gown: mat('#a9c9de'), sweaterTeal: mat('#3f8f8a'),
   raincoat: mat('#e6b83c'), sweaterPlum: mat('#7a4a78'), tracksuit: mat('#2f4b8c'), tankRed: mat('#d24a46'), shortsDark: mat('#2f3038', { dl: 0.1 }),
   teeBlue: mat('#4a7cd2'), white: mat('#f4f1ea', { dl: 0.12 }), headband: mat('#e8e4dc'), khaki: mat('#a8956e'), denimLight: mat('#6a86b4'),
-  swaddleOrange: mat('#f2a464'), lampStar: mat('#ffd36a', { hl: 0.12 }), silver: mat('#c9ccd2', { hl: 0.16 }), clipboard: mat('#c89a64'), paper: mat('#f6f1e6', { dl: 0.1 }),
+  swaddleOrange: mat('#f2a464'), hairBlonde: mat('#c9a05a'), suitGrey: mat('#5e6470', { dl: 0.12 }), jumpsuit: mat('#d98a3a'), sweaterNavy: mat('#3c4e7a'), concrete: mat('#9aa0a2'), lampStar: mat('#ffd36a', { hl: 0.12 }), silver: mat('#c9ccd2', { hl: 0.16 }), clipboard: mat('#c89a64'), paper: mat('#f6f1e6', { dl: 0.1 }),
   // environment (lower contrast than the characters)
   sky: { top: '#86b4da', mid: '#cfdbe0', low: '#f1dcb8' },
   brick: mat('#b95a3c'), mortar: mat('#d9c1a7'), trim: mat('#ece2d0'), glass: mat('#5c7390', { hl: 0.22 }),

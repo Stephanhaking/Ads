@@ -18,3 +18,5 @@ projects/*/audio/chunks/
 projects/*/takes/frames/
 projects/*/takes/*.png
 projects/*/takes/voices_track.wav
+projects/*/takes/amb.wav
+projects/*/takes/track.wav
