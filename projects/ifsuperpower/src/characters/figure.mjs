@@ -103,10 +103,16 @@ export function handSVG(W, ang, side, hr, skin, pose = 'relaxed', held = null) {
   const r = hr, fw = r * 0.34, ys = [-0.48, -0.16, 0.16, 0.46].map((k) => k * r); // finger rows (index ... little), thumb on -y
   let back = '', palm = '', front = '';
   palm = `<path d="M ${f(-0.3 * r)} ${f(-0.55 * r)} L ${f(0.95 * r)} ${f(-0.62 * r)} Q ${f(1.15 * r)} 0 ${f(0.95 * r)} ${f(0.62 * r)} L ${f(-0.3 * r)} ${f(0.5 * r)} Q ${f(-0.45 * r)} 0 ${f(-0.3 * r)} ${f(-0.55 * r)} Z" fill="${m.base}" ${L}/><path d="M ${f(0.2 * r)} ${f(0.1 * r)} L ${f(0.95 * r)} ${f(0.18 * r)} Q ${f(1.1 * r)} ${f(0.4 * r)} ${f(0.95 * r)} ${f(0.62 * r)} L ${f(0.1 * r)} ${f(0.5 * r)} Z" fill="${m.shadow}" opacity=".7"/>`;
-  if (pose === 'pointCam') { const fist = `<ellipse cx="0" cy="${f(0.35 * r)}" rx="${f(0.95 * r)}" ry="${f(0.8 * r)}" fill="${m.base}" ${L}/>` + [-0.45, -0.1, 0.25].map((x) => `<path d="M ${f(x * r)} ${f(0.75 * r)} Q ${f((x + 0.17) * r)} ${f(1.0 * r)} ${f((x + 0.34) * r)} ${f(0.75 * r)}" stroke="${OUT}" stroke-width="2.2" fill="none" opacity=".55"/>`).join('') + `<path d="M ${f(-0.2 * r)} ${f(0.6 * r)} Q ${f(0.45 * r)} ${f(0.45 * r)} ${f(0.75 * r)} ${f(0.75 * r)}" fill="none" stroke="${m.shadow}" stroke-width="4"/>`;
-    const tip = `<circle cx="${f(-0.1 * r)}" cy="${f(-0.25 * r)}" r="${f(0.52 * r)}" fill="${m.base}" ${L}/><circle cx="${f(-0.1 * r)}" cy="${f(-0.25 * r)}" r="${f(0.34 * r)}" fill="${m.highlight}" opacity=".6"/><ellipse cx="${f(-0.1 * r)}" cy="${f(-0.42 * r)}" rx="${f(0.2 * r)}" ry="${f(0.13 * r)}" fill="#f6d8c4" stroke="${m.line}" stroke-width="1.6"/>`;
-    const thumb = `<path d="M ${f(0.5 * r)} ${f(-0.05 * r)} Q ${f(0.95 * r)} ${f(-0.1 * r)} ${f(0.9 * r)} ${f(0.35 * r)}" stroke="${OUT}" stroke-width="${f(0.42 * r + 5)}" fill="none" stroke-linecap="round"/><path d="M ${f(0.5 * r)} ${f(-0.05 * r)} Q ${f(0.95 * r)} ${f(-0.1 * r)} ${f(0.9 * r)} ${f(0.35 * r)}" stroke="${m.base}" stroke-width="${f(0.42 * r)}" fill="none" stroke-linecap="round"/>`;
-    return `<g transform="translate(${f(W[0])} ${f(W[1])}) scale(${side} 1)">${fist}${tip}${thumb}</g>`; }
+  if (pose === 'pointCam') { // the usual hand, knuckles to camera: three fingers curled (same finger strokes as every
+    // other pose), thumb across, and the index finger coming straight at you: a short foreshortened finger + its tip
+    const segP = (x0, y0, x1, y1, w) => `<path d="M ${f(x0)} ${f(y0)} L ${f(x1)} ${f(y1)}" stroke="${OUT}" stroke-width="${f(w + 5)}" stroke-linecap="round"/><path d="M ${f(x0)} ${f(y0)} L ${f(x1)} ${f(y1)}" stroke="${m.base}" stroke-width="${f(w)}" stroke-linecap="round"/>`;
+    const fw = r * 0.34; let g = `<path d="M ${f(-0.62 * r)} ${f(-0.35 * r)} Q ${f(0)} ${f(-0.6 * r)} ${f(0.62 * r)} ${f(-0.35 * r)} L ${f(0.6 * r)} ${f(0.45 * r)} Q ${f(0)} ${f(0.7 * r)} ${f(-0.6 * r)} ${f(0.45 * r)} Z" fill="${m.base}" ${L}/>`;
+    g += `<path d="M ${f(0.15 * r)} ${f(-0.45 * r)} Q ${f(0.62 * r)} ${f(-0.35 * r)} ${f(0.6 * r)} ${f(0.45 * r)} Q ${f(0.35 * r)} ${f(0.6 * r)} ${f(0.1 * r)} ${f(0.62 * r)} Z" fill="${m.shadow}" opacity=".6"/>`;
+    for (const x of [-0.05, 0.25, 0.52]) g += segP(x * r, 0.2 * r, x * r, 0.48 * r, fw);           // curled middle/ring/little
+    g += segP(-0.55 * r, 0.25 * r, -0.12 * r, 0.32 * r, fw * 1.1);                                     // thumb across
+    g += segP(-0.32 * r, -0.05 * r, -0.36 * r, -0.28 * r, fw);                                         // index, foreshortened
+    g += `<ellipse cx="${f(-0.36 * r)}" cy="${f(-0.36 * r)}" rx="${f(fw * 0.28)}" ry="${f(fw * 0.2)}" fill="#f6dcc8" stroke="${m.line}" stroke-width="1.4"/>`;
+    return `<g transform="translate(${f(W[0])} ${f(W[1])}) scale(${side} 1)">${g}</g>`; }
   if (pose === 'back') { const k = `<path d="M ${f(-0.3 * r)} ${f(-0.5 * r)} L ${f(0.9 * r)} ${f(-0.58 * r)} Q ${f(1.75 * r)} ${f(-0.45 * r)} ${f(1.85 * r)} 0 Q ${f(1.75 * r)} ${f(0.5 * r)} ${f(0.9 * r)} ${f(0.58 * r)} L ${f(-0.3 * r)} ${f(0.5 * r)} Q ${f(-0.45 * r)} 0 ${f(-0.3 * r)} ${f(-0.5 * r)} Z" fill="${m.base}" ${L}/>` + `<path d="M ${f(0.05 * r)} ${f(0.05 * r)} L ${f(0.9 * r)} ${f(0.15 * r)} Q ${f(1.7 * r)} ${f(0.25 * r)} ${f(1.8 * r)} ${f(0.1 * r)} Q ${f(1.7 * r)} ${f(0.5 * r)} ${f(0.9 * r)} ${f(0.58 * r)} L ${f(-0.2 * r)} ${f(0.48 * r)} Z" fill="${m.shadow}" opacity=".6"/>` + [-0.3, 0, 0.3].map((y) => `<path d="M ${f(1.05 * r)} ${f(y * r)} L ${f(1.6 * r)} ${f(y * r * 0.9)}" stroke="${m.line}" stroke-width="2" opacity=".6"/>`).join('') + `<path d="M ${f(0.85 * r)} ${f(-0.45 * r)} Q ${f(0.95 * r)} 0 ${f(0.85 * r)} ${f(0.45 * r)}" stroke="${m.line}" stroke-width="2" fill="none" opacity=".5"/>`;
     return `<g transform="translate(${f(W[0])} ${f(W[1])}) rotate(${f(ang * 57.2958)}) scale(1 ${side})">${k}</g>`; }
   const lens = { relaxed: [0.85, 0.95, 0.9, 0.7], fist: [0, 0, 0, 0], hold: [0.25, 0.25, 0.25, 0.2], point: [1.15, 0, 0, 0] }[pose] || [0.85, 0.95, 0.9, 0.7];
@@ -219,7 +225,7 @@ export function figure(x, y, s, P, o) {
     const i = sd < 0 ? 0 : 1, pose = (P.hands || [])[i] || 'relaxed', held = (P.hold || [])[i] || null, wr = ((P.wrist || [])[i] || 0) * sd;
     const ang = Math.atan2(dy, dx) + wr, side = sd > 0 ? 1 : -1, Hc = [W[0] + Math.cos(ang) * hr * 1.0, W[1] + Math.sin(ang) * hr * 1.0];
     // perspective: a hand closer to the camera is bigger; pointing almost straight at the camera -> foreshortened finger
-    const hrP = hr * (1 + 0.6 * Math.max(0, hz3)), poseP = pose === 'point' && fore3 < 0.55 ? 'pointCam' : pose;
+    const hrP = hr * (1 + 0.15 * Math.max(0, hz3)), poseP = pose === 'point' && fore3 < 0.55 ? 'pointCam' : pose;
     w += handSVG([W[0] - dx * 3 * s, W[1] - dy * 3 * s], poseP === 'pointCam' ? 0 : ang, Math.cos(Math.atan2(dy, dx)) * side >= 0 ? side : -side, hrP, skin, poseP, held);
     return { svg: w, upper: capsule(S, E, aw, aw * 0.86), H: Hc, z: _z, up: _up }; };
   const AL = arm(-1, (P.arms || [[0.16, -0.3], [0.16, -0.3]])[0]), AR = arm(1, (P.arms || [[0.16, -0.3], [0.16, -0.3]])[1]);
