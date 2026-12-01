@@ -1,0 +1,20 @@
+00:04.48  replace  script: twenty-seven,  |  heard: 27,
+00:54.92  replace  script: wail.  |  heard: whale.
+01:59.60  replace  script: B-14.  |  heard: B -14.
+02:39.42  replace  script: silver-haired  |  heard: silver -haired
+03:04.14  replace  script: IN  |  heard: and
+03:05.66  insert   script: —  |  heard: accident.
+03:27.16  replace  script: eleventh,  |  heard: 11th,
+03:29.86  replace  script: gray  |  heard: great
+04:36.82  replace  script: B-14.  |  heard: B -14.
+04:58.30  replace  script: "B-14. Leo  |  heard: B -14. Leil
+05:25.68  delete   script: baby. It would be a shame." The door closes. Victor stares at the key, and  |  heard: —
+07:06.68  replace  script: stopped  |  heard: stop
+07:20.24  replace  script: B-14  |  heard: B -14
+07:35.38  insert   script: —  |  heard: me.
+07:46.96  replace  script: Twenty-three  |  heard: Twenty -three
+08:04.52  replace  script: you were  |  heard: he was
+08:14.02  replace  script: Ines  |  heard: Inez
+08:27.66  replace  script: gray-haired  |  heard: gray -haired
+08:50.30  replace  script: cover-up.  |  heard: cover -up.
+09:01.68  insert   script: —  |  heard: says,
