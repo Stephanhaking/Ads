@@ -103,9 +103,9 @@ And you know that smile. It's the one he gave you the day he said, "Vivian worri
 
 He isn't worried. He's arranging.
 
-After he leaves, Vivian looks at you. "I don't know what I did to deserve a second chance," she whispers. "But I'm not going to waste it."
-
 If Vivian disappears, her signature stays on every page, and he keeps the baby. He keeps everything.
+
+After he leaves, Vivian looks at you. "I don't know what I did to deserve a second chance," she whispers. "But I'm not going to waste it."
 
 [CHAPTER 7 | THE IMPOSSIBLE CHOICE | ON SCREEN: THURSDAY NIGHT]
 Vivian packs a small bag and sits beside your crib. In her hand is the lock plate.
@@ -127,7 +127,7 @@ A tiny flash drive drops into her lap.
 
 She plugs the drive into her laptop with shaking hands, and Grace, who arrived early, leans over her shoulder.
 
-Inside is the second set of books. Every stolen dollar. Every forged signature. And a folder of your father's emails. One is dated the night you died: "Lock her in until Monday. She can't talk to anyone before the audit."
+Inside is the second set of books. Every stolen dollar. Every forged signature. And a folder of your father's emails. One is dated the week you died: "Lock her in until Monday. She can't talk to anyone before the audit."
 
 And one more file, a note in your own handwriting, from the girl you used to be. "If you find this, Vivian, it isn't you. Dad lied to us both. Mia."
 
