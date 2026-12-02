@@ -77,3 +77,8 @@ Posts: Domain Expansion publicado a 22/11 23:02 UTC (01:02 hora do utilizador, ~
 - Duplicados (API 01/12): só dois "Reborn as Your Killer's Son?" (1,5 mil e 1,1 mil views); o título exato não existe.
 - Autorização de upload: NÃO dada para este vídeo.
 - Killer carregado PRIVADO a 01/12 (autorização "pvt" do utilizador nesta sessão): ID jU56SN8Cyy8, sem data, sem thumbnail. mp4 10:41, -14 LUFS, commit aeed690. pre_publish_check: 6 PASS, 3 WARN, 1 FAIL (promessa aos 46,6 s, esperado pelo hook POV; pico 0,2 dBFS; 1 silêncio > 0,8 s). Por fazer pelo utilizador: thumbnail, declaração de IA, publicar, hora exata.
+
+## Stepmother (02/12/2026)
+- What If You Were Reborn as Your Evil Stepmother's Baby? Script 2 (docs/SCRIPT_STEPMOTHER_v01_02DEZ.md, 1.424 palavras). mp4 9:15, -14,9 LUFS, commit 271099f (Ifsuperhero).
+- Carregado PRIVADO a 02/12 (autorização "pvt" do utilizador nesta sessão): ID STvbZUQJMSc, sem data, sem thumbnail. pre_publish_check: 6 PASS, 4 WARN, 0 FAIL (pico 0,5 dBFS; 60 mudanças visuais; plano de 37 s a partir de 4:48; aviso fan-made n/a).
+- Thumbnail: o utilizador estava a escolher entre duas versões "HER?!" (mãe de vermelho, bebé chocado); recomendei a 1.ª (pijama azul, sorriso astuto). Por fazer pelo utilizador: thumbnail, declaração de IA, publicar, hora exata.
