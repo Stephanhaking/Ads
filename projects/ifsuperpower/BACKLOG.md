@@ -17,3 +17,10 @@
 - Character lines: gate the narrator's audio between the end of a character clip and the next narrated word
   (residual narrator tails sounded like an echo after 15 of 40 lines in Stepmother) -> build this into splice.py.
 - Hands near the face are always drawn over it (figure.mjs nearFace rule) — fixed in the rig.
+
+## Next videos: word-synced visual cues (requested 2026-12-02, "like Wiffle")
+- The moment the narrator names a concrete thing, it appears: e.g. "bring your sneakers by Sunday night" -> the sneaker
+  in focus, then a calendar that circles Sunday night. Built: ifsuperpower/src/visuals.mjs (calendar that circles the
+  day / crosses weeks, building card, document whose signature writes itself or gets crossed out, signed page stack,
+  object in focus, clock). Use 'center' cues (scene dims, item big) for the key nouns; a new cue every 2-3 s.
+- First tried on Stepmother ch. VI (stills only); the user asked to save cost and apply it from the next video.

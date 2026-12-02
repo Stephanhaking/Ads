@@ -8,6 +8,7 @@ import { OUT } from '../../ifsuperpower/src/style/lines.mjs';
 import { compose, camAt, f, clamp, lerp, blink, breath, rand, spring } from '../../enemy-baby/src/base.mjs';
 import { fluidEngine, POSE as Q, R0, sm } from '../../ifsuperpower/src/fluid.mjs';
 import * as W from './world.mjs';
+import { cueLayer } from '../../ifsuperpower/src/visuals.mjs';
 const { C } = W;
 const J = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url)));
 const SPEAK = (() => { try { return J('../story/speak.json'); } catch (e) { return []; } })();
@@ -216,7 +217,7 @@ function ch6(g) { const S = W.kitchen(g, 0);
   const B = g < L.leaves ? figure(benX, benY, 0.5, { ...live(g, 61), crouch: lifted ? 0 : 1, ex: g > L.knowSmile ? 'worried' : 'focus', look: [lifted ? -0.3 : 0.5, -0.3] }, C.BEN1).svg : figure(1010, 920, 0.5, { ...live(g, 61), crouch: 1, ex: 'worried', look: [-0.8, -0.3] }, C.BEN1).svg;
   const table = `<rect x="700" y="820" width="640" height="26" rx="6" fill="#8a6444" stroke="${OUT}" stroke-width="3"/>`;
   const c = cam([[L.c6, C_(1.35, 1.45, 1000, 1000, 560, 560)], [L.clinic, C_(2.2, 2.4, 800, 800, 500, 500)], [L.dontHave, C_(2.2, 2.4, 1200, 1200, 500, 500)], [L.lifts, C_(1.6, 1.7, 1100, 1150, 500, 500)], [L.disappears, C_(1.4, 1.5, 1000, 1000, 560, 560)], [L.secondChance - 0.8, C_(2.3, 2.5, 860, 860, 520, 520)]], g);
-  return compose(S, c, (Mf ? Mf.svg : '') + Vf.svg + table + B) + (g > L.c6 + 2 && g < L.clinic ? words('LAKEVIEW CLINIC', 960, 160, 64, '#fff', L.c6 + 2, g, 0) : '') + vig(0.45); }
+  return compose(S, c, (Mf ? Mf.svg : '') + Vf.svg + table + B) + vig(0.45); }
 
 // ---------- VII · The Impossible Choice ----------
 function ch7(g) { const N = W.nursery(g, 0.8);
@@ -276,8 +277,17 @@ const cardOf = (g, i) => i < 8 ? CH[i][3] : g < L.trial ? 'THAT AFTERNOON' : g <
 const hud = (clock, chap) => `<g><rect x="${f(1860 - clock.length * 22 - 60)}" y="34" width="${clock.length * 22 + 60}" height="70" rx="35" fill="${M.label}" stroke="${OUT}" stroke-width="3.5"/><text x="1830" y="82" text-anchor="end" font-family="Liberation Mono" font-weight="bold" font-size="38" fill="#2e221c">${clock}</text></g><g><rect x="56" y="956" width="${chap.length * 21 + 64}" height="66" rx="33" fill="${M.chip}"/><text x="88" y="1000" font-family="Liberation Sans" font-weight="bold" font-size="32" fill="${M.label}">${chap}</text></g>`;
 // sub-scene cut times inside chapters, for cut-safe motion blur
 export const CUTS = Object.values(L).sort((a, b) => a - b);
+// word-synced visual cues (the narrator names it -> it appears)
+const CUES = [
+  { t: at('The audit is Friday') + 0.6, d: 1.9, kind: 'calendar', side: 'center', title: 'AUDIT WEEK', mark: 'FRI', note: 'AUDIT', scale: 1.45 },
+  { t: at('Lakeview.'), d: 1.6, kind: 'building', side: 'center', label: 'LAKEVIEW CLINIC', scale: 1.15 },
+  { t: at('few weeks of rest'), d: 1.6, kind: 'calendar', side: 'center', title: 'A FEW WEEKS', mark: '', rows: 3, strike: 3, scale: 1.3 },
+  { t: at('gone before the audit') + 0.3, d: 1.5, kind: 'calendar', side: 'center', title: 'AUDIT WEEK', mark: 'FRI', note: 'GONE?', scale: 1.3 },
+  { t: at("won't sign anything"), d: 1.8, kind: 'doc', side: 'center', title: 'TRANSFER', sig: false, refuse: true, scale: 1.2 },
+  { t: at('Your name is already'), d: 2.6, kind: 'docStack', side: 'center', n: 5, name: 'V. Reed', scale: 1.35 },
+];
 export function draw(g) { let i = 0; while (i < CH.length - 1 && g >= CH[i + 1][0] - 0.25) i++;
-  let v = CH[i][1](g);
+  let v = CH[i][1](g) + cueLayer(g, CUES);
   // chapter change: a short dip (0.25 s out of the old chapter is handled by starting the new one early, then 0.35 s in)
   const t0 = CH[i][0]; if (i > 0 && g < t0 + 0.2) v += `<rect width="1920" height="1080" fill="#000" opacity="${f(1 - clamp((g - (t0 - 0.25)) / 0.45))}"/>`;
   v += hud(cardOf(g, i), CH[i][2]);
