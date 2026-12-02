@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/stepmother/dialogue/d37.wav",
+    "duration": 1.11
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.09, "value": "B" },
+    { "start": 0.09, "end": 0.16, "value": "C" },
+    { "start": 0.16, "end": 0.24, "value": "A" },
+    { "start": 0.24, "end": 0.66, "value": "C" },
+    { "start": 0.66, "end": 0.92, "value": "X" },
+    { "start": 0.92, "end": 1.10, "value": "B" },
+    { "start": 1.10, "end": 1.11, "value": "X" }
+  ]
+}

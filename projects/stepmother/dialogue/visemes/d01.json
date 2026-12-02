@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/stepmother/dialogue/d01.wav",
+    "duration": 1.09
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "B" },
+    { "start": 0.05, "end": 0.10, "value": "E" },
+    { "start": 0.10, "end": 0.17, "value": "F" },
+    { "start": 0.17, "end": 0.24, "value": "E" },
+    { "start": 0.24, "end": 0.32, "value": "A" },
+    { "start": 0.32, "end": 0.67, "value": "C" },
+    { "start": 0.67, "end": 0.90, "value": "X" },
+    { "start": 0.90, "end": 1.08, "value": "B" },
+    { "start": 1.08, "end": 1.09, "value": "X" }
+  ]
+}

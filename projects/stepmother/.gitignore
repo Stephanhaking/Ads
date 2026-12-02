@@ -1,0 +1,4 @@
+build/
+audio/chunks/
+*.wav
+audio/voiceover_precut.wav

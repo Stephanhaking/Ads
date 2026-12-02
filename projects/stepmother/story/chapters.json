@@ -1,0 +1,68 @@
+[
+{
+"n": 1,
+"title": "Three Clicks",
+"card": "THE NIGHT YOU DIED",
+"para": 0
+},
+{
+"n": 2,
+"title": "The Nursery",
+"card": "AGE: 0 DAYS",
+"para": 4
+},
+{
+"n": 3,
+"title": "Plans",
+"card": "AGE: 3 MONTHS",
+"para": 10
+},
+{
+"n": 4,
+"title": "The Confession",
+"card": "AGE: 5 MONTHS",
+"para": 18
+},
+{
+"n": 5,
+"title": "The Good Father",
+"card": "AGE: 7 MONTHS",
+"para": 24
+},
+{
+"n": 6,
+"title": "Friday",
+"card": "AGE: 9 MONTHS",
+"para": 30
+},
+{
+"n": 7,
+"title": "The Impossible Choice",
+"card": "THURSDAY NIGHT",
+"para": 38
+},
+{
+"n": 8,
+"title": "The Revelation",
+"card": "FRIDAY, 7:00 A.M.",
+"para": 45
+},
+{
+"n": 9,
+"title": "Second Life",
+"card": "THAT AFTERNOON",
+"para": 56
+},
+{
+"n": null,
+"title": null,
+"card": "SIX MONTHS LATER",
+"para": 57
+},
+{
+"n": null,
+"title": null,
+"card": "AGE: 6 YEARS",
+"para": 58
+}
+]

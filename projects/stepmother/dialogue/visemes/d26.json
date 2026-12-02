@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/stepmother/dialogue/d26.wav",
+    "duration": 1.58
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "B" },
+    { "start": 0.04, "end": 0.15, "value": "C" },
+    { "start": 0.15, "end": 0.36, "value": "B" },
+    { "start": 0.36, "end": 0.57, "value": "C" },
+    { "start": 0.57, "end": 0.70, "value": "A" },
+    { "start": 0.70, "end": 1.18, "value": "B" },
+    { "start": 1.18, "end": 1.39, "value": "X" },
+    { "start": 1.39, "end": 1.57, "value": "B" },
+    { "start": 1.57, "end": 1.58, "value": "X" }
+  ]
+}

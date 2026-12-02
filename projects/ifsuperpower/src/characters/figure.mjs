@@ -26,12 +26,15 @@ export function head(x, y, r, o) {
   const chin = v0 === 'adult' ? 1.12 : v0 === 'adultF' ? 1.06 : v0 === 'baby' ? 0.92 : 1.02, jaw = v0 === 'adult' ? 0.8 : v0 === 'adultF' ? 0.84 : v0 === 'baby' ? 0.98 : 0.9;
   const faceD = `M ${f(x - r * 0.95)} ${f(y - r * 0.12)} C ${f(x - r * 0.98)} ${f(y - r * 1.12)} ${f(x + r * 0.98)} ${f(y - r * 1.12)} ${f(x + r * 0.95)} ${f(y - r * 0.12)} C ${f(x + r * 0.96)} ${f(y + r * 0.55)} ${f(x + r * jaw * 0.6)} ${f(y + r * chin)} ${f(x)} ${f(y + r * chin)} C ${f(x - r * jaw * 0.6)} ${f(y + r * chin)} ${f(x - r * 0.96)} ${f(y + r * 0.55)} ${f(x - r * 0.95)} ${f(y - r * 0.12)} Z`;
   let v = '';
-  const back = hairBack(x + hl[0], y + hl[1], r, o.hairStyle), backSvg = back ? shape(back, hair, { shine: true }) : '';
+  // hair stays attached to the skull: hairLag no longer translates it; it bends it. The front hair turns a little
+  // about the head centre, long back hair (ponytail, bun, long) swings about the crown, both clamped.
+  const aF = clamp(hl[0] * 0.25, -2.5, 2.5), aB = clamp(hl[0] * 0.8 + hl[1] * 0.2, -8, 8);
+  const back = hairBack(x, y, r, o.hairStyle), backSvg = back ? `<g transform="rotate(${f(aB)} ${f(x)} ${f(y - r * 0.8)})">${shape(back, hair, { shine: true })}</g>` : '';
   for (const sd of [-1, 1]) { const ex0 = x + sd * r * 0.97, ey0 = y + r * 0.12, d = `M ${f(ex0)} ${f(ey0 - r * 0.26)} C ${f(ex0 + sd * r * 0.26)} ${f(ey0 - r * 0.3)} ${f(ex0 + sd * r * 0.26)} ${f(ey0 + r * 0.3)} ${f(ex0)} ${f(ey0 + r * 0.26)} Z`;
     v += shape(d, skin, { soft: true }) + `<path d="M ${f(ex0 + sd * r * 0.04)} ${f(ey0 - r * 0.12)} Q ${f(ex0 + sd * r * 0.14)} ${f(ey0)} ${f(ex0 + sd * r * 0.03)} ${f(ey0 + r * 0.1)}" ${detailLine()}/>`; }
   v += shape(faceD, skin, { soft: true });
   // hair -> forehead cast shadow (clipped to the face), blush, rim light on the lit side
-  const hairD = hairPath(x + hl[0], y + hl[1], r, o.hairStyle || 'messy');
+  const hairD = hairPath(x, y, r, o.hairStyle || 'messy');
   v += castOnto(faceD, hairD.front, r * 0.1, M[skin].shadow, 0.6);
   for (const sd of [-1, 1]) v += `<ellipse cx="${f(x + sd * r * 0.56)}" cy="${f(y + r * 0.36)}" rx="${f(r * 0.2)}" ry="${f(r * 0.13)}" fill="url(#blush)"/>`;
   v += clipTo(faceD, `<path d="M ${f(x - r * 0.95)} ${f(y - r * 0.05)} C ${f(x - r * 0.97)} ${f(y + r * 0.45)} ${f(x - r * 0.55)} ${f(y + r * 0.95)} ${f(x - r * 0.05)} ${f(y + r * chin)}" stroke="${M[skin].highlight}" stroke-width="${f(r * 0.09)}" fill="none" opacity=".8"/>`);
@@ -56,7 +59,7 @@ export function head(x, y, r, o) {
     v += shape(bd, hair, { shine: true, line: 'part' }) + `<ellipse cx="${f(x + r * 0.02)}" cy="${f(y + r * 0.68)}" rx="${f(r * 0.3)}" ry="${f(r * 0.12)}" fill="${M[skin].shadow}"/>`; }
   v += mouth(x + r * 0.02, y + r * (v0 === 'adult' ? 0.66 : v0 === 'baby' ? 0.58 : 0.6), r * (v0 === 'baby' ? 0.16 : 0.24), o.mouth || ex.m, skin);
   // hair on top (shine material: highlight band on the lit side)
-  v += hairD.svg(hair);
+  v += `<g transform="rotate(${f(aF)} ${f(x)} ${f(y)})">${hairD.svg(hair)}</g>`;
   if (o.headband) v += shape(`M ${f(x - r * 1.0)} ${f(y - r * 0.42)} Q ${f(x)} ${f(y - r * 0.72)} ${f(x + r * 1.0)} ${f(y - r * 0.42)} L ${f(x + r * 0.98)} ${f(y - r * 0.22)} Q ${f(x)} ${f(y - r * 0.52)} ${f(x - r * 0.98)} ${f(y - r * 0.22)} Z`, o.headband, { line: 'part' });
   return { svg: v, faceD, back: backSvg };
 }
@@ -131,6 +134,7 @@ export function handSVG(W, ang, side, hr, skin, pose = 'relaxed', held = null) {
 //      breath (scaleY), squash, headLag:[dx,dy], hairLag:[dx,dy] }
 // o: { body:'kid'|'adult', top, bottom, shoe, skin, hair, hairStyle, iris, stripes, coat, variant }
 export function figure(x, y, s, P, o) {
+  if (!P.arm3 && !P.arms) P = { ...P, arm3: null, arms: [[0.16, -0.3], [0.16, -0.3]] };   // default: arms at rest
   const B = BODY[o.body || 'kid'], top = o.top, bottom = o.bottom, skin = o.skin || 'skin', shoe = o.shoe || 'shoe';
   const cr = P.crouch || 0, bob = P.bob || 0, lift = P.lift || [0, 0], tilt = P.tilt || 0, hl = P.headLag || [0, 0];
   const hipY = y - B.legs * s + cr * 60 * s - bob, shY = hipY - B.torso * s, hx = x, HR = B.headR * s;

@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/stepmother/dialogue/d10.wav",
+    "duration": 0.88
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.13, "value": "B" },
+    { "start": 0.13, "end": 0.27, "value": "D" },
+    { "start": 0.27, "end": 0.48, "value": "B" },
+    { "start": 0.48, "end": 0.69, "value": "X" },
+    { "start": 0.69, "end": 0.87, "value": "B" },
+    { "start": 0.87, "end": 0.88, "value": "X" }
+  ]
+}

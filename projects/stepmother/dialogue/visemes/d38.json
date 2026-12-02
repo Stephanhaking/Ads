@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/stepmother/dialogue/d38.wav",
+    "duration": 1.07
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "B" },
+    { "start": 0.04, "end": 0.08, "value": "C" },
+    { "start": 0.08, "end": 0.15, "value": "B" },
+    { "start": 0.15, "end": 0.22, "value": "H" },
+    { "start": 0.22, "end": 0.29, "value": "D" },
+    { "start": 0.29, "end": 0.36, "value": "G" },
+    { "start": 0.36, "end": 0.57, "value": "B" },
+    { "start": 0.57, "end": 0.88, "value": "X" },
+    { "start": 0.88, "end": 1.06, "value": "B" },
+    { "start": 1.06, "end": 1.07, "value": "X" }
+  ]
+}

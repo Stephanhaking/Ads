@@ -1,0 +1,9 @@
+00:10.48  replace  script: sixteen,  |  heard: 16,
+01:44.42  insert   script: —  |  heard: The
+03:34.72  replace  script: Okoye  |  heard: Okoy
+04:35.30  replace  script: I've  |  heard: I
+05:23.22  replace  script: going to  |  heard: gonna
+07:08.72  replace  script: and  |  heard: when
+07:42.66  replace  script: fifteen  |  heard: 15
+08:05.98  replace  script: "Goodnight,  |  heard: Good night,
+08:11.94  replace  script: "Goodnight,  |  heard: Good night,
