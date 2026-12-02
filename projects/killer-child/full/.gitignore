@@ -1,3 +1,5 @@
 build/
 audio/chunks/
 *.wav
+pilot/frames/
+pilot/stills/

@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/killer-child/full/dialogue/d14.wav",
+    "duration": 2.01
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.06, "value": "B" },
+    { "start": 0.06, "end": 0.25, "value": "F" },
+    { "start": 0.25, "end": 0.61, "value": "B" },
+    { "start": 0.61, "end": 0.68, "value": "E" },
+    { "start": 0.68, "end": 0.75, "value": "F" },
+    { "start": 0.75, "end": 0.82, "value": "B" },
+    { "start": 0.82, "end": 0.89, "value": "G" },
+    { "start": 0.89, "end": 1.03, "value": "C" },
+    { "start": 1.03, "end": 1.24, "value": "B" },
+    { "start": 1.24, "end": 1.82, "value": "X" },
+    { "start": 1.82, "end": 1.93, "value": "B" },
+    { "start": 1.93, "end": 2.00, "value": "C" },
+    { "start": 2.00, "end": 2.01, "value": "X" }
+  ]
+}
