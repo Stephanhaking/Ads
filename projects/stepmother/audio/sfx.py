@@ -20,7 +20,7 @@ def bang(t, g=0.8):    # metal plate hitting a wooden rail
     s = lp(rng.standard_normal(n), 900) * env(n, 0.001, 0.04) * 1.4 + np.sin(2 * np.pi * 180 * tt) * env(n, 0.001, 0.06) + np.sin(2 * np.pi * 1900 * tt) * env(n, 0.0005, 0.03) * 0.3
     add(s, t, g, -0.1)
 def rain(t0, t1, g=0.25):
-    n = int((t1 - t0) * SR); s = bp(rng.standard_normal(n), 800, 6000, 1) * 0.5 + hp(rng.standard_normal(n), 5000) * 0.15
+    n = int((t1 - t0) * SR); s = lp(bp(rng.standard_normal(n), 500, 3500, 2), 3000) * 0.5
     drops = np.zeros(n); idx = rng.integers(0, n, int((t1 - t0) * 40)); drops[idx] = rng.uniform(0.3, 1, len(idx)); s += lp(drops, 3000) * 2
     fade = np.minimum(1, np.minimum(np.arange(n) / (0.6 * SR), (n - np.arange(n)) / (0.4 * SR))); add(s * fade, t0, g)
 def beep(t, g=0.18): n = int(0.14 * SR); tt = np.arange(n) / SR; add(np.sin(2 * np.pi * 1046 * tt) * np.minimum(1, np.minimum(tt / 0.005, (0.14 - tt) / 0.01)), t, g, 0.4)
@@ -45,10 +45,9 @@ def birds(t0, t1, g=0.06):
 def room(t0, t1, g=0.04):  # quiet room tone
     n = int((t1 - t0) * SR); s = lp(rng.standard_normal(n), 400); fade = np.minimum(1, np.minimum(np.arange(n) / (0.5 * SR), (n - np.arange(n)) / (0.5 * SR))); add(s * fade, t0, g)
 # --- the cue sheet ---
-room(0, D['duration'], 0.03)
 for k in ['click1', 'click2', 'click3', 'nc1', 'nc2', 'nc3']: click(L[k], 0.95)
 for dt in (0.6, 1.0, 1.4): click(L['doesnt'] + dt, 0.8)
-rain(0, L['window'], 0.12); rain(L['window'], L['light'] - 0.05, 0.3)
+rain(0, L['window'], 0.06); rain(L['window'], L['light'] - 0.05, 0.2)
 whoosh(L['headl'] - 0.6, L['light'] - 0.05, 0.6)
 for k in range(int((L['c2'] - L['light'] - 2) / 1.1)): beep(L['light'] + 2 + k * 1.1)
 rattle(L['twoAM'] + 0.6, 0.5); rattle(L['twoAM'] + 1.5, 0.5)

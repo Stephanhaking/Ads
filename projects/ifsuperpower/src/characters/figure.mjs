@@ -238,7 +238,9 @@ export function figure(x, y, s, P, o) {
   if (armsDown) v += castOnto(torsoD, AL.upper + ' ' + AR.upper, 9 * s, M[o.coat ? 'coat' : top].shadow, 0.45);
   const hy = shY - HR * 0.92 + hl[1], H = head(hx + hl[0], hy, HR, { ...o, variant: o.variant || (o.body === 'adult' ? 'adult' : o.body === 'adultF' ? 'adultF' : 'kid'), ex: P.ex, mouth: P.mouth, look: P.look, blink: P.blink, skin, hair: o.hair, hairStyle: o.hairStyle, iris: o.iris, hairLag: P.hairLag, tilt });
   let armsUp, behind = '', front = '', over = '';
-  if (P.arm3) { for (const A of [AL, AR]) { if (A.z < -0.12) behind += A.svg; else if (A.up) over += A.svg; else front += A.svg; } v = H.back + behind + v + front + H.svg + over; }
+  // a hand in front of the body and close to the face is always drawn over the face (no popping through it while it travels)
+  const nearFace = (A) => A.H && A.z > -0.05 && Math.hypot(A.H[0] - (hx + hl[0]), A.H[1] - hy) < HR * 1.35;
+  if (P.arm3) { for (const A of [AL, AR]) { if (A.z < -0.12) behind += A.svg; else if (A.up || nearFace(A)) over += A.svg; else front += A.svg; } v = H.back + behind + v + front + H.svg + over; }
   else { armsUp = P.arms[0][0] > 1.6 || P.arms[1][0] > 1.6; v = H.back + v + (armsUp ? H.svg + AL.svg + AR.svg : AL.svg + AR.svg + H.svg); }
   // transforms: breathing (scaleY at the feet), squash/stretch (≤6 %), tilt about the feet
   const br = P.breath || 1, sq = clamp(P.squash || 0, -0.06, 0.06);
