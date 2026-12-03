@@ -27,17 +27,15 @@ Morreste aos 26 anos à espera do teu pai, que prometeu ir ao hospital e nunca f
 
 ## Narração
 [CHAPTER 1 | THE HOOK | HUD: SATURDAY · 6 DAYS · SECRET KNOWN BY 2 ● ● ○ ○ · GOAL: DAD TELLS MOM FIRST]
-You died at twenty-six, in a hospital bed, waiting for a father who promised to come Friday. He never came.
+Your dad is whispering into his phone on the stairs above a laundromat, flour on his sleeves, begging his business partner for one more week. In the next room, a woman named Camille hums to the baby she calls Wren. Across town, his wife is setting the table for three. And you, three days old, are the only person alive who knows he's lying to every one of them.
 
-Now you open your eyes in a tiny apartment above a laundromat, and a stranger named Camille is crying over you and calling you Wren. You are three days old. And the man who walks in, with flour on his sleeves and a duffel bag, is your father.
+Because nine months ago you died at twenty-six, in a hospital bed, waiting for a father who promised to come Friday. He never came. Now you know why. He was here, with the second family he's hidden for two years, and you woke up inside it as their newborn daughter.
 
-Here are the rules. You can't talk. You can't walk. You eat every three hours, and he visits for thirty minutes, twice a week. And nobody can know you exist, because your father has another family: your mother, Joan, and your brother, Theo, who think he's away on business.
+And since nobody lowers their voice around a baby, you've heard everything. His partner, Silas Crane, has a folder of photos and a pen. On Saturday at noon, Dad signs over every bakery he owns, or Crane tells your mother. The same mother who already buried you once.
 
-Here is the deadline. In six days, on Saturday at noon, his partner Silas Crane makes him sign over every bakery he owns. If he refuses, Crane tells Joan everything.
+That gives you six days, a rattle, and a whistle that only one person on earth can answer. Your goal: make Dad tell her first.
 
-And here's your goal. Make your father tell her first. Because a secret only has power while it's hidden.
-
-So what do you do when you're reborn as your father's secret child, and the clock is already ticking?
+So, what if you were reborn as your father's secret child?
 
 [CHAPTER 2 | THE WHISTLE | HUD: MONDAY · 5 DAYS · SECRET KNOWN BY 2 ● ● ○ ○]
 Monday, six o'clock. A whistle comes up the stairs. Two notes, low then high.
