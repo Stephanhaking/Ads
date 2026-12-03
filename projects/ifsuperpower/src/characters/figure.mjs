@@ -137,13 +137,18 @@ export function figure(x, y, s, P, o) {
   if (!P.arm3 && !P.arms) P = { ...P, arm3: null, arms: [[0.16, -0.3], [0.16, -0.3]] };   // default: arms at rest
   const B = BODY[o.body || 'kid'], top = o.top, bottom = o.bottom, skin = o.skin || 'skin', shoe = o.shoe || 'shoe';
   const cr = P.crouch || 0, bob = P.bob || 0, lift = P.lift || [0, 0], tilt = P.tilt || 0, hl = P.headLag || [0, 0];
-  const hipY = y - B.legs * s + cr * 60 * s - bob, shY = hipY - B.torso * s, hx = x, HR = B.headR * s;
+  // stance: 'kneel' (both knees on the floor, thighs upright, shins hidden behind) or 'sitFloor' (hips on the floor,
+  // knees raised toward the camera, feet planted wide); the floor line stays at y
+  const st = P.stance || '', hipY = st === 'kneel' ? y - B.legs * 0.44 * s - bob : st === 'sitFloor' ? y - 34 * s - bob : st === 'sitChair' ? y - B.legs * 0.6 * s - bob : y - B.legs * s + cr * 60 * s - bob, shY = hipY - B.torso * s, hx = x, HR = B.headR * s;
   const sx = (k) => f(hx + k * s), yh = (k) => f(hipY + k * s), ys = (k) => f(shY + k * s);
   let v = '';
   // legs
-  const legSegs = (sd, l) => { const H = [hx + sd * B.hipW * 0.58 * s, hipY + 8 * s], K = [hx + sd * (B.hipW * 0.65 + cr * 30) * s, hipY + (B.legs * 0.49 - l * B.legs * 0.46 - cr * 20) * s], F = [hx + sd * (B.hipW * 0.58 + cr * 26) * s, y - l * B.legs * 0.4 * s - (P.air ? 30 * s : 0) + ((P.feet || [])[sd < 0 ? 0 : 1] || 0)], w = (1 + l * 0.18); K[1] += ((P.feet || [])[sd < 0 ? 0 : 1] || 0) * 0.5;
+  const legSegs = (sd, l) => { if (st === 'kneel') { const H = [hx + sd * B.hipW * 0.58 * s, hipY + 8 * s], K = [hx + sd * B.hipW * 0.66 * s, y - 14 * s]; return { H, K, F: [K[0] + sd * 4 * s, y - 4 * s], w: 1, hideFoot: true }; }
+    if (st === 'sitChair') { const H = [hx + sd * B.hipW * 0.62 * s, hipY + 6 * s], K = [hx + sd * B.hipW * 0.78 * s, hipY + B.legs * 0.16 * s], F = [hx + sd * B.hipW * 0.82 * s, y - 2 * s]; return { H, K, F, w: 1.1 }; }
+    if (st === 'sitFloor') { const H = [hx + sd * B.hipW * 0.7 * s, hipY + 2 * s], K = [hx + sd * B.hipW * 0.95 * s, hipY - B.legs * 0.24 * s], F = [hx + sd * B.hipW * 1.5 * s, y + 4 * s]; return { H, K, F, w: 1.12 }; }
+    const H = [hx + sd * B.hipW * 0.58 * s, hipY + 8 * s], K = [hx + sd * (B.hipW * 0.65 + cr * 30) * s, hipY + (B.legs * 0.49 - l * B.legs * 0.46 - cr * 20) * s], F = [hx + sd * (B.hipW * 0.58 + cr * 26) * s, y - l * B.legs * 0.4 * s - (P.air ? 30 * s : 0) + ((P.feet || [])[sd < 0 ? 0 : 1] || 0)], w = (1 + l * 0.18); K[1] += ((P.feet || [])[sd < 0 ? 0 : 1] || 0) * 0.5;
     return { H, K, F, w }; };
-  const drawLeg = (sd, l) => { const { H, K, F, w } = legSegs(sd, l), lw = B.legW * s * w;
+  const drawLeg = (sd, l) => { const { H, K, F, w, hideFoot } = legSegs(sd, l), lw = B.legW * s * w;
     // thigh and shin bulge slightly at the knee; a raised knee (toward camera) is drawn on top of the shin
     const thigh = { A: H, B: K, wa: lw, wb: lw * 0.9, mat: bottom }, shin = { A: K, B: F, wa: lw * 0.9, wb: lw * 0.72, mat: bottom };
     const Lb = limb(l > 0.3 ? [shin, thigh] : [thigh, shin]);
@@ -154,8 +159,13 @@ export function figure(x, y, s, P, o) {
       `<g opacity="${f(0.5 + l * 0.3)}">${tapered([K[0] - lw * 0.34, K[1] + lw * 0.16], [K[0], K[1] + lw * 0.34], [K[0] + lw * 0.36, K[1] + lw * 0.12], 0.3, 2.4 * s, 0.3, M[bottom].line)}</g>` +
       `<g opacity=".45">${tapered([K[0] - lw * 0.2, K[1] - lw * 0.32], [K[0] + lw * 0.02, K[1] - lw * 0.24], [K[0] + lw * 0.22, K[1] - lw * 0.34], 0.3, 1.6 * s, 0.3, M[bottom].line)}</g>`;
     const ss = o.sideStripe ? `<path d="M ${f(H[0] + sd * lw * 0.38)} ${f(H[1])} L ${f(K[0] + sd * lw * 0.36)} ${f(K[1])} L ${f(F[0] + sd * lw * 0.3)} ${f(F[1] - 8 * s)}" stroke="${M[o.sideStripe].base}" stroke-width="${f(lw * 0.12)}" fill="none"/>` : '';
+    if (hideFoot) return Lb.svg + ss + knee;
     return Lb.svg + ss + knee + shape(upper, shoe) + shape(sole, 'sole', { line: 'part', noUnder: true }) + `<path d="M ${f(F[0] - sw * 0.5)} ${f(F[1] - 4 * s)} Q ${f(F[0])} ${f(F[1] - 10 * s)} ${f(F[0] + sw * 0.5)} ${f(F[1] - 4 * s)}" ${detailLine(M[shoe].line)}/>`; };
-  v += lift[0] > lift[1] ? drawLeg(1, lift[1]) + drawLeg(-1, lift[0]) : drawLeg(-1, lift[0]) + drawLeg(1, lift[1]);
+  const legsSvg = lift[0] > lift[1] ? drawLeg(1, lift[1]) + drawLeg(-1, lift[0]) : drawLeg(-1, lift[0]) + drawLeg(1, lift[1]);
+  // kneeling: the shoe soles show behind the knees; sitting on the floor: the raised knees are drawn over the torso
+  if (st === 'sitChair' && !P.noChair) v = `<rect x="${f(hx - 95 * s)}" y="${f(shY + 10 * s)}" width="${f(190 * s)}" height="${f(hipY - shY + 10 * s)}" rx="${f(14 * s)}" fill="#8a6444" stroke="${OUT}" stroke-width="4"/><rect x="${f(hx - 110 * s)}" y="${f(hipY + 4 * s)}" width="${f(220 * s)}" height="${f(26 * s)}" rx="${f(8 * s)}" fill="#9a7454" stroke="${OUT}" stroke-width="4"/><rect x="${f(hx - 100 * s)}" y="${f(hipY + 30 * s)}" width="${f(16 * s)}" height="${f(y - hipY - 30 * s)}" fill="#7a5434" stroke="${OUT}" stroke-width="3"/><rect x="${f(hx + 84 * s)}" y="${f(hipY + 30 * s)}" width="${f(16 * s)}" height="${f(y - hipY - 30 * s)}" fill="#7a5434" stroke="${OUT}" stroke-width="3"/>` + v;
+  if (st === 'kneel') for (const sd of [-1, 1]) { const kx = hx + sd * B.hipW * 1.05 * s, sw2 = 38 * s; v += `<path d="M ${f(kx - sw2)} ${f(y - 30 * s)} Q ${f(kx)} ${f(y - 44 * s)} ${f(kx + sw2)} ${f(y - 30 * s)} Q ${f(kx + sw2 * 0.8)} ${f(y - 8 * s)} ${f(kx)} ${f(y - 6 * s)} Q ${f(kx - sw2 * 0.8)} ${f(y - 8 * s)} ${f(kx - sw2)} ${f(y - 30 * s)} Z" fill="${M.sole.base}" stroke="${OUT}" stroke-width="3"/>`; }
+  if (st !== 'sitFloor') v += legsSvg;
   // torso
   const sw = B.shW, hw = B.hipW, hem = o.coat ? B.legs * 0.42 : 16;
   const torsoD = `M ${sx(-hw - (o.coat ? 10 : 0))} ${yh(hem)} Q ${sx(0)} ${yh(hem + 8)} ${sx(hw + (o.coat ? 10 : 0))} ${yh(hem)} C ${sx(hw + 6)} ${yh(-40)} ${sx(sw + 4)} ${ys(B.torso * 0.5)} ${sx(sw + 2)} ${ys(26)} Q ${sx(sw - 2)} ${ys(0)} ${sx(sw - 30)} ${ys(-2)} L ${sx(-sw + 30)} ${ys(-2)} Q ${sx(-sw + 2)} ${ys(0)} ${sx(-sw - 2)} ${ys(26)} C ${sx(-sw - 4)} ${ys(B.torso * 0.5)} ${sx(-hw - 6)} ${yh(-40)} ${sx(-hw - (o.coat ? 10 : 0))} ${yh(hem)} Z`;
@@ -232,6 +242,7 @@ export function figure(x, y, s, P, o) {
     const hrP = hr * (1 + 0.15 * Math.max(0, hz3)), poseP = pose === 'point' && fore3 < 0.55 ? 'pointCam' : pose;
     w += handSVG([W[0] - dx * 3 * s, W[1] - dy * 3 * s], poseP === 'pointCam' ? 0 : ang, Math.cos(Math.atan2(dy, dx)) * side >= 0 ? side : -side, hrP, skin, poseP, held);
     return { svg: w, upper: capsule(S, E, aw, aw * 0.86), H: Hc, z: _z, up: _up }; };
+  if (st === 'sitFloor') v += legsSvg;
   const AL = arm(-1, (P.arms || [[0.16, -0.3], [0.16, -0.3]])[0]), AR = arm(1, (P.arms || [[0.16, -0.3], [0.16, -0.3]])[1]);
   // cast shadows of the arms onto the torso where they overlap (offset away from the key light)
   const armsDown = P.arm3 ? true : (P.arms[0][0] < 1.2) || (P.arms[1][0] < 1.2);
