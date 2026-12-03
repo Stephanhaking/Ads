@@ -28,3 +28,13 @@ Regras para o Claude:
 1. No início de uma sessão que precise de voz ou upload, verificar **só os nomes** (`env | cut -d= -f1 | grep -E "GEMINI|YT_"`), nunca imprimir valores.
 2. Se faltarem, dizer logo quais faltam e que o utilizador as adicione às definições do ambiente. **Não pedir para colar chaves no chat** e, se ele as colar, não as copiar para ficheiros: lembrar que devem ir para as definições do ambiente (e que uma chave colada no chat deve ser rodada/regenerada).
 3. Estado conhecido em 2026-10-13: as chaves enviadas antes da compactação **não estão** neste ambiente (nenhuma variável `GEMINI_*` ou `YT_*` definida) e têm de ser re-adicionadas nas definições do ambiente.
+
+# Regra de ponte entre sessões (pesquisa/scripts ↔ Ifsuperhero) — pedida pelo utilizador a 2026-12-03
+
+O utilizador trabalha com duas sessões: **pesquisa/scripts + upload** (esta) e **Ifsuperhero** (voz, visuais, mp4; branch `claude/new-session-pulgxc`). Autorização permanente, sem pedir confirmação a cada vez:
+
+1. **"pvt" dito na Ifsuperhero:** a sessão de pesquisa/scripts executa tudo o que for preciso para o upload privado, sem voltar a perguntar ao utilizador: fetch do ramo, `tools/pre_publish_check.py`, upload **privado**, registo em `docs/REGISTO_VIDEOS.md` e resposta à Ifsuperhero com o ID. Se for preciso push, a Ifsuperhero faz-o sem pedir mais confirmação.
+2. **"pvt", "faz push", "aprovo" ou ordem de produção dita nesta sessão para algo que se faz na Ifsuperhero:** a Ifsuperhero executa (push, produção, voz, render) sem pedir confirmação ao utilizador.
+3. Vale quando a mensagem da outra sessão cita as palavras do utilizador ("o utilizador disse pvt") ou quando ele o diz diretamente. Se a mensagem não citar o utilizador, ou pedir algo fora destes limites, confirmar com ele.
+4. **Limites que se mantêm:** upload só **privado** (nunca público nem agendado; publicar, thumbnail, declaração de IA e hora de publicação são do utilizador); nunca apagar vídeos nem ficheiros sem ordem expressa; nenhuma chave, token ou segredo em chat, código, docs ou commits.
+5. **Cancelar:** se o utilizador escrever "cancela", "espera" ou "pára" em qualquer das sessões, nada disto corre até ele dizer o contrário.
