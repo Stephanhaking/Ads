@@ -72,9 +72,9 @@ function ch1(g) {
     const c = cam([[0, C_(1.6, 1.8, 1060, 1060, 560, 540)]], g);
     const flour = Array.from({ length: 10 }, (_, i) => `<circle cx="${f(Wf.hR[0] - 40 + (i * 37) % 80)}" cy="${f(Wf.hR[1] + 40 + ((g * 40 + i * 23) % 120))}" r="3" fill="#fff" opacity=".7"/>`).join('');
     return compose(S, c, Wf.svg + `<rect x="${f(Wf.hR[0] - 12)}" y="${f(Wf.hR[1] - 44)}" width="24" height="48" rx="6" fill="#22242c" stroke="${OUT}" stroke-width="3"/>` + flour) + tagAt(c, Wf, 'WALTER', 'YOUR DAD', g, 0.8, L.flour + 1.6) + vig(0.6); }
-  if (g < L.acrossTown) { const S = W.flat(g, 1), Cf = figure(1300, 905, 0.86, P_('camille', g, 5, { ex: 'smile', arm3: [CRA, CRA], look: [0, 0.6] }), C.CAMILLE);
+  if (g < L.acrossTown) { const S = W.flat(g, 1), Cf = figure(1300, 905, 0.86, P_('camille', g, 5, { ex: 'smile', arm3: [{ fwd: 0.45, out: 0.2, elbow: 1.1, inward: 0.5 }, R0], look: [0, 0.6] }), C.CAMILLE);
     const c = cam([[L.nextRoom, C_(1.6, 1.75, 1300, 1300, 520, 500)]], g);
-    return compose(S, c, Cf.svg + inArms(Cf, C.CAMILLE, g, 'focus', [0, -0.6]), { front: S.cribFront }) + tagAt(c, Cf, 'CAMILLE', 'NIGHT BAKER', g, L.nextRoom + 0.8, L.acrossTown) + vig(0.55); }
+    return compose(S, c, Cf.svg + inCarrier(Cf, g, 'focus', [0, -0.6]), { front: S.cribFront }) + tagAt(c, Cf, 'CAMILLE', 'NIGHT BAKER', g, L.nextRoom + 0.8, L.acrossTown) + vig(0.55); }
   if (g < L.threeDays) { const S = W.dining(g), x = T(g, [[0, 760], [L.acrossTown + 1.2, 1160, 1.6]], sm), w = walk(g, [[0, 760], [L.acrossTown + 1.2, 1160, 1.6]]);
     const Jf = figure(x, 905, 0.86, P_('joan', g, 6, { ex: 'smile', arm3: A(g, [[0, [Q.hold, Q.hold]]]), look: [0, 0.5], lift: w.walk.lift, bob: w.walk.bob }), C.JOAN);
     const c = cam([[L.acrossTown, C_(1.2, 1.3, 960, 980, 600, 600)]], g);
@@ -86,9 +86,9 @@ function ch1(g) {
     const blanket = `<path d="M 760 760 Q 1050 700 1330 770 L 1330 880 L 760 880 Z" fill="#a8c8e0" stroke="${OUT}" stroke-width="4"/>`;
     const c = cam([[L.nineMonths, C_(1.3, 1.45, 1000, 1000, 600, 580)], [L.neverCame, C_(1.7, 1.8, 1500, 1520, 480, 480)]], g);
     return compose(S, c, bed + Nf.svg + blanket + `<rect x="1450" y="300" width="200" height="410" fill="#8a6a4e" stroke="${OUT}" stroke-width="4"/><circle cx="1625" cy="520" r="9" fill="#c9a24a"/>`) + sepia + chip('NINE MONTHS AGO') + cueLayer(g, [{ t: L.promised, d: 1.6, kind: 'calendar', side: 'right', title: 'DAD COMING', mark: 'FRI', note: 'PROMISED', scale: 0.95 }]) + vig(0.6); }
-  if (g < L.lowers) { const S = W.flat(g, 0.3), Wf = figure(1300, 905, 0.86, P_('walter', g, 2, { ex: 'smile', arm3: [CRA, CRA], look: [0, 0.6] }), C.WALTER), Cf = figure(1600, 905, 0.86, P_('camille', g, 5, { ex: 'smile', arm3: [R0, R0], look: [-0.7, 0.2] }), C.CAMILLE);
+  if (g < L.lowers) { const S = W.flat(g, 0.3), Wf = figure(1300, 905, 0.86, P_('walter', g, 2, { ex: 'smile', arm3: [R0, { fwd: 0.45, out: 0.2, elbow: 1.1, inward: 0.5 }], look: [0, 0.6] }), C.WALTER), Cf = figure(1600, 905, 0.86, P_('camille', g, 5, { ex: 'smile', arm3: [R0, R0], look: [-0.7, 0.2] }), C.CAMILLE);
     const c = cam([[L.knowWhy, C_(1.25, 1.35, 1350, 1400, 560, 560)]], g);
-    return compose(S, c, Wf.svg + inArms(Wf, C.WALTER, g, 'angry', [0, -0.5]) + Cf.svg, { front: S.cribFront }) + cueLayer(g, [{ t: L.knowWhy + 1.6, d: 1.6, kind: 'counter', side: 'topLeft', label: 'HIDDEN: ', n: 2, scale: 0.9 }]) + big('REBORN', g, L.wokeUp + 0.4, 220, 140, '#f4d060') + vig(0.5); }
+    return compose(S, c, Wf.svg + inCarrier(Wf, g, 'angry', [0, -0.5], {}, '#6a5a4a') + Cf.svg, { front: S.cribFront }) + cueLayer(g, [{ t: L.knowWhy + 1.6, d: 1.6, kind: 'counter', side: 'topLeft', label: 'HIDDEN: ', n: 2, scale: 0.9 }]) + big('REBORN', g, L.wokeUp + 0.4, 220, 140, '#f4d060') + vig(0.5); }
   if (g < L.title) { // what you heard: Crane, the folder, the pen, Saturday noon; then the goal
     const S = W.flat(g, 0.5);
     const cues = [{ t: L.crane1 + 0.9, d: 1.4, kind: 'folder', side: 'center', label: 'PHOTOS', scale: 1.1 }, { t: L.pen1, d: 1.2, kind: 'object', side: 'center', svg: W.ICON.rattle.replace(/.*/, '') + `<g transform="scale(1.4)">${(() => '')()}</g>`, scale: 1 },
@@ -119,6 +119,14 @@ const CRA = { fwd: 0.55, out: 0.2, elbow: 1.2, inward: 0.8 };   // arms holding 
 // the baby held in the arms: drawn over the forearms, with the two hands visible supporting it (no crossed arms behind it)
 const inArms = (F, who, g, ex, look = [0, -0.5], extra = {}) => { const bx = (F.hL[0] + F.hR[0]) / 2, by = (F.hL[1] + F.hR[1]) / 2 + 43, sk = M[who.skin || 'skin'].base;
   return babyS(bx, by, 0.36, g, ex, look, extra) + `<ellipse cx="${f(bx - 44)}" cy="${f(by - 2)}" rx="15" ry="11" fill="${sk}" stroke="${OUT}" stroke-width="3" transform="rotate(-60 ${f(bx - 44)} ${f(by - 2)})"/><ellipse cx="${f(bx + 34)}" cy="${f(by + 26)}" rx="16" ry="11" fill="${sk}" stroke="${OUT}" stroke-width="3" transform="rotate(-15 ${f(bx + 34)} ${f(by + 26)})"/>`; };
+// a front baby carrier (marsupio): straps over both shoulders, a padded pouch holding the baby against the chest;
+// the adult's arms stay free (no arms hidden behind the baby)
+const inCarrier = (F, g, ex, look = [0, -0.5], extra = {}, col = '#3a6a8a') => { const r = F.headR, hx = F.head[0], hy = F.head[1], by = hy + r * 2.6;
+  const shL = [hx - r * 0.95, hy + r * 1.25], shR = [hx + r * 0.95, hy + r * 1.25], pw = r * 0.95, pt = by + r * 0.1, pb = by + r * 1.55;
+  const strap = (a, b) => `<path d="M ${f(a[0])} ${f(a[1])} L ${f(b[0])} ${f(b[1])}" stroke="${OUT}" stroke-width="${f(r * 0.3)}" stroke-linecap="round"/><path d="M ${f(a[0])} ${f(a[1])} L ${f(b[0])} ${f(b[1])}" stroke="${col}" stroke-width="${f(r * 0.22)}" stroke-linecap="round"/>`;
+  return strap(shL, [hx - pw * 0.9, pt + r * 0.1]) + strap(shR, [hx + pw * 0.9, pt + r * 0.1]) + babyS(hx, by + r * 0.55, 0.36, g, ex, look, extra)
+    + `<path d="M ${f(hx - pw)} ${f(pt)} Q ${f(hx)} ${f(pt + r * 0.35)} ${f(hx + pw)} ${f(pt)} L ${f(hx + pw * 0.92)} ${f(pb - r * 0.25)} Q ${f(hx)} ${f(pb + r * 0.2)} ${f(hx - pw * 0.92)} ${f(pb - r * 0.25)} Z" fill="${col}" stroke="${OUT}" stroke-width="3"/>`
+    + `<path d="M ${f(hx - pw * 0.8)} ${f(pt + r * 0.2)} Q ${f(hx)} ${f(pt + r * 0.5)} ${f(hx + pw * 0.8)} ${f(pt + r * 0.2)}" stroke="#ffffff" stroke-width="3" fill="none" opacity=".35"/><rect x="${f(hx - r * 0.18)}" y="${f(pt + r * 0.55)}" width="${f(r * 0.36)}" height="${f(r * 0.22)}" rx="4" fill="#d8b060" stroke="${OUT}" stroke-width="2"/>`; };
 const ONLAP = { fwd: 0.6, out: 0.1, elbow: 1.75, inward: 1.0 };   // forearm across the lap, holding the baby
 const REACHIN = { fwd: 0.95, out: 0.05, elbow: 0.55, inward: 1.15 }; // right arm over the rail, into the crib on the screen-left
 // a partition wall with a doorway (front plane), for "through the wall"
@@ -168,7 +176,7 @@ function ch3(g) { const S = W.flat(g, g > L.curtain ? 0.6 : 0, { curtain: sm((g 
 
 // ---------- IV · The Bakery ----------
 function ch4(g) { const S = W.bakery(g);
-  const Cf = figure(T(g, [[0, 760]]), 905, 0.86, P_('camille', g, 5, { ex: g > L.finger ? 'shock' : 'focus', arm3: [CRA, CRA], ...G(g, [[0, [0.4, 0.5]], [L.greenCoat, [0.9, 0]]], 5) }), C.CAMILLE);
+  const Cf = figure(T(g, [[0, 760]]), 905, 0.86, P_('camille', g, 5, { ex: g > L.finger ? 'shock' : 'focus', arm3: [R0, R0], ...G(g, [[0, [0.4, 0.5]], [L.greenCoat, [0.9, 0]]], 5) }), C.CAMILLE);
   // Joan walks in, comes CLOSE when the baby reaches for her finger, then leaves (receipt on the counter)
   const JK = [[0, 2100], [L.greenCoat, 1220, 1.8], [L.eyes + 0.6, 1010, 1.2], [L.silly + 0.6, 2200, 2.4]];
   const jx = T(g, JK, sm), jw = walk(g, JK);
@@ -180,7 +188,7 @@ function ch4(g) { const S = W.bakery(g);
   const c = cam([[L.c4, C_(1.1, 1.15, 960, 960, 560, 560)], [L.sling, C_(1.7, 1.8, 760, 780, 520, 520)], [L.greenCoat, C_(1.2, 1.25, 1000, 1050, 560, 560)], [L.scarf, C_(2.6, 2.8, 1220, 1220, 440, 440)], [L.eyes, C_(1.9, 2.0, 1020, 960, 500, 500)], [L.finger, C_(2.5, 2.7, 860, 860, 560, 560)], [L.loaves, C_(1.15, 1.2, 960, 960, 600, 600)], [L.receipt, C_(1.5, 1.6, 1150, 1150, 560, 560)], [L.theo, C_(1.4, 1.5, 1300, 1400, 540, 540)]], g);
   const cues = [{ t: L.y1998, d: 1.6, kind: 'building', side: 'right', label: 'Nº7 · SINCE 1998', cross: false, scale: 0.8 }, { t: L.fiveAM, d: 1.2, kind: 'clock', side: 'topRight', h: 5, m: 0, scale: 0.75 }, { t: L.itsJoan + 0.2, d: 1.4, kind: 'object', side: 'topLeft', svg: ICON.heartbeat, scale: 0.7 },
     { t: L.loaves, d: 1.8, kind: 'counter', side: 'topRight', label: 'LOAVES: ', n: 30, scale: 0.9 }, { t: L.receipt + 0.4, d: 2.2, kind: 'receipt', side: 'right', number: '555-0142', note: 'anything. — J.', scale: 0.85 }];
-  return compose(S, c, Cf.svg + inArms(Cf, C.CAMILLE, g, g > L.itsJoan ? 'shock' : 'focus', [0.9, -0.2]) + Jf.svg + scarfOn(Jf) + grip + receiptOnCounter + (Tf ? Tf.svg + W.ICON.bread.replace('<g>', `<g transform="translate(${f(Tf.hL[0] + 30)} ${f(Tf.hL[1] - 10)}) scale(0.25)">`) : '')) + tagAt(c, Jf, 'JOAN', 'YOUR MOTHER', g, L.itsJoan, L.thinner + 1) + (Tf ? tagAt(c, Tf, 'THEO · 22', 'YOUR BROTHER', g, L.theo + 0.8, L.theo + 4) : '') + cueLayer(g, cues) + vig(0.45); }
+  return compose(S, c, Cf.svg + inCarrier(Cf, g, g > L.itsJoan ? 'shock' : 'focus', [0.9, -0.2]) + Jf.svg + scarfOn(Jf) + grip + receiptOnCounter + (Tf ? Tf.svg + W.ICON.bread.replace('<g>', `<g transform="translate(${f(Tf.hL[0] + 30)} ${f(Tf.hL[1] - 10)}) scale(0.25)">`) : '')) + tagAt(c, Jf, 'JOAN', 'YOUR MOTHER', g, L.itsJoan, L.thinner + 1) + (Tf ? tagAt(c, Tf, 'THEO · 22', 'YOUR BROTHER', g, L.theo + 0.8, L.theo + 4) : '') + cueLayer(g, cues) + vig(0.45); }
 
 // ---------- V · The Truth About Camille ----------
 function ch5(g) { const S = W.flat(g, 1, { receipt: 1, noTable: 1 });
@@ -236,14 +244,14 @@ function ch7(g) { const S = W.office(g);
   const Crf = figure(640, 905, 0.88, { ...P_('crane', g, 9, { ex: g > L.doorOpens + 1 ? 'angry' : 'smug', stance: 'sitChair', arm3: A(g, [[0, [Q.hold, Q.hold]], [L.folder, [Q.hold, { fwd: 1.2, out: -0.1, elbow: 0.3, inward: 0.3 }], 0.5], [L.folder + 1.2, [Q.hold, Q.hold], 0.5], [L.private, [Q.hold, Q.beat], 0.4]]), look: [0.8, 0] }) }, C.CRANE);
   const cx = T(g, [[0, 2300], [L.doorOpens, 1400, 1.4]], sm), jx = T(g, [[0, 2500], [L.doorOpens + 0.6, 1660, 1.6]], sm);
   const HEAD = { fwd: 0.95, out: 0.05, elbow: 1.9, inward: 1.0 };
-  const Cf = enter ? figure(cx, 905, 0.86, P_('camille', g, 5, { ex: 'focus', arm3: A(g, [[0, [CRA, CRA]], [L.headHand, [CRA, HEAD], 0.5], [L.tellHer + 1.4, [CRA, CRA], 0.6]]), look: [-0.8, 0] }), C.CAMILLE) : null;
+  const Cf = enter ? figure(cx, 905, 0.86, P_('camille', g, 5, { ex: 'focus', arm3: A(g, [[0, [R0, R0]], [L.headHand, [R0, HEAD], 0.5], [L.tellHer + 1.4, [R0, R0], 0.6]]), look: [-0.8, 0] }), C.CAMILLE) : null;
   const STRAP = { fwd: 0.15, out: 0.08, elbow: 1.0, inward: 0.3 };
   const Jf = enter ? figure(jx, 905, 0.86, P_('joan', g, 6, { ex: g > L.learn ? 'shock' : 'worried', arm3: A(g, [[0, [STRAP, Q.hold]], [L.strap, [{ fwd: 0.3, out: 0.06, elbow: 1.9, inward: 0.9 }, Q.hold], 0.4], [L.nothing, [STRAP, Q.hold], 0.5]]), look: [-0.9, 0], wrist: [g > L.strap && g < L.whistles7 ? 0.09 * Math.sin(g * 40) : 0, 0] }), C.JOAN) : null;
   // the folder slides across the table to Joan's end; the pen is in Walter's hand, then falls
   const folderX = g < L.folder ? null : lerp(700, 1450, sm((g - L.folder - 0.3) / 0.8));
   const folderSvg = folderX ? `<g transform="translate(${f(folderX)} 672)"><rect x="-70" y="-14" width="140" height="22" rx="4" fill="#d8b878" stroke="${OUT}" stroke-width="3"/><path d="M -70 -14 L -70 -22 L -20 -22 L -12 -14 Z" fill="#c8a868" stroke="${OUT}" stroke-width="3"/></g>` : '';
   const penSvg = g < L.dropsPen ? handPen(Wf.hR) : handPen([Wf.hR[0] + 20, Math.min(900, Wf.hR[1] + 900 * Math.pow(clamp((g - L.dropsPen) / 0.45), 2))], (g - L.dropsPen) * 500);
-  const head = Cf ? babyS(cx + 4, Cf.hL[1] + 34, 0.36, g, g > L.answer ? 'smug' : 'focus', [-0.8, -0.2], g > L.answer && g < L.answer + 1 ? { mouth: 'o' } : {}) : '';
+  const head = Cf ? inCarrier(Cf, g, g > L.answer ? 'smug' : 'focus', [-0.8, -0.2], g > L.answer && g < L.answer + 1 ? { mouth: 'o' } : {}) : '';
   const c = cam([[L.c7, C_(1.2, 1.25, 760, 800, 600, 600)], [L.doorOpens, C_(1.0, 1.05, 1150, 1200, 560, 560)], [L.walterQ, C_(2.3, 2.4, 1660, 1660, 470, 470)], [L.stands, C_(1.6, 1.7, 900, 900, 560, 560)], [L.folder, C_(1.4, 1.5, 1050, 1150, 600, 600)],
     [L.doesntOpen, C_(1.8, 1.9, 1520, 1560, 560, 560)], [L.husband, C_(2.3, 2.4, 1660, 1660, 470, 470)], [L.private, C_(2.1, 2.2, 640, 640, 560, 560)], [L.headHand, C_(2.4, 2.5, 1400, 1400, 520, 520)], [L.strap, C_(2.2, 2.3, 1640, 1640, 560, 560)], [L.nothing, C_(2.4, 2.6, 900, 900, 470, 470)], [L.answer, C_(2.8, 3.0, cx + 4, cx + 4, 530, 530)], [L.learn, C_(2.3, 2.4, 1660, 1660, 470, 470)], [L.dropsPen, C_(1.8, 1.9, 920, 920, 600, 600)]], g);
   const cues = [{ t: L.c7 + 0.2, d: 1.4, kind: 'clock', side: 'topRight', h: 12, m: 0, scale: 0.75 }, { t: L.photosEmails, d: 2.2, kind: 'folder', side: 'center', label: 'PHOTOS · EMAILS · DATES', scale: 1.15 },
@@ -255,11 +263,11 @@ function ch8(g) {
   if (g < L.movesOut) { const S = W.office(g);
     const Wf = figure(900, 905, 0.88, P_('walter', g, 2, { ex: 'worried', arm3: [Q.open, Q.open], look: [0.8, 0.2] }), C.WALTER_SUIT);
     const crx = T(g, [[0, 600], [L.votes + 1, -300, 2.6]], sm), Crf = figure(crx, 905, 0.88, { ...live(g, 9), ex: 'angry', arm3: [R0, Q.phone], look: [-0.8, 0], lift: walk(g, [[0, 600], [L.votes + 1, -300, 2.6]]).walk.lift }, C.CRANE);
-    const Cf = figure(1400, 905, 0.86, P_('camille', g, 5, { ex: 'angry', arm3: A(g, [[0, [CRA, R0]], [L.emailTable, [CRA, { fwd: 1.1, out: -0.1, elbow: 0.4, inward: 0.3 }], 0.5], [L.emailTable + 2, [CRA, R0], 0.6]]), look: [-0.9, 0] }), C.CAMILLE), Jf = figure(1660, 905, 0.86, P_('joan', g, 6, { ex: 'worried', arm3: [R0, R0], look: [-0.9, 0] }), C.JOAN);
+    const Cf = figure(1400, 905, 0.86, P_('camille', g, 5, { ex: 'angry', arm3: A(g, [[0, [R0, R0]], [L.emailTable, [R0, { fwd: 1.1, out: -0.1, elbow: 0.4, inward: 0.3 }], 0.5], [L.emailTable + 2, [R0, R0], 0.6]]), look: [-0.9, 0] }), C.CAMILLE), Jf = figure(1660, 905, 0.86, P_('joan', g, 6, { ex: 'worried', arm3: [R0, R0], look: [-0.9, 0] }), C.JOAN);
     const email = g > L.emailTable + 0.5 ? `<g transform="translate(1200 674) rotate(-4)"><rect x="-60" y="-12" width="120" height="16" fill="#f4f6f8" stroke="${OUT}" stroke-width="2"/></g>` : '';
     const c = cam([[L.c8, C_(1.1, 1.15, 1000, 1050, 560, 560)], [L.emailTable, C_(1.6, 1.7, 1200, 1200, 560, 560)], [L.votes, C_(1.2, 1.2, 600, 300, 560, 560)], [L.noForgive, C_(2.3, 2.5, 1660, 1660, 470, 470)]], g);
     const cues = [{ t: L.emailTable + 0.4, d: 2.0, kind: 'email', side: 'topLeft', from: 'S. Crane', subject: 'Night shifts — W. Vance + C.', body: ['Book them together.', 'Two years. — S.C.'], scale: 0.75 }, { t: L.votes, d: 1.6, kind: 'calendar', side: 'right', title: 'BOARD VOTE', mark: 'MON', note: 'OUT', scale: 0.9 }];
-    return compose(S, c, Crf.svg + Wf.svg + `<rect x="300" y="690" width="1320" height="30" rx="8" fill="#2a2e36" stroke="#1a1416" stroke-width="3"/><rect x="330" y="720" width="18" height="185" fill="#1a1e24"/><rect x="1572" y="720" width="18" height="185" fill="#1a1e24"/>` + email + Cf.svg + babyS(1404, Cf.hL[1] + 34, 0.36, g, 'focus', [-0.8, -0.1]) + Jf.svg) + cueLayer(g, cues) + vig(0.45); }
+    return compose(S, c, Crf.svg + Wf.svg + `<rect x="300" y="690" width="1320" height="30" rx="8" fill="#2a2e36" stroke="#1a1416" stroke-width="3"/><rect x="330" y="720" width="18" height="185" fill="#1a1e24"/><rect x="1572" y="720" width="18" height="185" fill="#1a1e24"/>` + email + Cf.svg + inCarrier(Cf, g, 'focus', [-0.8, -0.1]) + Jf.svg) + cueLayer(g, cues) + vig(0.45); }
   if (g < L.theo8) { // he MOVES OUT: Walter walks out of the house with a suitcase, Joan in the doorway behind
     const S = W.dining(g), wx = T(g, [[0, 900], [L.movesOut + 0.3, -300, 2.6]], sm), ww = walk(g, [[0, 900], [L.movesOut + 0.3, -300, 2.6]]);
     const Wf = figure(wx, 905, 0.86, { ...live(g, 2), ex: 'worried', arm3: [R0, { fwd: 0.1, out: 0.15, elbow: 0.1 }], look: [-0.8, 0.2], lift: ww.walk.lift, bob: ww.walk.bob }, C.WALTER_OLD);
