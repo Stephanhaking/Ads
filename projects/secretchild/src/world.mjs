@@ -28,11 +28,13 @@ const win = (x, y, w, h, nightK = 1, curtain = 0) => `<rect x="${x - 14}" y="${y
 // a crib on the actor plane; cribFront() = the front rail + bars drawn over the baby
 export const crib = (cx = 960) => `${contactShadow(cx, 960, 620)}<rect x="${cx - 300}" y="640" width="600" height="320" rx="14" fill="#c8a070" opacity=".55"/><rect x="${cx - 280}" y="820" width="560" height="90" rx="18" fill="#f0e8dc"/>`;
 export const cribFront = (cx = 960) => Array.from({ length: 9 }, (_, i) => `<rect x="${cx - 280 + i * 70}" y="660" width="16" height="300" rx="8" fill="#d8b080" stroke="${OUT}" stroke-width="3"/>`).join('') + `<rect x="${cx - 320}" y="640" width="640" height="30" rx="14" fill="#e0b888" stroke="${OUT}" stroke-width="4"/><rect x="${cx - 320}" y="940" width="640" height="24" rx="10" fill="#c89868" stroke="${OUT}" stroke-width="3"/>`;
+// a dining table at real height: top at y 700 (adult waist), legs to the floor (905)
+export const table = (x0, x1, top = 700) => `${contactShadow((x0 + x1) / 2, 905, x1 - x0)}<rect x="${x0}" y="${top}" width="${x1 - x0}" height="24" rx="6" fill="#8a6444" stroke="${OUT}" stroke-width="3"/><rect x="${x0 + 20}" y="${top + 24}" width="16" height="${905 - top - 24}" fill="#7a5434" stroke="${OUT}" stroke-width="2"/><rect x="${x1 - 36}" y="${top + 24}" width="16" height="${905 - top - 24}" fill="#7a5434" stroke="${OUT}" stroke-width="2"/>`;
 // Camille's flat above the laundromat: crib, shelf with Nora's graduation photo, table, fridge (croissant magnet), door
 export function flat(t, nightK = 0, o = {}) { const S = room('#e2cfa8', '#9a7a5a', win(1420, 160, 300, 260, nightK, o.curtain || 0) + `<rect x="160" y="300" width="300" height="16" fill="#8a6444"/><rect x="200" y="200" width="90" height="100" fill="#e8dcc0" stroke="#7a5a3a" stroke-width="8"/><circle cx="245" cy="240" r="22" fill="#d8a888"/><path d="M 225 230 L 245 214 L 265 230 Z" fill="#2a2a32"/><rect x="225" y="262" width="40" height="30" fill="#2a2a32"/><rect x="330" y="240" width="70" height="60" fill="#a8c8a0"/>`);
   S.floor += `<rect x="1720" y="300" width="200" height="410" rx="12" fill="#eef0f2" ${envLine('#8a9098', 0.7)}/><rect x="1740" y="480" width="8" height="70" rx="4" fill="#8a9098"/><path d="M 1790 380 q 20 -24 40 0 q -20 14 -40 0" fill="#e8b060" stroke="${OUT}" stroke-width="3"/>` + (o.receipt ? `<rect x="1780" y="400" width="60" height="90" fill="#fbf8f0" stroke="${OUT}" stroke-width="2" transform="rotate(4 1810 445)"/>` : '')
     + `<rect x="0" y="280" width="200" height="430" fill="#8a6a4e" ${envLine('#4a3424', 0.9)}/><circle cx="180" cy="500" r="9" fill="#c9a24a"/>` + crib(960)
-    + `${contactShadow(1450, 905, 420)}<rect x="1240" y="740" width="420" height="24" rx="6" fill="#8a6444" ${envLine('#4a3424', 0.8)}/><rect x="1260" y="764" width="16" height="140" fill="#7a5434"/><rect x="1626" y="764" width="16" height="140" fill="#7a5434"/>`;
+    + (o.noTable ? '' : table(1240, 1660));
   S.cribFront = cribFront(960);
   return nightK ? night(S, 0.5 * nightK) : S; }
 // the stairs above the laundromat (night): steep stairs, a bare bulb, the WASH sign glowing below
@@ -42,7 +44,11 @@ export function stairs(t) { const S = room('#6a5a5a', '#4a3a34', `<circle cx="98
   return night(S, 0.35); }
 // Joan's dining room: the table set for three
 export function dining(t) { const S = room('#c8b8a0', '#8a6a54', win(1300, 160, 360, 280, 1) + `<rect x="300" y="180" width="200" height="260" fill="#e8dcc0" stroke="#9a8a6a" stroke-width="10"/>`);
-  S.floor += `${contactShadow(960, 900, 900)}<ellipse cx="960" cy="800" rx="460" ry="70" fill="#f4f0e8" stroke="${OUT}" stroke-width="4"/>` + [760, 960, 1160].map((x) => `<ellipse cx="${x}" cy="800" rx="60" ry="16" fill="#fff" stroke="#9a9a9a" stroke-width="3"/><rect x="${x - 4}" y="740" width="8" height="40" fill="#c8c8d0"/>`).join('') + `<rect x="920" y="700" width="80" height="80" rx="40" fill="#e8b060" opacity=".85"/>`;
+  // a real dining table at waist height, three chairs behind it, a tablecloth, three places set, a candle
+  const chair = (x) => `<rect x="${x - 70}" y="520" width="140" height="190" rx="14" fill="#6a4a34" stroke="${OUT}" stroke-width="4"/><rect x="${x - 52}" y="540" width="104" height="150" rx="10" fill="#7a5a40"/>`;
+  S.floor += [760, 960, 1160].map(chair).join('') + table(600, 1320) + `<path d="M 590 700 L 1330 700 L 1310 770 L 610 770 Z" fill="#f4f0e8" stroke="${OUT}" stroke-width="3"/>`
+    + [760, 960, 1160].map((x) => `<ellipse cx="${x}" cy="694" rx="64" ry="12" fill="#fff" stroke="#9a9a9a" stroke-width="3"/><rect x="${x + 76}" y="668" width="6" height="28" fill="#c8c8d0"/><rect x="${x - 82}" y="668" width="6" height="28" fill="#c8c8d0"/>`).join('')
+    + `<rect x="1240" y="640" width="14" height="52" fill="#f4ecd8" stroke="${OUT}" stroke-width="2"/><path d="M 1247 626 q 8 8 0 16 q -8 -8 0 -16" fill="#ffc860"/>`;
   return night(S, 0.25); }
 export const hospital = (t) => EB.maternity(t);
 // the porch at dusk (flashback): steps, railing, warm window, the street
@@ -57,7 +63,7 @@ export function bakery(t) { const S = room('#e8d8b8', '#b89878', win(1500, 140, 
 // Crane's glass office, 32nd floor, noon: skyline, long table
 export function office(t) { const S = {}; S.sky = `<rect x="-1200" y="-800" width="4400" height="2800" fill="#bcd8ec"/>` + Array.from({ length: 22 }, (_, i) => `<rect x="${-800 + i * 170}" y="${200 + rand(7, i) * 300}" width="${120 + rand(8, i) * 60}" height="900" fill="${vary('#8a9ab0', (rand(9, i) - 0.5) * 0.1)}"/>`).join('');
   S.mid = ''; S.back = Array.from({ length: 6 }, (_, i) => `<rect x="${-200 + i * 420}" y="-200" width="14" height="920" fill="#5a6470"/>`).join('') + `<rect x="-900" y="700" width="3800" height="20" fill="#5a6470"/>`;
-  S.floor = `<rect x="-900" y="710" width="3800" height="900" fill="#a8acb0"/>` + texture(-900, 710, 3800, 900, 0.05) + `${contactShadow(960, 900, 1300)}<rect x="300" y="760" width="1320" height="34" rx="8" fill="#2a2e36" stroke="${OUT}" stroke-width="4"/><rect x="340" y="794" width="20" height="110" fill="#1a1e24"/><rect x="1560" y="794" width="20" height="110" fill="#1a1e24"/>`;
+  S.floor = `<rect x="-900" y="710" width="3800" height="900" fill="#a8acb0"/>` + texture(-900, 710, 3800, 900, 0.05) + `${contactShadow(960, 900, 1300)}`;
   return S; }
 // outside the rented room at night: front steps, a streetlight
 export function steps(t) { const S = {}; S.sky = `<rect x="-1200" y="-800" width="4400" height="2800" fill="#141a30"/>` + Array.from({ length: 30 }, (_, i) => `<circle cx="${-600 + rand(41, i) * 3200}" cy="${-300 + rand(42, i) * 500}" r="2" fill="#fff8d8" opacity=".7"/>`).join('');
