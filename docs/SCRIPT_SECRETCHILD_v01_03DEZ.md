@@ -31,7 +31,7 @@ You died at twenty-six, in a hospital bed, waiting for a father who promised to 
 
 Now you open your eyes in a tiny apartment above a laundromat, and a stranger named Camille is crying over you and calling you Wren. You are three days old. And the man who walks in, with flour on his sleeves and a duffel bag, is your father.
 
-Here are the rules. You can't talk. You can't walk. You eat every three hours, and he visits for thirty minutes on Mondays. And nobody can know you exist, because your father has another family: your mother, Joan, and your brother, Theo, who think he's away on business.
+Here are the rules. You can't talk. You can't walk. You eat every three hours, and he visits for thirty minutes, twice a week. And nobody can know you exist, because your father has another family: your mother, Joan, and your brother, Theo, who think he's away on business.
 
 Here is the deadline. In six days, on Saturday at noon, his partner Silas Crane makes him sign over every bakery he owns. If he refuses, Crane tells Joan everything.
 
@@ -46,11 +46,15 @@ You know that whistle. It's the one he used from the porch to call Nora home for
 
 Dad kneels beside your crib. His hands are huge and gentle. "There she is," he says. "There's my girl."
 
-You hate how good he is at this. Where was this man on Friday?
+You hate how good he is at this. Where was this man the day you died?
 
 On Camille's shelf there's a framed photo of a girl in a graduation gown. It's you. He's kept your picture in the apartment he hides from everyone. You don't know if that makes it better or worse.
 
-At midnight you hear them through the wall. "Crane gave me until Saturday," Walter says. "Then don't sign," Camille says. "Joan's heart nearly stopped at Nora's funeral," he says. "She takes eleven pills a day, Camille. One more shock and she's gone."
+At midnight you hear them through the wall. "Crane gave me until Saturday," Walter says.
+
+"Then don't sign," Camille says.
+
+"Joan's heart nearly stopped at Nora's funeral. She takes eleven pills a day, Camille. One more shock and she's gone."
 
 Maybe that's true. Or maybe it's the best excuse he's ever found.
 
@@ -127,7 +131,7 @@ He stands up so fast the chair falls. "Joan. I can explain."
 
 "Try."
 
-Crane stops smiling. He slides a folder across the table. "Photos. Emails. Dates. Read it, Joan. He's been lying to you for six years."
+Crane stops smiling. He slides a folder across the table. "Photos. Emails. Dates. Read it, Joan. He's been lying to you for two years."
 
 Joan doesn't open it. "I'd rather hear it from my husband."
 
@@ -152,11 +156,11 @@ Crane has nothing left to sell. By Monday the board votes him off the company, a
 
 Joan doesn't forgive Walter. She says one sentence, and it's the only thing she says. "You should have told me when she died."
 
-She moves out that same week. Theo says nothing to his father. He takes your tiny hand in his, and holds it.
+He moves out that same week. Theo says nothing to his father. He takes your tiny hand in his, and holds it.
 
 Joan keeps the house and the shares. Walter keeps his name, and nothing else.
 
-Walter lives in a rented room alone. Every night he stands on the steps of that rented building, and whistles two notes into the dark.
+Walter lives in a rented room alone. Every night he stands on the front steps, and whistles two notes into the dark.
 
 Nobody whistles back.
 
