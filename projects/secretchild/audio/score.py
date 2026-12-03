@@ -1,0 +1,43 @@
+# audio/score.py — original score for "What If You Were Reborn as Your Father's Secret Child?".
+# The motif is the film's whistle: two notes (low, high) and the third (high, short) that only Nora answers with.
+# A ticking countdown pulse under the hook and the weekdays; a warm bakery waltz-feel for Wednesday; a cold pulse
+# for Crane; strings that rise on Saturday; a lonely D minor whistle for Walter at the end, then a warm D major.
+S.set_key("D minor")
+whistle = Motif("5 8 . . . . . .", "1 1 1 1 1 1 1 1")
+answer = Motif("5 8 10 . . . . .", ".75 .75 .5 1 1 1 1 1")
+tick = Motif("1 . 5 . 1 . 5 .", ".25 .25 .25 .25 .25 .25 .25 .25")
+W = lambda p, a=0: S.word(p, after=a)
+cuts = [W("So, what if you were reborn"), W("Monday, six o'clock"), W("Tuesday at nine"), W("Camille works nights"), W("On Thursday night, Camille opens"),
+        W("Friday night, Walter comes"), W("Saturday, noon, at"), W("Walter tells her everything"), W("Walter lives in a rented room"), W("A year later")]
+t = [0] + cuts + [S.duration]
+A = S.section("hook", t[0], t[1], bpm=92, chords="i:1 bVI:1 iv:1 V:1")
+A.ostinato(tick, "marimba", octave=4, vel=12); A.pulse("synth_bass", octave=2, vel=15, step=0.5); A.strings("tremolo", 3, 12, swell=0.5)
+S.hit(W("He never came"), "impact", vel=58); S.hit(W("you woke up inside it"), "boom", vel=76); S.hit(W("Your goal"), "impact", vel=62)
+B = S.section("title", t[1], t[2], bpm=80, chords="i:2 bVI:2")
+B.pad("pad_space", 3, 16, "open"); B.motif(whistle, "celesta", every=2, octave=5, vel=14)
+C = S.section("whistle", t[2], t[3], bpm=70, chords="i:2 bVI:2 bIII:2 V:2")
+C.motif(answer, "celesta", every=4, octave=5, vel=11); C.pad("pad_warm", 3, 13, "open"); C.strings("strings", 3, 11, swell=0.4)
+S.hit(W("It's you."), "impact", vel=56); S.hit(W("One more shock"), "impact", vel=54)
+D_ = S.section("crane", t[3], t[4], bpm=84, chords="i:1 iv:1 bVI:1 V:1")
+D_.pulse("synth_bass", octave=2, vel=17, step=0.5); D_.strings("tremolo", 3, 14, swell=0.5); D_.ticks("stick", step=0.5, vel=9)
+S.hit(W("He takes six photos"), "impact", vel=60); S.hit(W("Walter's idea?"), "boom", vel=70)
+E_ = S.section("bakery", t[4], t[5], bpm=76, key="F major", chords="I:2 vi:2 IV:2 V:2")
+E_.arp("pizz", "1 3 5 3", step=0.5, octave=4, vel=11); E_.pad("pad_warm", 3, 13, "open"); E_.motif(whistle, "piano", every=4, octave=4, vel=10)
+S.hit(W("It's Joan."), "boom", vel=72); S.hit(W("You reach for her finger"), "impact", vel=52)
+F = S.section("truth", t[5], t[6], bpm=66, chords="i:2 bVI:2 iv:2 V:2")
+F.pad("pad_space", 3, 14, "open"); F.strings("strings", 3, 13, swell=0.5); F.pulse("synth_bass", octave=2, vel=12, step=1)
+S.hit(W("It's signed by Crane"), "boom", vel=74); S.hit(W("It was a trap"), "boom", vel=78)
+G = S.section("choice", t[6], t[7], bpm=88, chords="i:1 bVI:1 iv:1 V:1")
+G.ostinato(tick, "marimba", octave=4, vel=13); G.pulse("synth_bass", octave=2, vel=16, step=0.5); G.strings("tremolo", 3, 14, swell=0.6)
+S.hit(W("I knew,"), "impact", vel=60); S.hit(W("You hook the pen"), "impact", vel=58); S.hit(W("Please come to Crane's office"), "boom", vel=68)
+H = S.section("saturday", t[7], t[8], bpm=72, chords="i:2 bVI:2 bIII:2 V:2")
+H.strings("strings", 3, 17, swell=0.6); H.pad("pad_space", 3, 14, "open"); H.pulse("synth_bass", octave=2, vel=13, step=1)
+S.hit(W("Then the door opens"), "boom", vel=78); S.hit(W("Where did she learn that"), "boom", vel=74); S.hit(W("Nora?"), "impact", vel=64)
+I = S.section("truth told", t[8], t[9], bpm=68, key="D major", chords="I:2 vi:2 IV:2 V:2")
+I.strings("strings", 3, 14, swell=0.4); I.pad("pad_warm", 3, 13, "open")
+S.hit(W("You should have told me"), "impact", vel=58)
+J = S.section("alone", t[9], t[10], bpm=60, chords="i:2 bVI:2")
+J.pad("pad_space", 3, 12, "open"); J.motif(whistle, "celesta", every=2, octave=5, vel=10)
+K_ = S.section("wren", t[10], t[11], bpm=66, key="D major", chords="I:2 IV:2 vi:2 V:2")
+K_.motif(answer, "celesta", every=4, octave=5, vel=11); K_.strings("strings", 3, 16, swell=0.5); K_.pad("pad_warm", 3, 15, "open")
+S.hit(W("Hello, Wren"), "boom", vel=62)

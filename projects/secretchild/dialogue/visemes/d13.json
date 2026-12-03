@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/secretchild/dialogue/d13.wav",
+    "duration": 1.17
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.52, "value": "B" },
+    { "start": 0.52, "end": 0.98, "value": "X" },
+    { "start": 0.98, "end": 1.09, "value": "B" },
+    { "start": 1.09, "end": 1.16, "value": "C" },
+    { "start": 1.16, "end": 1.17, "value": "X" }
+  ]
+}

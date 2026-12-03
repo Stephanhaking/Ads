@@ -1,0 +1,15 @@
+00:10.80  replace  script: Wren.  |  heard: Ren.
+00:23.34  replace  script: twenty-six,  |  heard: 26
+00:27.72  insert   script: —  |  heard: day.
+01:10.66  replace  script: six o'clock.  |  heard: 6 o 'clock.
+01:22.18  insert   script: —  |  heard: there.
+02:05.76  replace  script: eleven  |  heard: 11
+02:14.46  replace  script: nine,  |  heard: 9,
+03:04.58  replace  script: Number Seven,  |  heard: No. 7,
+03:11.50  replace  script: five a.m.  |  heard: 5 a .m.,
+03:39.72  replace  script: thirty  |  heard: 30
+04:02.22  replace  script: twenty-two,  |  heard: twenty -two
+06:09.70  replace  script: ninety  |  heard: 90
+06:29.32  replace  script: thirty-second  |  heard: 32nd
+07:45.40  insert   script: —  |  heard: Then,
+09:08.72  replace  script: Wren."  |  heard: Ren

@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/secretchild/dialogue/d37.wav",
+    "duration": 2.90
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.24, "value": "X" },
+    { "start": 0.24, "end": 0.49, "value": "B" },
+    { "start": 0.49, "end": 0.84, "value": "F" },
+    { "start": 0.84, "end": 0.91, "value": "B" },
+    { "start": 0.91, "end": 1.05, "value": "E" },
+    { "start": 1.05, "end": 1.12, "value": "F" },
+    { "start": 1.12, "end": 1.25, "value": "A" },
+    { "start": 1.25, "end": 1.33, "value": "B" },
+    { "start": 1.33, "end": 1.40, "value": "F" },
+    { "start": 1.40, "end": 1.68, "value": "B" },
+    { "start": 1.68, "end": 1.75, "value": "C" },
+    { "start": 1.75, "end": 1.82, "value": "E" },
+    { "start": 1.82, "end": 1.96, "value": "D" },
+    { "start": 1.96, "end": 2.03, "value": "C" },
+    { "start": 2.03, "end": 2.17, "value": "B" },
+    { "start": 2.17, "end": 2.71, "value": "X" },
+    { "start": 2.71, "end": 2.89, "value": "B" },
+    { "start": 2.89, "end": 2.90, "value": "X" }
+  ]
+}

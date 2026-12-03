@@ -1,0 +1,50 @@
+[
+{
+"n": 1,
+"title": "The Hook",
+"hud": "SATURDAY \u00b7 6 DAYS \u00b7 SECRET KNOWN BY 2 \u25cf \u25cf \u25cb \u25cb \u00b7 GOAL: DAD TELLS MOM FIRST",
+"para": 0
+},
+{
+"n": 2,
+"title": "The Whistle",
+"hud": "MONDAY \u00b7 5 DAYS \u00b7 SECRET KNOWN BY 2 \u25cf \u25cf \u25cb \u25cb",
+"para": 5
+},
+{
+"n": 3,
+"title": "Crane",
+"hud": "TUESDAY \u00b7 4 DAYS \u00b7 SECRET KNOWN BY 3 \u25cf \u25cf \u25cf \u25cb",
+"para": 14
+},
+{
+"n": 4,
+"title": "The Bakery",
+"hud": "WEDNESDAY \u00b7 3 DAYS \u00b7 SECRET KNOWN BY 3 \u25cf \u25cf \u25cf \u25cb",
+"para": 19
+},
+{
+"n": 5,
+"title": "The Truth About Camille",
+"hud": "THURSDAY \u00b7 2 DAYS \u00b7 SECRET KNOWN BY 3 \u25cf \u25cf \u25cf \u25cb",
+"para": 28
+},
+{
+"n": 6,
+"title": "The Choice",
+"hud": "FRIDAY \u00b7 1 DAY \u00b7 SECRET KNOWN BY 3 \u25cf \u25cf \u25cf \u25cb",
+"para": 34
+},
+{
+"n": 7,
+"title": "Saturday",
+"hud": "SATURDAY \u00b7 0 DAYS \u00b7 NOON \u00b7 SECRET KNOWN BY 4 \u25cf \u25cf \u25cf \u25cf",
+"para": 45
+},
+{
+"n": 8,
+"title": "Second Life",
+"hud": "ONE MONTH LATER",
+"para": 59
+}
+]

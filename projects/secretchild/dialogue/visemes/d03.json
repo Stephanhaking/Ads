@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/secretchild/dialogue/d03.wav",
+    "duration": 2.48
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.15, "value": "B" },
+    { "start": 0.15, "end": 0.22, "value": "C" },
+    { "start": 0.22, "end": 0.64, "value": "B" },
+    { "start": 0.64, "end": 0.71, "value": "G" },
+    { "start": 0.71, "end": 0.79, "value": "A" },
+    { "start": 0.79, "end": 1.37, "value": "B" },
+    { "start": 1.37, "end": 1.44, "value": "C" },
+    { "start": 1.44, "end": 1.58, "value": "E" },
+    { "start": 1.58, "end": 1.93, "value": "B" },
+    { "start": 1.93, "end": 2.29, "value": "X" },
+    { "start": 2.29, "end": 2.47, "value": "B" },
+    { "start": 2.47, "end": 2.48, "value": "X" }
+  ]
+}

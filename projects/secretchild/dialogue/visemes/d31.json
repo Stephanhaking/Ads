@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/secretchild/dialogue/d31.wav",
+    "duration": 0.82
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.10, "value": "B" },
+    { "start": 0.10, "end": 0.17, "value": "F" },
+    { "start": 0.17, "end": 0.31, "value": "B" },
+    { "start": 0.31, "end": 0.38, "value": "G" },
+    { "start": 0.38, "end": 0.63, "value": "X" },
+    { "start": 0.63, "end": 0.81, "value": "B" },
+    { "start": 0.81, "end": 0.82, "value": "X" }
+  ]
+}

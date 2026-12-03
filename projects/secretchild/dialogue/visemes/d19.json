@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/secretchild/dialogue/d19.wav",
+    "duration": 1.77
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.24, "value": "B" },
+    { "start": 0.24, "end": 0.31, "value": "F" },
+    { "start": 0.31, "end": 0.45, "value": "C" },
+    { "start": 0.45, "end": 0.66, "value": "B" },
+    { "start": 0.66, "end": 0.73, "value": "G" },
+    { "start": 0.73, "end": 0.80, "value": "C" },
+    { "start": 0.80, "end": 0.91, "value": "A" },
+    { "start": 0.91, "end": 1.58, "value": "X" },
+    { "start": 1.58, "end": 1.76, "value": "B" },
+    { "start": 1.76, "end": 1.77, "value": "X" }
+  ]
+}

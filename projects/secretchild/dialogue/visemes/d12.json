@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/secretchild/dialogue/d12.wav",
+    "duration": 2.87
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.24, "value": "X" },
+    { "start": 0.24, "end": 0.32, "value": "B" },
+    { "start": 0.32, "end": 0.40, "value": "A" },
+    { "start": 0.40, "end": 0.57, "value": "C" },
+    { "start": 0.57, "end": 0.61, "value": "E" },
+    { "start": 0.61, "end": 0.80, "value": "F" },
+    { "start": 0.80, "end": 0.87, "value": "E" },
+    { "start": 0.87, "end": 1.01, "value": "F" },
+    { "start": 1.01, "end": 1.15, "value": "B" },
+    { "start": 1.15, "end": 1.36, "value": "C" },
+    { "start": 1.36, "end": 1.43, "value": "G" },
+    { "start": 1.43, "end": 1.71, "value": "B" },
+    { "start": 1.71, "end": 1.85, "value": "C" },
+    { "start": 1.85, "end": 2.06, "value": "B" },
+    { "start": 2.06, "end": 2.13, "value": "C" },
+    { "start": 2.13, "end": 2.41, "value": "B" },
+    { "start": 2.41, "end": 2.55, "value": "C" },
+    { "start": 2.55, "end": 2.68, "value": "X" },
+    { "start": 2.68, "end": 2.86, "value": "B" },
+    { "start": 2.86, "end": 2.87, "value": "X" }
+  ]
+}
