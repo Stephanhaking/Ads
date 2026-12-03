@@ -82,3 +82,8 @@ Posts: Domain Expansion publicado a 22/11 23:02 UTC (01:02 hora do utilizador, ~
 - What If You Were Reborn as Your Evil Stepmother's Baby? Script 2 (docs/SCRIPT_STEPMOTHER_v01_02DEZ.md, 1.424 palavras). mp4 9:15, -14,9 LUFS, commit 271099f (Ifsuperhero).
 - Carregado PRIVADO a 02/12 (autorização "pvt" do utilizador nesta sessão): ID STvbZUQJMSc, sem data, sem thumbnail. pre_publish_check: 6 PASS, 4 WARN, 0 FAIL (pico 0,5 dBFS; 60 mudanças visuais; plano de 37 s a partir de 4:48; aviso fan-made n/a).
 - Thumbnail: o utilizador estava a escolher entre duas versões "HER?!" (mãe de vermelho, bebé chocado); recomendei a 1.ª (pijama azul, sorriso astuto). Por fazer pelo utilizador: thumbnail, declaração de IA, publicar, hora exata.
+
+## Secret Child (03/12/2026)
+- What If You Were Reborn as Your Father's Secret Child? Script 3 (docs/SCRIPT_SECRETCHILD_v01_03DEZ.md, 1.531 palavras, gancho de cena primeiro). mp4 9:52, -14,9 LUFS, commit 12d2c3b (Ifsuperhero).
+- Carregado PRIVADO a 03/12 (regra de ponte do CLAUDE.md; a Ifsuperhero citou o utilizador: "pvt" e "faz push"): ID IFiK25baBhE, sem data, sem thumbnail. pre_publish_check: 6 PASS, 3 WARN, 1 FAIL (o FAIL do título é falso alarme: lê a 1.ª linha da descrição, 105 caracteres; o título real tem 54). WARN: pico 0,9 dBFS, plano de 38 s a partir de 2:36, aviso fan-made n/a. Promessa dita aos 9,6 s.
+- Por fazer pelo utilizador: thumbnail, declaração de IA, publicar, hora exata.
