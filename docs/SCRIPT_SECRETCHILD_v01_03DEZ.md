@@ -116,12 +116,16 @@ Two choices. Let him sign, and the truth stays hidden forever, with Crane holdin
 
 And you realize something about the man in front of you. He isn't protecting Joan. He's protecting himself from her face.
 
-You grab his tie and don't let go.
+Camille is holding you on her lap. You do the one thing a baby can do. You hook the pen with your foot, and it rolls off the table, bounces down the stairs, and clatters into the dark.
+
+Walter swears and runs after it. For ninety seconds, nobody is watching Camille. She takes Joan's receipt off the fridge and dials. "Joan? It's Camille, from the bakery. Please come to Crane's office tomorrow at noon."
+
+She hangs up before Walter comes back up the stairs, pen in hand.
 
 [CHAPTER 7 | SATURDAY | HUD: SATURDAY · 0 DAYS · NOON · SECRET KNOWN BY 4 ● ● ● ●]
 Saturday, noon, at Crane's glass office on the thirty-second floor. Walter sits at the long table with a pen. Crane smiles beside him.
 
-Then the door opens. Camille walks in with you in her arms, and Joan walks in behind her. Camille called her an hour ago. She told her everything.
+Then the door opens. Camille walks in with you in her arms, and Joan walks in behind her. Camille called her last night. She told her only one thing: be here at noon.
 
 "Walter?" Joan says.
 
@@ -135,9 +139,9 @@ Joan doesn't open it. "I'd rather hear it from my husband."
 
 "This is private," Crane says.
 
-"It was," Camille says. "Not anymore." She sets a printed email on the table. "You picked me for him, Mr. Crane. You booked two years of night shifts. I have the dates."
+"It was," Camille says. "Not anymore." She puts her hand on your head. "Walter. Tell her."
 
-Joan reads it. Her face doesn't change, but her hand does.
+Joan looks at her husband. Her hand shakes on the strap of her bag.
 
 Walter opens his mouth, and nothing comes out. Seconds pass. His hands start to shake, and without noticing, he whistles. Two notes, low then high. The way he always does when he's scared.
 
@@ -150,7 +154,7 @@ Walter drops the pen. "Nora?" he whispers.
 [CHAPTER 8 | SECOND LIFE | HUD: ONE MONTH LATER]
 Walter tells her everything, in front of Crane, in a voice you've never heard him use. The second family. The years of lies. The missed Friday.
 
-Crane has nothing left to sell. By Monday the board votes him off the company, and he walks out of the glass office with his phone in his hand and no one to call.
+Camille puts Crane's email on the table. "You picked me for him, Mr. Crane. You booked two years of night shifts. I have the dates." Crane has nothing left to sell. By Monday the board votes him off the company, and he walks out of the glass office with his phone in his hand and no one to call.
 
 Joan doesn't forgive Walter. She says one sentence, and it's the only thing she says. "You should have told me when she died."
 
