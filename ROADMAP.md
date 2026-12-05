@@ -31,6 +31,8 @@ Focus Layer can later add `measured` entries without changing the data model.
 - Journey journal, monthly seasons (world and friends boards), season marks and the "Verified 1%" mark.
 
 ## Next
+- **Ecosystem plan:** Focus Layer, Self-study and Networking around The 1%, with order,
+  privacy rules and open decisions, in `founder/ecosystem.md` (Portuguese).
 - **Foundation plan (explained 28 Nov 2026):** a long-term hub in Chicualacuala, Mozambique:
   water and solar first, then farming, agro-processing, community services, a free technical
   school for 16 to 22 year-olds and later a business university with scholarships. The app would
