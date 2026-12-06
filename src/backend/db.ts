@@ -239,6 +239,39 @@ const MIGRATIONS = [
   UPDATE users SET friend_code = upper(hex(randomblob(4)));
   CREATE UNIQUE INDEX idx_users_friend_code ON users(friend_code);
   `,
+  `
+  -- Self-study: a member's topics, the knowledge map per concept and the tutor conversation.
+  CREATE TABLE learn_topics (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    course_id TEXT,
+    engine TEXT NOT NULL CHECK (engine IN ('ai', 'builtin')),
+    roadmap TEXT NOT NULL,
+    state TEXT NOT NULL DEFAULT '{}',
+    seconds INTEGER NOT NULL DEFAULT 0,
+    last_message_at INTEGER,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  );
+  CREATE INDEX idx_learn_topics_user ON learn_topics(user_id, updated_at);
+  CREATE TABLE learn_mastery (
+    topic_id TEXT NOT NULL REFERENCES learn_topics(id) ON DELETE CASCADE,
+    concept_id TEXT NOT NULL,
+    mastery REAL NOT NULL,
+    successes INTEGER NOT NULL,
+    last_practiced INTEGER NOT NULL,
+    PRIMARY KEY (topic_id, concept_id)
+  );
+  CREATE TABLE learn_messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    topic_id TEXT NOT NULL REFERENCES learn_topics(id) ON DELETE CASCADE,
+    role TEXT NOT NULL CHECK (role IN ('tutor', 'member')),
+    text TEXT NOT NULL,
+    canvas TEXT,
+    created_at INTEGER NOT NULL
+  );
+  CREATE INDEX idx_learn_messages_topic ON learn_messages(topic_id, id);
+  `,
 ]
 
 export function migrate(db: Db) {

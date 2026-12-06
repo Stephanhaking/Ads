@@ -63,6 +63,18 @@ Environment variables:
   least 5 ranked members. **Verified 1%**: top 1% of a closed season with at least 100 ranked
   members and at least half the score from verified work (peer-reviewed proofs, Focus Locks).
   It is permanent and shows next to the member's name in the feed and leaderboard.
+- **Learn (self-study):** a personal learning space. A tutor teaches one idea at a time in a
+  conversation, asking before it explains and asking the member to explain back, next to a
+  canvas it draws on (charts, bars, steps, flows, formulas, tables, code; plain React and SVG,
+  nothing from the tutor runs as code). A knowledge map per topic tracks mastery per concept;
+  mastery fades with a half-life that doubles with each success, and faded concepts are reviewed
+  first. Tutors only judge answers (correct, explained, partial, wrong); fixed rules in
+  `src/backend/learn.ts` move the numbers. Levels: Novice, Competent, Advanced, Expert, where
+  Advanced and Expert also need stage projects approved by members (projects become proofs, so
+  learning earns points only through verified work). With `ANTHROPIC_API_KEY`, Claude writes a
+  roadmap for any subject and teaches it (`src/backend/ai-tutor.ts`); without it, the built-in
+  course "Money that grows" (`src/backend/courses.ts`) runs with a hand-written tutor. Limits:
+  8 topics, 200 messages a day.
 
 The whole API is one function (`src/backend/api.ts`) that takes a database. Next.js route
 handlers run it on `node:sqlite`; the static preview runs the same code on sql.js in the browser

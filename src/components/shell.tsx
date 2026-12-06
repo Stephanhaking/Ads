@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CalendarCheck, ListChecks, ShieldCheck, Users, UserRound } from 'lucide-react'
+import { CalendarCheck, GraduationCap, ListChecks, ShieldCheck, Users, UserRound } from 'lucide-react'
 import { useStore, useSnapshot } from '@/lib/store'
 import { DAILY_LIMIT_MIN, localDay, useLocal } from '@/lib/local'
 import { cn } from '@/lib/utils'
@@ -16,11 +16,13 @@ import { ChallengesScreen } from './challenges'
 import { ProofScreen } from './proof'
 import { CommunityScreen } from './community'
 import { ProfileScreen } from './profile'
+import { LearnScreen } from './learn'
 
-export type Tab = 'today' | 'challenges' | 'proof' | 'community' | 'profile'
+export type Tab = 'today' | 'learn' | 'challenges' | 'proof' | 'community' | 'profile'
 
 const TABS: { id: Tab; label: string; icon: typeof CalendarCheck }[] = [
   { id: 'today', label: 'Today', icon: CalendarCheck },
+  { id: 'learn', label: 'Learn', icon: GraduationCap },
   { id: 'challenges', label: 'Challenges', icon: ListChecks },
   { id: 'proof', label: 'Proof', icon: ShieldCheck },
   { id: 'community', label: 'Community', icon: Users },
@@ -45,7 +47,7 @@ export function AppShell() {
   const pendingReviews = snapshot.reviewQueue.length
 
   return (
-    <div className="min-h-[100dvh] lg:grid lg:grid-cols-[240px_1fr] xl:grid-cols-[240px_1fr_300px]">
+    <div className={cn('min-h-[100dvh] lg:grid lg:grid-cols-[240px_1fr]', tab !== 'learn' && 'xl:grid-cols-[240px_1fr_300px]')}>
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-[100dvh] flex-col border-r border-border bg-background/85 px-5 py-7 backdrop-blur lg:flex">
         <Wordmark className="text-[24px]" />
@@ -87,10 +89,12 @@ export function AppShell() {
         <TimeMeter compact />
       </header>
 
-      <main className="mx-auto w-full max-w-[720px] px-5 pb-32 pt-6 sm:px-8 lg:pb-16 lg:pt-12">
+      {/* Learn needs room for the conversation next to the canvas, so it drops the right column. */}
+      <main className={cn('mx-auto w-full px-5 pb-32 pt-6 sm:px-8 lg:pb-16 lg:pt-12', tab === 'learn' ? 'max-w-[1160px]' : 'max-w-[720px]')}>
         <AnimatePresence mode="wait">
           <motion.div key={tab} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
             {tab === 'today' && <TodayScreen go={setTab} />}
+            {tab === 'learn' && <LearnScreen />}
             {tab === 'challenges' && <ChallengesScreen />}
             {tab === 'proof' && <ProofScreen />}
             {tab === 'community' && <CommunityScreen />}
@@ -99,18 +103,18 @@ export function AppShell() {
         </AnimatePresence>
       </main>
 
-      <RightRail go={setTab} />
+      {tab !== 'learn' && <RightRail go={setTab} />}
 
       {/* Mobile bottom bar */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Main">
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Main">
         {TABS.map((t) => (
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
             aria-current={tab === t.id ? 'page' : undefined}
-            className={cn('relative flex flex-col items-center gap-1 py-2.5 text-[11px]', tab === t.id ? 'font-semibold text-primary' : 'text-muted-foreground')}
+            className={cn('relative flex flex-col items-center gap-1 py-2.5 text-[10.5px]', tab === t.id ? 'font-semibold text-primary' : 'text-muted-foreground')}
           >
-            {tab === t.id && <span className="absolute inset-x-5 top-0 h-[2px] bg-primary" />}
+            {tab === t.id && <span className="absolute inset-x-3 top-0 h-[2px] bg-primary" />}
             <t.icon className="h-5 w-5" strokeWidth={tab === t.id ? 2.2 : 1.7} />
             {t.label}
           </button>
@@ -230,6 +234,10 @@ function RightRail({ go }: { go: (t: Tab) => void }) {
           <li className="flex items-baseline justify-between border-b border-border py-2">
             <button className="hover:underline" onClick={() => go('proof')}>Your proofs pending</button>
             <span className="num">{s.proofs.filter((p) => p.status === 'pending').length}</span>
+          </li>
+          <li className="flex items-baseline justify-between border-b border-border py-2">
+            <button className="hover:underline" onClick={() => go('learn')}>Ideas to review</button>
+            <span className="num">{s.learn.topics.reduce((n, t) => n + t.due, 0)}</span>
           </li>
           <li className="flex items-baseline justify-between py-2">
             <button className="hover:underline" onClick={() => go('today')}>Active commitments</button>

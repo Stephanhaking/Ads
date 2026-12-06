@@ -64,7 +64,7 @@ empresas.
 | The 1% | ~80% do produto, ~50% pronto a lançar | Ver README. Falta email, apagar conta, termos, alojamento, pagamentos |
 | Networking | ~15% | Amigos, códigos de amigo, grupos, área "Network" |
 | Focus Layer | 0% | Fonte `measured` no backend, Focus Lock com tempo no servidor |
-| Self-study | 0% | O plano pessoal e o planeador com Claude são um primeiro passo |
+| Self-study | ~45% | Separador "Learn" dentro da The 1%: tutor por texto, tela, mapa de conhecimento com esquecimento e revisões, níveis com projetos verificados, Claude para qualquer tema e um curso incluído. Falta a voz, mais cursos e as horas do Focus Layer |
 
 ---
 
@@ -194,7 +194,10 @@ com 30 alunos não consegue dar a cada um:
 - **Fundação:** o histórico de aprendizagem ajuda a decidir bolsas para a escola técnica e a
   universidade.
 
-### Notas técnicas (para quando chegar a altura)
+### Notas técnicas
+- **Já feito (dez. 2026):** vive dentro da The 1% como separador "Learn" (texto + tela). O tutor só
+  avalia as respostas; regras fixas mexem no domínio, e Avançado/Especialista exigem projetos
+  aprovados por membros.
 - O tutor é Claude, com ferramentas para desenhar na tela (diagramas, gráficos, simulações) em
   vez de só escrever texto.
 - Voz em tempo real: reconhecimento e síntese de voz à volta do tutor, com respostas curtas e

@@ -3,11 +3,14 @@
 // browser with a sql.js database. Same rules everywhere.
 
 import { transaction, type Db } from './db'
+import { HttpError, field, str, int, oneOf, optionalUrl } from './http'
 import { randomId, sha256, type Hasher } from './crypto'
 import * as R from './rules'
 import { WEEKLY_CHALLENGES, COMMUNITIES, type Challenge } from '@/data/catalog'
 import { BEST_TIMES, MINUTES_OPTIONS, rulesPlan, type Intake, type Planner } from './planner'
 import { CAUSES, COMMITMENT_TRIGGERS, STAKE_AMOUNTS } from '@/data/commitments'
+import type { Tutor } from './learn'
+import { deleteTopic, learnSnapshot, projectTitle, sendMessage, startTopic, submitProject, type LearnSnapshot } from './learn-api'
 
 export const FOCUS_AREAS = ['Mind', 'Body', 'Craft', 'Wealth', 'Network'] as const
 export type FocusArea = (typeof FOCUS_AREAS)[number]
@@ -17,6 +20,8 @@ export type Ctx = {
   hasher: Hasher
   /** Writes personal plans from free text. Without one, built-in rules do it. */
   planner?: Planner
+  /** Teaches any subject. Without one, only the built-in courses can be studied. */
+  tutor?: Tutor
   now: () => number
   /** Allows "simulate failure" on commitments. Off in production. */
   demoTools: boolean
@@ -124,60 +129,11 @@ export type Snapshot = {
   /** The member's own challenge, written from their intake. */
   personalChallenge: (Challenge & { source: 'rules' | 'ai' }) | null
   plannerMode: 'ai' | 'rules'
+  /** Self-study: topics, knowledge maps and the tutor conversation. */
+  learn: LearnSnapshot
 }
 
 export type ApiOk = { snapshot: Snapshot; notice?: string }
-
-class HttpError extends Error {
-  constructor(
-    public status: number,
-    message: string
-  ) {
-    super(message)
-  }
-}
-
-// ── Input helpers ────────────────────────────────────────────────────
-
-function field(body: unknown, key: string): unknown {
-  return body && typeof body === 'object' ? (body as Record<string, unknown>)[key] : undefined
-}
-
-function str(body: unknown, key: string, min: number, max: number, label = key): string {
-  const v = field(body, key)
-  if (typeof v !== 'string') throw new HttpError(400, `${label} is required.`)
-  const t = v.trim()
-  if (t.length < min) throw new HttpError(400, `${label} must be at least ${min} characters.`)
-  if (t.length > max) throw new HttpError(400, `${label} must be at most ${max} characters.`)
-  return t
-}
-
-function int(body: unknown, key: string, min: number, max: number): number {
-  const v = field(body, key)
-  if (typeof v !== 'number' || !Number.isInteger(v) || v < min || v > max) {
-    throw new HttpError(400, `${key} must be a whole number from ${min} to ${max}.`)
-  }
-  return v
-}
-
-function oneOf<T extends string>(body: unknown, key: string, options: readonly T[]): T {
-  const v = field(body, key)
-  if (typeof v !== 'string' || !options.includes(v as T)) throw new HttpError(400, `${key} is not valid.`)
-  return v as T
-}
-
-function optionalUrl(body: unknown, key: string): string | null {
-  const v = field(body, key)
-  if (v === undefined || v === null || v === '') return null
-  if (typeof v !== 'string' || v.length > 300) throw new HttpError(400, 'Link is not valid.')
-  try {
-    const u = new URL(v.trim())
-    if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new Error()
-    return u.toString()
-  } catch {
-    throw new HttpError(400, 'Link must start with https://')
-  }
-}
 
 // ── Sessions ─────────────────────────────────────────────────────────
 
@@ -380,6 +336,7 @@ function findChallenge(ctx: Ctx, u: UserRow, id: string): Challenge | undefined 
 /** Title for any challenge id, including other members' personal ones (for proofs in review). */
 function challengeTitle(ctx: Ctx, id: string): string {
   return (
+    projectTitle(ctx, id) ??
     WEEKLY_CHALLENGES.find((c) => c.id === id)?.title ??
     ctx.db.get<{ title: string }>('SELECT title FROM personal_challenges WHERE id = ?', id)?.title ??
     'Challenge'
@@ -762,6 +719,7 @@ function snapshot(ctx: Ctx, u: UserRow): Snapshot {
       return r ? toChallenge(r, u.focus) : null
     })(),
     plannerMode: ctx.planner ? 'ai' : 'rules',
+    learn: learnSnapshot(ctx, u),
   }
 }
 
@@ -1232,6 +1190,8 @@ const ROUTES: { method: string; pattern: RegExp; handler: Authed }[] = [
   { method: 'POST', pattern: /^posts\/([\w-]+)\/like$/, handler: likePost },
   { method: 'POST', pattern: /^ratings$/, handler: addRating },
   { method: 'POST', pattern: /^communities\/([\w-]+)\/toggle$/, handler: toggleCommunity },
+  { method: 'POST', pattern: /^learn\/topics\/([\w-]+)\/projects$/, handler: (ctx, u, body, [id]) => submitProject(ctx, u, id, body, today(ctx, u)) },
+  { method: 'DELETE', pattern: /^learn\/topics\/([\w-]+)$/, handler: (ctx, u, _body, [id]) => deleteTopic(ctx, u, id) },
 ]
 
 export async function handle(ctx: Ctx, req: ApiRequest): Promise<ApiResponse> {
@@ -1256,6 +1216,16 @@ export async function handle(ctx: Ctx, req: ApiRequest): Promise<ApiResponse> {
     if (!user) throw new HttpError(401, 'Log in to continue.')
 
     if (req.method === 'POST' && path === 'plan') return await createPlan(ctx, user, req.body)
+    // Tutor calls can take seconds, so they run outside the route transaction.
+    if (req.method === 'POST' && path === 'learn/topics') {
+      const notice = await startTopic(ctx, user, req.body)
+      return { status: 200, body: { snapshot: snapshot(ctx, user), notice } satisfies ApiOk }
+    }
+    const msg = req.method === 'POST' ? path.match(/^learn\/topics\/([\w-]+)\/messages$/) : null
+    if (msg) {
+      await sendMessage(ctx, user, msg[1], req.body)
+      return { status: 200, body: { snapshot: snapshot(ctx, user) } satisfies ApiOk }
+    }
 
     if (req.method === 'GET' && path === 'state') {
       transaction(ctx.db, () => settle(ctx, user))

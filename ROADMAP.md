@@ -29,6 +29,10 @@ Focus Layer can later add `measured` entries without changing the data model.
 - Redesign ("the record") with a desktop layout.
 - Personal plans from free text (goals, obstacles, habits, screen time).
 - Journey journal, monthly seasons (world and friends boards), season marks and the "Verified 1%" mark.
+- Learn (Dec 2026): self-study inside The 1%, with tutor conversation, canvas, knowledge map
+  with fading and reviews, levels gated by peer-reviewed projects, AI tutor for any subject and
+  one built-in course. Next for Learn: voice, more built-in courses, translations of the
+  built-in course, Focus Layer hours per topic.
 
 ## Next
 - **Ecosystem plan:** Focus Layer, Self-study and Networking around The 1%, with order,
