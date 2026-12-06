@@ -9,8 +9,8 @@ e construir o resto quando houver audiência e receita (meta: ~100k USD/mês).
 
 ## A ideia numa frase
 
-**Uma conta, um registo de pontos, quatro peças.** O Focus Layer *mede* o tempo, o Self-study dá
-*o que fazer* com ele, o Networking liga *quem faz*, e The 1% é onde tudo *conta*.
+**Uma conta, um registo de pontos, quatro peças.** O Focus Layer *mede* o tempo, o Self-study
+*ensina* (um tutor que leva até especialista), o Networking liga *quem faz*, e The 1% é onde tudo *conta*.
 
 ```
           Focus Layer (computador, telemóvel)
@@ -18,8 +18,8 @@ e construir o resto quando houver audiência e receita (meta: ~100k USD/mês).
                          │  só totais, nunca o conteúdo
                          ▼
  Self-study ───────►  The 1%  ◄─────── Networking
- plano, sessões,     pontos, provas,   perfis com provas,
- revisão, tutor IA   temporadas, apostas   pods, oportunidades
+ tutor ao vivo,      pontos, provas,   perfis com provas,
+ tela, roadmap       temporadas, apostas   pods, oportunidades
 ```
 
 Tudo partilha a mesma conta e o mesmo `ledger` (registo de pontos) que já existe no backend.
@@ -35,7 +35,7 @@ As fontes de pontos já previstas são: `self` (declarado), `proof` (revisto por
 | The 1% | ~80% do produto, ~50% pronto a lançar | Ver README. Falta email, apagar conta, termos, alojamento, pagamentos |
 | Networking | ~15% | Amigos, códigos de amigo, grupos, área "Network" |
 | Focus Layer | 0% | Fonte `measured` no backend, Focus Lock com tempo no servidor |
-| Self-study | 0% | O plano pessoal (objetivos, obstáculos, tempo disponível) é a base |
+| Self-study | 0% | O plano pessoal e o planeador com Claude são um primeiro passo |
 
 ---
 
@@ -83,22 +83,73 @@ Já construído. O que falta antes de abrir a desconhecidos:
 
 ---
 
-## 3. Self-study (estudo autónomo)
+## 3. Self-study (o tutor)
 
-Pode começar como uma secção dentro do The 1% e só mais tarde virar app separada.
+**Não é um plano de estudo.** É um ambiente vivo onde a pessoa aprende o que quiser com um tutor de
+IA, por conversa de voz em tempo real ou por texto, ao lado de uma **tela ilustrativa** onde o tutor
+desenha, mostra e demonstra enquanto explica. O objetivo não é "completar um curso": é levar a
+pessoa até **especialista** naquilo que escolheu.
 
-### O que faz
-- O membro escreve o que quer aprender ("Python em 3 meses", "inglês B2", "contabilidade básica")
-  e o app monta um plano por semanas, com módulos e metas. Mesmo padrão do plano pessoal atual
-  (Claude escreve, regras de reserva se a IA falhar).
-- Sessões de estudo cronometradas. Com o Focus Layer ligado, contam como tempo verificado.
-- Cartões de revisão com repetição espaçada.
-- Tutor com IA: explica, faz perguntas, corrige respostas. Responde na língua do membro.
-- Cada módulo concluído pode virar uma prova em The 1%, revista por outros membros.
+### Como funciona uma sessão
+- A pessoa diz o que quer dominar ("quero ser especialista em finanças pessoais", "quero
+  programar jogos", "quero entender a geopolítica de África").
+- O tutor **começa por diagnosticar** o nível com perguntas e pequenos exercícios, em vez de
+  assumir que a pessoa parte do zero.
+- Depois desenha a **roadmap até especialista**: de iniciante a competente, avançado e
+  especialista, com o que significa dominar cada etapa.
+- A partir daí é uma conversa: o tutor explica, pergunta, deixa a pessoa errar, corrige e
+  ajusta o ritmo e o estilo à pessoa.
+- A pessoa pode interromper a qualquer momento ("não percebi", "dá-me um exemplo de Moçambique",
+  "desenha isso").
 
-### Ligação à fundação
-Os percursos de estudo podem servir de porta de entrada para a escola técnica e a universidade da
-fundação: o histórico verificado ajuda a decidir bolsas.
+### A tela ilustrativa
+Ao lado da conversa, uma tela que o tutor usa como um professor usa o quadro, só que melhor:
+- **Diagramas e esquemas** que se constroem passo a passo enquanto o tutor fala.
+- **Linhas do tempo, mapas, gráficos e fórmulas** para história, geografia, ciências e matemática.
+- **Simulações interativas:** mexer num valor e ver o efeito (juros compostos, oferta e procura,
+  física, circuitos).
+- **Código que corre ali mesmo,** para quem aprende a programar.
+- **O tutor aponta e anota** ("repara nesta parte"), e a pessoa também pode desenhar e escrever
+  na tela para mostrar o que pensou.
+- Cada tela fica guardada como uma página de apontamentos da sessão.
+
+### Porque é melhor do que estudar da forma convencional
+O método segue o que a investigação sobre aprendizagem mostra que funciona, e que uma sala de aula
+com 30 alunos não consegue dar a cada um:
+- **Um tutor para cada pessoa.** O ensino individual é, de longe, o método mais eficaz que se
+  conhece; até agora era caro demais para quase toda a gente.
+- **Domínio antes de avançar.** Não se passa à etapa seguinte sem dominar a anterior, em vez de
+  avançar porque o calendário mandou.
+- **Perguntar em vez de despejar matéria.** O tutor faz a pessoa pensar e chegar lá
+  (método socrático); ouvir passivamente ensina pouco.
+- **Lembrar ativamente e rever no momento certo.** O tutor volta aos temas antigos pouco antes de
+  a pessoa os esquecer (repetição espaçada) e mistura temas para treinar a escolha do método certo.
+- **Prática deliberada com projetos reais.** Especialista é quem faz, não quem leu: cada etapa
+  termina com um projeto real, avaliado pelo tutor.
+- **Explicar por palavras próprias.** No fim de cada tema, a pessoa explica ao tutor o que
+  aprendeu; se não consegue explicar, ainda não domina.
+- **Ritmo e exemplos da pessoa.** Exemplos do país, da profissão e dos interesses dela, na língua
+  dela.
+
+### Ligação ao resto do ecossistema
+- **The 1%:** cada etapa dominada e cada projeto viram provas, revistas por outros membros. Ser
+  especialista passa a ser algo que se mostra, não que se diz.
+- **Focus Layer:** o tempo de estudo com foco conta como pontos medidos.
+- **Networking:** o perfil mostra as competências com o percurso e os projetos que as sustentam;
+  quem está na mesma roadmap pode formar um pod de estudo.
+- **Fundação:** o histórico de aprendizagem ajuda a decidir bolsas para a escola técnica e a
+  universidade.
+
+### Notas técnicas (para quando chegar a altura)
+- O tutor é Claude, com ferramentas para desenhar na tela (diagramas, gráficos, simulações) em
+  vez de só escrever texto.
+- Voz em tempo real: reconhecimento e síntese de voz à volta do tutor, com respostas curtas e
+  interrompíveis.
+- Memória por pessoa: o que já domina, onde costuma errar, o que está para rever.
+- O custo de IA por pessoa é o maior custo variável desta peça; controla-se com limites no plano
+  gratuito, e o tutor ilimitado entra no Pro.
+- Cuidado com erros do tutor: em temas sensíveis (saúde, direito, finanças) o tutor indica fontes
+  e diz quando é preciso um profissional.
 
 ---
 
@@ -133,7 +184,7 @@ fundação: o histórico verificado ajuda a decidir bolsas.
 2. **Pré-lançamento:** o que falta no The 1% para abrir a desconhecidos (email, termos, alojamento).
 3. **Lançamento:** The 1% + networking básico (perfil com provas, "aberto a…", mensagens entre amigos).
 4. **Focus Layer no computador:** é o que torna os pontos difíceis de falsificar.
-5. **Self-study** como secção do The 1%, depois app própria.
+5. **Self-study:** primeiro o tutor por texto com a tela, depois a voz em tempo real.
 6. **Focus Layer Android**, pods e sugestões de ligações.
 7. **Oportunidades para empresas** (receita B2B) e Focus Layer iPhone.
 
@@ -166,6 +217,8 @@ Estimativas grosseiras para planear, não orçamentos:
 ## Decisões em aberto
 
 - Self-study: secção do The 1% ou app separada desde o início?
+- Self-study: que temas primeiro? (sugestão: os mesmos dos vídeos do YouTube, para levar a
+  audiência direto do vídeo para o tutor)
 - Focus Layer: gratuito para todos ou parte do Pro?
 - Networking: mensagens só entre amigos mútuos, ou também pedidos de contacto?
 - Que países primeiro (lei das apostas e pagamentos muda muito de país para país)?
