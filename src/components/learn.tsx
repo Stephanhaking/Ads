@@ -4,7 +4,7 @@
 // draws on a canvas, keeps a knowledge map of what the member really knows,
 // and turns each stage into a project that other members verify.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowUp, BookOpen, Clock, PenLine, Sparkles, Trash2, RotateCcw, Check } from 'lucide-react'
+import { ArrowLeft, ArrowUp, Clock, PenLine, Sparkles, Trash2, RotateCcw, Check, Play } from 'lucide-react'
 import type { LearnTopic } from '@/backend/learn-api'
 import { LEARN_LIMITS, LEVELS, type Canvas } from '@/backend/learn'
 import { useStore, useSnapshot } from '@/lib/store'
@@ -24,29 +24,21 @@ export function LearnScreen() {
 
 function LearnHome({ open }: { open: (id: string) => void }) {
   const s = useSnapshot()
-  const act = useStore((st) => st.act)
-  const busy = useStore((st) => st.busy)
-  const { topics, courses, tutorMode } = s.learn
+  const { topics } = s.learn
   const due = topics.reduce((n, t) => n + t.due, 0)
-
-  const start = async (body: object) => {
-    const before = new Set(topics.map((t) => t.id))
-    if (await act('POST', 'learn/topics', body)) {
-      const created = useStore.getState().snapshot?.learn.topics.find((t) => !before.has(t.id))
-      if (created) open(created.id)
-    }
-  }
 
   return (
     <div className="mx-auto max-w-[760px]">
       <PageTitle eyebrow="Learn" title="Learn anything. Prove it.">
-        A tutor that asks before it explains, draws what it means and remembers what you know. Experts are made by projects other members check, not by
-        finishing videos.
+        Say what you want to learn. The tutor writes your program, teaches it one idea at a time, tests you to make sure it stuck, and gives you projects that
+        other members verify.
       </PageTitle>
+
+      <NewSubject open={open} />
 
       <Section title="Your learning space" aside={due > 0 ? <span className="num text-pending">{due} to review</span> : <span className="num">{topics.length}/{LEARN_LIMITS.maxTopics}</span>}>
         {topics.length === 0 ? (
-          <Empty>Nothing here yet. Start a course below{tutorMode === 'ai' ? ' or ask the tutor for any subject' : ''}.</Empty>
+          <Empty>Your subjects will be here, with how much of each you really know.</Empty>
         ) : (
           <ul>
             {topics.map((t) => (
@@ -55,9 +47,13 @@ function LearnHome({ open }: { open: (id: string) => void }) {
                   <span className="min-w-0">
                     <span className="block truncate text-[16px] font-semibold group-hover:underline">{t.title}</span>
                     <span className="num mt-0.5 flex flex-wrap items-center gap-x-3 text-[11.5px] text-muted-foreground">
-                      <span>
-                        {t.mastered}/{t.conceptsTotal} mastered
-                      </span>
+                      {t.messages.length === 0 ? (
+                        <span className="text-primary">Program ready · not started</span>
+                      ) : (
+                        <span>
+                          {t.mastered}/{t.conceptsTotal} mastered
+                        </span>
+                      )}
                       <span className="inline-flex items-center gap-1">
                         <Clock className="h-3 w-3" />
                         {t.minutes} min
@@ -74,50 +70,13 @@ function LearnHome({ open }: { open: (id: string) => void }) {
         )}
       </Section>
 
-      {tutorMode === 'ai' ? (
-        <NewSubject busy={busy} full={topics.length >= LEARN_LIMITS.maxTopics} start={start} />
-      ) : (
-        <Section title="Learn any subject">
-          <p className="max-w-[60ch] text-[14px] leading-relaxed text-muted-foreground">
-            With the AI tutor on, you name any subject (guitar, Python, accounting, a language) and it writes a roadmap from where you are to expert, then teaches it
-            with you. It is off on this server, so the built-in course below runs with a tutor written by hand. It teaches the same way.
-          </p>
-        </Section>
-      )}
-
-      <Section title="Courses">
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {courses.map((c) => (
-            <li key={c.id} className="flex flex-col rounded-md border border-border bg-card p-4">
-              <div className="flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-primary" strokeWidth={1.8} />
-                <Tag>{c.focus}</Tag>
-                <span className="num ml-auto text-[11.5px] text-muted-foreground">{c.concepts} ideas</span>
-              </div>
-              <h3 className="mt-2.5 text-[17px] font-semibold">{c.title}</h3>
-              <p className="mt-1 flex-1 text-[13.5px] leading-relaxed text-muted-foreground">{c.blurb}</p>
-              <div className="mt-3">
-                {c.started ? (
-                  <Button size="sm" variant="secondary" onClick={() => open(topics.find((t) => t.courseId === c.id)!.id)}>
-                    Continue
-                  </Button>
-                ) : (
-                  <Button size="sm" disabled={busy || topics.length >= LEARN_LIMITS.maxTopics} onClick={() => start({ courseId: c.id })}>
-                    Start course
-                  </Button>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
       <Section title="How it works">
-        <ol className="grid gap-4 text-[14px] leading-relaxed sm:grid-cols-3">
+        <ol className="grid gap-4 text-[14px] leading-relaxed sm:grid-cols-2">
           {[
-            ['Try first', 'Every idea starts with a question. A wrong first try only tells the tutor where to begin.'],
-            ['Say it back', 'A right answer is not enough: you explain it in your own words before it counts as mastered.'],
-            ['Keep it', 'What you learn fades. The map shows what is fading and the tutor reviews it before anything new.'],
+            ['Your program', 'From what you describe, the tutor writes a program of study: stages, the ideas in each, and a project at the end of each stage. You read it before you start.'],
+            ['Taught, then checked', 'Each idea is explained first, with a picture when it helps. Then a question checks you understood it, and you explain it back in your own words.'],
+            ['Tested', 'Every stage ends with a short test: new cases, no hints. Below two thirds right, the tutor goes back over what you missed.'],
+            ['Proved', 'What you learn fades, so the map shows what to review. Advanced and Expert need projects other members approve.'],
           ].map(([h, p], i) => (
             <li key={h}>
               <span className="num text-[11px] text-primary">0{i + 1}</span>
@@ -131,39 +90,78 @@ function LearnHome({ open }: { open: (id: string) => void }) {
   )
 }
 
-function NewSubject({ busy, full, start }: { busy: boolean; full: boolean; start: (b: object) => Promise<void> }) {
+function NewSubject({ open }: { open: (id: string) => void }) {
+  const s = useSnapshot()
+  const act = useStore((st) => st.act)
+  const busy = useStore((st) => st.busy)
+  const { topics, courses, tutorMode } = s.learn
   const [subject, setSubject] = useState('')
   const [goal, setGoal] = useState('')
   const [background, setBackground] = useState('')
   const [working, setWorking] = useState(false)
+  const full = topics.length >= LEARN_LIMITS.maxTopics
+
   return (
-    <Section title="Learn any subject">
+    <Section title="What do you want to learn?">
       <form
         className="space-y-3"
         onSubmit={async (e) => {
           e.preventDefault()
           setWorking(true)
-          await start({ subject, goal, background })
+          const before = new Set(topics.map((t) => t.id))
+          if (await act('POST', 'learn/topics', { subject, goal, background })) {
+            const created = useStore.getState().snapshot?.learn.topics.find((t) => !before.has(t.id))
+            setSubject('')
+            setGoal('')
+            setBackground('')
+            if (created) open(created.id)
+          }
           setWorking(false)
         }}
       >
-        <Field id="learn-subject" label="What do you want to learn?">
-          <input id="learn-subject" className={cn(inputClass, 'h-11')} value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={200} placeholder="Guitar, Python, accounting, Spanish…" />
+        <Field id="learn-subject" label="Describe it in your own words">
+          <textarea
+            id="learn-subject"
+            className={cn(inputClass, 'min-h-[76px] py-2.5 leading-relaxed')}
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            maxLength={200}
+            placeholder="Economics for my first year at university · Python from zero · how YouTube automation channels make money"
+          />
         </Field>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field id="learn-goal" label="Where do you want to get?">
-            <input id="learn-goal" className={cn(inputClass, 'h-10')} value={goal} onChange={(e) => setGoal(e.target.value)} maxLength={500} placeholder="Play with a band in a year" />
+          <Field id="learn-goal" label="Where do you want to get? (optional)">
+            <input id="learn-goal" className={cn(inputClass, 'h-10')} value={goal} onChange={(e) => setGoal(e.target.value)} maxLength={500} placeholder="Pass the exam in June" />
           </Field>
-          <Field id="learn-bg" label="What do you already know?">
-            <input id="learn-bg" className={cn(inputClass, 'h-10')} value={background} onChange={(e) => setBackground(e.target.value)} maxLength={500} placeholder="I know three chords" />
+          <Field id="learn-bg" label="What do you already know? (optional)">
+            <input id="learn-bg" className={cn(inputClass, 'h-10')} value={background} onChange={(e) => setBackground(e.target.value)} maxLength={500} placeholder="Nothing yet" />
           </Field>
         </div>
-        <div className="flex items-center gap-3">
+        {tutorMode === 'builtin' && (
+          <div className="rounded-md border border-dashed border-border px-3 py-2.5 text-[13px] leading-snug text-muted-foreground">
+            The AI tutor is off here, so it can only teach the subjects below. With it on, the tutor writes a program for any subject you describe.
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {courses.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  disabled={c.started}
+                  onClick={() => setSubject(c.title)}
+                  className="rounded-full border border-border bg-card px-2.5 py-1 text-[12.5px] text-foreground hover:border-foreground/40 disabled:opacity-50"
+                >
+                  {c.title}
+                  {c.started && ' · started'}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <div className="flex flex-wrap items-center gap-3">
           <Button type="submit" disabled={busy || full || subject.trim().length < 2}>
             <Sparkles className="h-4 w-4" />
-            {working ? 'Writing your roadmap…' : 'Make my roadmap'}
+            {working ? 'Writing your program…' : 'Write my program'}
           </Button>
-          {full && <span className="text-[12.5px] text-muted-foreground">You have {LEARN_LIMITS.maxTopics} topics. Delete one to start another.</span>}
+          {full && <span className="text-[12.5px] text-muted-foreground">You have {LEARN_LIMITS.maxTopics} subjects. Delete one to start another.</span>}
         </div>
       </form>
     </Section>
@@ -218,6 +216,8 @@ function TopicView({ topic: t, onBack }: { topic: LearnTopic; onBack: () => void
     input.current?.focus()
   }
 
+  if (t.messages.length === 0) return <ProgramView topic={t} onBack={onBack} />
+
   return (
     <div>
       <button onClick={onBack} className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground">
@@ -262,10 +262,21 @@ function TopicView({ topic: t, onBack }: { topic: LearnTopic; onBack: () => void
                 ) : (
                   <div className="min-w-0 max-w-[92%]">
                     <div className="label mb-1 text-primary">Tutor</div>
-                    <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed">{m.text}</p>
+                    {(() => {
+                      // On phones the picture goes before the closing question, so it is seen first.
+                      const parts = m.text.split(/\n\n+/)
+                      const split = m.canvas && parts.length > 1
+                      return (
+                        <>
+                          <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed">{split ? parts.slice(0, -1).join('\n\n') : m.text}</p>
+                          {split && <CanvasView canvas={m.canvas!} className="my-3 lg:hidden" />}
+                          {split && <p className="mt-4 whitespace-pre-wrap break-words text-[15px] leading-relaxed lg:mt-4">{parts.at(-1)}</p>}
+                        </>
+                      )
+                    })()}
                     {m.canvas && (
                       <>
-                        <CanvasView canvas={m.canvas} className="mt-3 lg:hidden" />
+                        {m.text.split(/\n\n+/).length <= 1 && <CanvasView canvas={m.canvas} className="mt-3 lg:hidden" />}
                         <button
                           onClick={() => setPinned(m.id)}
                           className={cn(
@@ -302,7 +313,7 @@ function TopicView({ topic: t, onBack }: { topic: LearnTopic; onBack: () => void
             }}
           >
             <div className="mb-2 flex flex-wrap gap-1.5">
-              {(t.engine === 'builtin' ? ['Hint', 'Show answer'] : ['Explain it differently', 'Give me an example', 'Quiz me']).map((q) => (
+              {(t.engine === 'builtin' ? ['Hint', 'Show answer'] : ['Explain it differently', 'Give me an example', 'Test me']).map((q) => (
                 <button key={q} type="button" disabled={thinking} onClick={() => send(q)} className="rounded-full border border-border px-2.5 py-1 text-[12px] text-muted-foreground hover:border-foreground/40 hover:text-foreground">
                   {q}
                 </button>
@@ -399,7 +410,12 @@ function KnowledgeMap({ topic: t }: { topic: LearnTopic }) {
                   </li>
                 ))}
               </ul>
-              <Project topic={t} stage={i} ready={done === st.concepts.length} />
+              {st.test && (
+                <p className={cn('num mt-2 text-[11.5px]', st.test.passed ? 'text-verified' : 'text-pending')}>
+                  Stage test: {st.test.score}/{st.test.total} · {st.test.passed ? 'passed' : 'not passed yet'}
+                </p>
+              )}
+              <Project topic={t} stage={i} ready={done === st.concepts.length && (t.engine === 'ai' || !!st.test?.passed)} />
             </li>
           )
         })}
@@ -424,7 +440,7 @@ function Project({ topic: t, stage, ready }: { topic: LearnTopic; stage: number;
           {status === 'validated' && <Tag tone="verified">Verified</Tag>}
           {status === 'pending' && <Tag tone="pending">In review</Tag>}
           {status === 'rejected' && <Tag tone="stake">Not approved</Tag>}
-          {status === 'none' && !ready && <Tag>After the stage</Tag>}
+          {status === 'none' && !ready && <Tag>{t.engine === 'builtin' ? 'After the stage test' : 'After the stage'}</Tag>}
         </span>
       </div>
       <p className="mt-1 text-[13px] leading-snug">{brief}</p>
@@ -474,5 +490,69 @@ function DeleteTopic({ topic: t, onDone }: { topic: LearnTopic; onDone: () => vo
     >
       <Trash2 className="h-3.5 w-3.5" /> Delete this topic
     </button>
+  )
+}
+
+/** The program, shown before the first lesson so the member knows what is coming. */
+function ProgramView({ topic: t, onBack }: { topic: LearnTopic; onBack: () => void }) {
+  const act = useStore((st) => st.act)
+  const [starting, setStarting] = useState(false)
+  return (
+    <div className="mx-auto max-w-[760px]">
+      <button onClick={onBack} className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground">
+        <ArrowLeft className="h-4 w-4" /> Learning space
+      </button>
+      <div className="label mt-5">Your program</div>
+      <h1 className="mt-1 text-[28px] font-bold leading-tight tracking-[-0.02em] sm:text-[34px]">{t.title}</h1>
+      {t.summary && <p className="mt-2 max-w-[64ch] text-[15px] leading-relaxed text-muted-foreground">{t.summary}</p>}
+      <p className="num mt-3 text-[12px] text-muted-foreground">
+        {t.stages.length} stages · {t.conceptsTotal} ideas · {t.stages.length} projects
+      </p>
+
+      <ol className="mt-6 border-l border-foreground/20 pl-5">
+        {t.stages.map((st, i) => (
+          <li key={i} className="relative pb-7 last:pb-2">
+            <span className="num absolute -left-[31px] top-0 flex h-5 w-5 items-center justify-center rounded-full border border-foreground/40 bg-background text-[10.5px]">{i + 1}</span>
+            <h2 className="text-[17px] font-semibold leading-tight">{st.title}</h2>
+            {st.goal && <p className="mt-1 text-[14px] leading-snug text-muted-foreground">{st.goal}</p>}
+            <ol className="mt-2.5 space-y-1">
+              {st.concepts.map((c, k) => (
+                <li key={c.id} className="grid grid-cols-[28px_1fr] text-[14.5px]">
+                  <span className="num text-[11.5px] leading-[22px] text-muted-foreground">
+                    {i + 1}.{k + 1}
+                  </span>
+                  {c.label}
+                </li>
+              ))}
+            </ol>
+            <p className="mt-2.5 text-[13px] text-muted-foreground">
+              <span className="font-semibold text-foreground">Stage test</span> · a few questions on new cases, no hints
+            </p>
+            {st.project.brief && (
+              <p className="mt-1.5 rounded-md border border-border bg-card px-3 py-2 text-[13px] leading-snug">
+                <span className="label mr-1.5">Project</span>
+                {st.project.brief}
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-4 flex flex-wrap items-center gap-4">
+        <Button
+          size="lg"
+          disabled={starting}
+          onClick={async () => {
+            setStarting(true)
+            await act('POST', `learn/topics/${t.id}/begin`)
+            setStarting(false)
+          }}
+        >
+          <Play className="h-4 w-4" />
+          {starting ? 'Preparing lesson 1…' : 'Start lesson 1'}
+        </Button>
+        <DeleteTopic topic={t} onDone={onBack} />
+      </div>
+    </div>
   )
 }

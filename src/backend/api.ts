@@ -10,10 +10,10 @@ import { WEEKLY_CHALLENGES, COMMUNITIES, type Challenge } from '@/data/catalog'
 import { BEST_TIMES, MINUTES_OPTIONS, rulesPlan, type Intake, type Planner } from './planner'
 import { CAUSES, COMMITMENT_TRIGGERS, STAKE_AMOUNTS } from '@/data/commitments'
 import type { Tutor } from './learn'
-import { deleteTopic, learnSnapshot, projectTitle, sendMessage, startTopic, submitProject, type LearnSnapshot } from './learn-api'
+import { beginTopic, deleteTopic, learnSnapshot, projectTitle, sendMessage, startTopic, submitProject, type LearnSnapshot } from './learn-api'
 
-export const FOCUS_AREAS = ['Mind', 'Body', 'Craft', 'Wealth', 'Network'] as const
-export type FocusArea = (typeof FOCUS_AREAS)[number]
+import { FOCUS_AREAS, MAX_AREAS, type FocusArea } from '@/data/areas'
+export { FOCUS_AREAS, type FocusArea }
 
 export type Ctx = {
   db: Db
@@ -44,7 +44,8 @@ export type ApiResponse = { status: number; body: unknown; setCookie?: string }
 // ── Snapshot: everything the client renders ──────────────────────────
 
 export type Snapshot = {
-  user: { id: string; name: string; email: string; focus: FocusArea; createdAt: number }
+  /** focus is the first of areas: the member's main area. */
+  user: { id: string; name: string; email: string; focus: FocusArea; areas: FocusArea[]; createdAt: number }
   serverNow: number
   today: string
   points: { total: number; self: number; verified: number; penalties: number; rank: number }
@@ -157,6 +158,7 @@ type UserRow = {
   email: string
   name: string
   focus: FocusArea
+  areas: string
   tz_offset: number
   created_at: number
   show_in_rankings: number
@@ -181,7 +183,7 @@ async function currentUser(ctx: Ctx, req: ApiRequest): Promise<UserRow | null> {
   if (!token) return null
   return (
     ctx.db.get<UserRow>(
-      `SELECT u.id, u.email, u.name, u.focus, u.tz_offset, u.created_at, u.show_in_rankings, u.friend_code
+      `SELECT u.id, u.email, u.name, u.focus, u.areas, u.tz_offset, u.created_at, u.show_in_rankings, u.friend_code
        FROM sessions s JOIN users u ON u.id = s.user_id
        WHERE s.token_hash = ? AND s.expires_at > ?`,
       await sha256(token),
@@ -638,7 +640,7 @@ function snapshot(ctx: Ctx, u: UserRow): Snapshot {
   const scores = all.map((r) => R.rankPoints({ self: Number(r.self), verified: Number(r.verified), penalties: Number(r.penalties) }))
 
   return {
-    user: { id: u.id, name: u.name, email: u.email, focus: u.focus, createdAt: Number(u.created_at) },
+    user: { id: u.id, name: u.name, email: u.email, focus: u.focus, areas: memberAreas(u), createdAt: Number(u.created_at) },
     serverNow: now,
     today: t,
     points,
@@ -768,24 +770,27 @@ async function signup(ctx: Ctx, req: ApiRequest): Promise<ApiResponse> {
     throw new HttpError(400, 'Password must be at least 8 characters.')
   }
   const name = str(req.body, 'name', 1, 40, 'Name')
-  const focus = oneOf(req.body, 'focus', FOCUS_AREAS)
+  // Several areas ({areas: [...]}), or one ({focus}) from older clients.
+  const areas = field(req.body, 'areas') !== undefined ? readAreas(req.body) : [oneOf(req.body, 'focus', FOCUS_AREAS)]
+  const focus = areas[0]
   if (ctx.db.get('SELECT 1 AS x FROM users WHERE email = ?', email)) {
     throw new HttpError(409, 'An account with this email already exists. Log in instead.')
   }
   const id = randomId()
   const tz = Math.max(-840, Math.min(840, Math.round(req.tzOffset || 0)))
   ctx.db.run(
-    'INSERT INTO users (id, email, name, focus, password_hash, tz_offset, created_at, friend_code) VALUES (?, ?, ?, ?, ?, ?, ?, upper(hex(randomblob(4))))',
+    'INSERT INTO users (id, email, name, focus, areas, password_hash, tz_offset, created_at, friend_code) VALUES (?, ?, ?, ?, ?, ?, ?, ?, upper(hex(randomblob(4))))',
     id,
     email,
     name,
     focus,
+    JSON.stringify(areas),
     await ctx.hasher.hash(password),
     tz,
     ctx.now()
   )
   const cookie = await startSession(ctx, id)
-  const u = ctx.db.get<UserRow>('SELECT id, email, name, focus, tz_offset, created_at, show_in_rankings, friend_code FROM users WHERE id = ?', id)!
+  const u = ctx.db.get<UserRow>('SELECT id, email, name, focus, areas, tz_offset, created_at, show_in_rankings, friend_code FROM users WHERE id = ?', id)!
   return { status: 201, body: { snapshot: snapshot(ctx, u) } satisfies ApiOk, setCookie: cookie }
 }
 
@@ -1069,8 +1074,39 @@ const unfollow: Authed = (ctx, u, _body, [id]) => {
 
 const updateSettings: Authed = (ctx, u, body) => {
   const v = field(body, 'showInRankings')
-  if (typeof v !== 'boolean') throw new HttpError(400, 'showInRankings must be true or false.')
-  ctx.db.run('UPDATE users SET show_in_rankings = ? WHERE id = ?', v ? 1 : 0, u.id)
+  const hasAreas = field(body, 'areas') !== undefined
+  if (v === undefined && !hasAreas) throw new HttpError(400, 'Nothing to change.')
+  if (v !== undefined) {
+    if (typeof v !== 'boolean') throw new HttpError(400, 'showInRankings must be true or false.')
+    ctx.db.run('UPDATE users SET show_in_rankings = ? WHERE id = ?', v ? 1 : 0, u.id)
+  }
+  if (hasAreas) {
+    const areas = readAreas(body)
+    ctx.db.run('UPDATE users SET focus = ?, areas = ? WHERE id = ?', areas[0], JSON.stringify(areas), u.id)
+    // The snapshot after this write is built from this row.
+    u.focus = areas[0]
+    u.areas = JSON.stringify(areas)
+    return 'Your areas are saved.'
+  }
+}
+
+/** 1 to MAX_AREAS distinct areas, the main one first. */
+function readAreas(body: unknown): FocusArea[] {
+  const raw = field(body, 'areas')
+  if (!Array.isArray(raw)) throw new HttpError(400, 'Pick at least one area.')
+  const areas = [...new Set(raw)].filter((a): a is FocusArea => (FOCUS_AREAS as readonly unknown[]).includes(a))
+  if (areas.length !== raw.length || areas.length === 0) throw new HttpError(400, 'Pick at least one area from the list.')
+  if (areas.length > MAX_AREAS) throw new HttpError(400, `Pick up to ${MAX_AREAS} areas.`)
+  return areas
+}
+
+function memberAreas(u: UserRow): FocusArea[] {
+  try {
+    const a = (JSON.parse(u.areas || '[]') as unknown[]).filter((x): x is FocusArea => (FOCUS_AREAS as readonly unknown[]).includes(x))
+    return a.length ? a : [u.focus]
+  } catch {
+    return [u.focus]
+  }
 }
 
 const likePost: Authed = (ctx, u, _body, [postId]) => {
@@ -1127,7 +1163,7 @@ async function createPlan(ctx: Ctx, u: UserRow, body: unknown): Promise<ApiRespo
       return v as number
     })(),
     bestTime: oneOf(body, 'bestTime', BEST_TIMES),
-    focus: u.focus,
+    focus: memberAreas(u).join(', '),
   }
 
   let draft = ctx.planner ? await ctx.planner(intake).catch(() => null) : null
@@ -1221,7 +1257,12 @@ export async function handle(ctx: Ctx, req: ApiRequest): Promise<ApiResponse> {
       const notice = await startTopic(ctx, user, req.body)
       return { status: 200, body: { snapshot: snapshot(ctx, user), notice } satisfies ApiOk }
     }
-    const msg = req.method === 'POST' ? path.match(/^learn\/topics\/([\w-]+)\/messages$/) : null
+    const begin = req.method === 'POST' ? path.match(/^learn\/topics\/([\w-]+)\/begin$/) : null
+  if (begin) {
+    await beginTopic(ctx, user, begin[1])
+    return { status: 200, body: { snapshot: snapshot(ctx, user) } satisfies ApiOk }
+  }
+  const msg = req.method === 'POST' ? path.match(/^learn\/topics\/([\w-]+)\/messages$/) : null
     if (msg) {
       await sendMessage(ctx, user, msg[1], req.body)
       return { status: 200, body: { snapshot: snapshot(ctx, user) } satisfies ApiOk }

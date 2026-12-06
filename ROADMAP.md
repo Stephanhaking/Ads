@@ -31,7 +31,13 @@ Focus Layer can later add `measured` entries without changing the data model.
 - Journey journal, monthly seasons (world and friends boards), season marks and the "Verified 1%" mark.
 - Learn (Dec 2026): self-study inside The 1%, with tutor conversation, canvas, knowledge map
   with fading and reviews, levels gated by peer-reviewed projects, AI tutor for any subject and
-  one built-in course. Next for Learn: voice, more built-in courses, translations of the
+  one built-in course.
+- Dec 2026, after the first review: plain growth areas (Study, University, Coding, Business...),
+  several per member; Learn starts from the member's own description, shows the program first,
+  teaches before it asks, and tests each stage. Second built-in course: YouTube automation theory.
+- Later for Learn: feedback on real work (Claude can read an image of a thumbnail or an ad and
+  critique it), and current information for fast-changing business models (web search), once the
+  tutor is tested with real members. Next for Learn: voice, more built-in courses, translations of the
   built-in course, Focus Layer hours per topic.
 
 ## Next

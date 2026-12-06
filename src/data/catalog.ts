@@ -1,12 +1,13 @@
 // Product catalog: communities, weekly challenges and achievements. This is
 // content the product ships with, not user data. Member counts come from the database.
+import type { FocusArea } from './areas'
 
 export type Community = {
   id: string
   name: string
   tagline: string
   description: string
-  category: 'Mind' | 'Body' | 'Craft' | 'Wealth' | 'Network'
+  category: FocusArea
   weeklyTopic: string
 }
 
@@ -16,7 +17,7 @@ export type Challenge = {
   title: string
   prompt: string
   description: string
-  category: 'Mind' | 'Body' | 'Craft' | 'Wealth' | 'Network'
+  category: FocusArea
   difficulty: 'Foundation' | 'Growth' | 'Edge' | 'Outlier'
   pointsReward: number
   durationDays: number
@@ -36,7 +37,7 @@ export const COMMUNITIES: Community[] = [
     tagline: 'Win the first hour, win the day.',
     description:
       'A community for people serious about reclaiming their mornings. Cold exposure, early light, no phone before sunrise. We trade proof, not talk.',
-    category: 'Body',
+    category: 'Fitness',
     weeklyTopic: '30 days of 5AM with no snooze',
   },
   {
@@ -45,7 +46,7 @@ export const COMMUNITIES: Community[] = [
     tagline: '90-minute blocks. No exceptions.',
     description:
       'For builders, writers, and engineers who treat focus like a currency. We log deep-work hours weekly and ship one project per cycle.',
-    category: 'Craft',
+    category: 'Career',
     weeklyTopic: 'Ship a public artifact by Sunday',
   },
   {
@@ -54,7 +55,7 @@ export const COMMUNITIES: Community[] = [
     tagline: 'Train the body. Harden the mind.',
     description:
       'Strength training, Zone 2 cardio, sauna, and breathwork. We treat the body as the substrate of every other performance.',
-    category: 'Body',
+    category: 'Fitness',
     weeklyTopic: '3 strength + 2 Zone 2 sessions',
   },
   {
@@ -63,7 +64,7 @@ export const COMMUNITIES: Community[] = [
     tagline: 'Asymmetric bets, slow money.',
     description:
       'Investors who think in decades. We discuss index strategy, ownership, and the boring math that makes millionaires out of ordinary income.',
-    category: 'Wealth',
+    category: 'Money',
     weeklyTopic: 'Audit one expense that compounds against you',
   },
   {
@@ -72,7 +73,7 @@ export const COMMUNITIES: Community[] = [
     tagline: 'Depth over breadth.',
     description:
       'A small-group community for people rebuilding intentional friendships. Weekly calls, monthly letters, no group chats allowed.',
-    category: 'Network',
+    category: 'Networking',
     weeklyTopic: 'Call one person you have not spoken to in 6 months',
   },
   {
@@ -90,7 +91,7 @@ export const COMMUNITIES: Community[] = [
     tagline: 'Public reps, every day.',
     description:
       'Builders shipping a public artifact every 24 hours. Code, writing, design, music — anything countable. The streak is the metric.',
-    category: 'Craft',
+    category: 'Career',
     weeklyTopic: '7 public posts in 7 days',
   },
   {
@@ -101,6 +102,60 @@ export const COMMUNITIES: Community[] = [
       'A meditation community for non-meditators. We start at 5 minutes a day and add one minute every week. No apps. No gurus.',
     category: 'Mind',
     weeklyTopic: '10 minutes of unguided sit, daily',
+  },
+  {
+    id: 'study-hall',
+    name: 'Study Hall',
+    tagline: 'Sit down. Open the book. Prove the hours.',
+    description:
+      'Students from secondary school to exams of every kind. Daily study blocks, past papers and honest marks. Ask for help, give help.',
+    category: 'Study',
+    weeklyTopic: 'Five 50-minute study blocks before Sunday',
+  },
+  {
+    id: 'campus',
+    name: 'Campus',
+    tagline: 'Grades, thesis, the next semester.',
+    description:
+      'University students keeping each other on track: lectures caught up, assignments in early, thesis chapters actually written.',
+    category: 'University',
+    weeklyTopic: 'Finish one assignment two days before it is due',
+  },
+  {
+    id: 'code-daily',
+    name: 'Code Every Day',
+    tagline: 'One commit a day. Real projects.',
+    description:
+      'From first lines to production apps. We share what we built, review each other and keep a daily commit streak.',
+    category: 'Coding',
+    weeklyTopic: 'Ship one small feature with a link to the code',
+  },
+  {
+    id: 'founders-room',
+    name: 'Founders Room',
+    tagline: 'Sell first. Then build.',
+    description:
+      'People starting and growing businesses: offers, first customers, numbers. Revenue screenshots beat plans.',
+    category: 'Business',
+    weeklyTopic: 'Talk to five potential customers',
+  },
+  {
+    id: 'creators-lab',
+    name: 'Creators Lab',
+    tagline: 'Upload. Measure. Improve.',
+    description:
+      'YouTube and social media creators, faceless channels included. We compare click-through rate and retention, swap thumbnail feedback and post on schedule.',
+    category: 'Content',
+    weeklyTopic: 'Publish two videos and share their 48-hour CTR',
+  },
+  {
+    id: 'language-exchange',
+    name: 'Language Exchange',
+    tagline: 'Speak badly today, well next year.',
+    description:
+      'Learners of any language. Daily practice, weekly voice notes and partners who speak the language you want.',
+    category: 'Languages',
+    weeklyTopic: 'Record a 2-minute voice note in your new language',
   },
 ]
 
@@ -131,7 +186,7 @@ export const WEEKLY_CHALLENGES: Challenge[] = [
     prompt: 'Find $100/month leaking out of your life and redirect it.',
     description:
       'Look at every recurring charge on your last three statements. Cancel or renegotiate the subscriptions and fees that do not pay you back. Move the savings into an ownership vehicle.',
-    category: 'Wealth',
+    category: 'Money',
     difficulty: 'Foundation',
     pointsReward: 220,
     durationDays: 7,
@@ -150,7 +205,7 @@ export const WEEKLY_CHALLENGES: Challenge[] = [
     prompt: 'Reach one person you have not spoken to in 6 months.',
     description:
       'No text. No DM. A real voice call, at least 15 minutes. Pick one person who mattered to you and reconnect. Loneliness is a tax; this week you stop paying it.',
-    category: 'Network',
+    category: 'Networking',
     difficulty: 'Foundation',
     pointsReward: 180,
     durationDays: 7,

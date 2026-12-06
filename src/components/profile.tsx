@@ -8,7 +8,9 @@ import { useStore, useSnapshot } from '@/lib/store'
 import { clockTime, earnedAchievements, rankOf } from '@/lib/derive'
 import { cn } from '@/lib/utils'
 import { Curve } from './curve'
-import { Button, Empty, PageTitle, RecordRow, Section, Tag } from './kit'
+import { Button, Empty, PageTitle, RecordRow, Section, Sheet, Tag } from './kit'
+import { AreaPicker } from './auth'
+import type { FocusArea } from '@/data/areas'
 import { EnergyMapSheet } from './energy-map'
 import { JourneySection } from './journey'
 import { VerifiedMark } from './brand'
@@ -26,7 +28,7 @@ export function ProfileScreen() {
   return (
     <div>
       <PageTitle
-        eyebrow={`${s.user.focus} · member since ${since}`}
+        eyebrow={`Member since ${since}`}
         title={
           <span className="inline-flex items-center gap-2">
             {s.user.name}
@@ -34,6 +36,7 @@ export function ProfileScreen() {
           </span>
         }
       />
+      <AreasRow />
 
       <Section title="Where you are" aside={`tier ${rank.index + 1} of ${RANK_TIERS.length}`}>
         <Curve tier={rank.index} />
@@ -165,6 +168,45 @@ function Fact({ label, value }: { label: string; value: number }) {
     <div className="bg-card px-3.5 py-3">
       <dt className="text-[12px] text-muted-foreground">{label}</dt>
       <dd className="num mt-1.5 text-[24px] leading-none">{value}</dd>
+    </div>
+  )
+}
+
+/** The member's growth areas, editable. */
+function AreasRow() {
+  const s = useSnapshot()
+  const act = useStore((st) => st.act)
+  const busy = useStore((st) => st.busy)
+  const [open, setOpen] = useState(false)
+  const [draft, setDraft] = useState<FocusArea[]>(s.user.areas)
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-1.5">
+      {s.user.areas.map((a, i) => (
+        <Tag key={a} tone={i === 0 ? 'primary' : 'neutral'}>
+          {a}
+        </Tag>
+      ))}
+      <button
+        onClick={() => {
+          setDraft(s.user.areas)
+          setOpen(true)
+        }}
+        className="ml-1 text-[12.5px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+      >
+        Change areas
+      </button>
+      <Sheet open={open} onClose={() => setOpen(false)} title="Your areas">
+        <AreaPicker value={draft} onChange={setDraft} />
+        <Button
+          className="mt-4 w-full"
+          disabled={busy || draft.length === 0}
+          onClick={async () => {
+            if (await act('PATCH', 'settings', { areas: draft })) setOpen(false)
+          }}
+        >
+          Save
+        </Button>
+      </Sheet>
     </div>
   )
 }

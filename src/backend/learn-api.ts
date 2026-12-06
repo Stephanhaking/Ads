@@ -21,7 +21,7 @@ import {
   type Roadmap,
   type TutorTurn,
 } from './learn'
-import { COURSES, builtinTurn, findCourse, initialBuiltinState, type BuiltinState } from './courses'
+import { COURSES, builtinTurn, findCourse, initialBuiltinState, matchCourse, readBuiltinState, testPassed, type Course } from './courses'
 
 type Member = { id: string }
 
@@ -44,6 +44,8 @@ export type LearnTopic = {
     goal: string
     concepts: { id: string; label: string; mastery: number; status: ConceptState['status']; due: boolean }[]
     project: { brief: string; status: 'none' | 'pending' | 'validated' | 'rejected' }
+    /** Latest stage test (built-in courses; the AI tutor tests in the conversation). */
+    test: { score: number; total: number; passed: boolean } | null
   }[]
   messages: { id: number; role: 'tutor' | 'member'; text: string; canvas: Canvas | null; createdAt: number }[]
 }
@@ -102,7 +104,8 @@ function conceptStates(roadmap: Roadmap, rows: Map<string, MasteryRow>, now: num
   return roadmap.stages.flatMap((st, stage) =>
     st.concepts.map((c) => {
       const row = rows.get(c.id)
-      const mastery = row ? effectiveMastery(row, now) : 0
+      // Whole points: a few seconds of fading must not undo what was just mastered.
+      const mastery = row ? Math.round(effectiveMastery(row, now)) : 0
       return { id: c.id, label: c.label, stage, mastery, status: conceptStatus(mastery, Boolean(row)), due: row ? isDue(row, now) : false }
     })
   )
@@ -134,6 +137,7 @@ export function learnSnapshot(ctx: Ctx, u: Member): LearnSnapshot {
       )
       return p?.status ?? 'none'
     })
+    const tests = t.engine === 'builtin' ? readBuiltinState(t.state).tests : {}
     const mastered = concepts.filter((c) => c.status === 'mastered').length
     const lvl = topicLevel(concepts.length ? mastered / concepts.length : 0, projects.filter((p) => p === 'validated').length, projects.length)
     const messages = ctx.db
@@ -163,6 +167,7 @@ export function learnSnapshot(ctx: Ctx, u: Member): LearnSnapshot {
           .filter((c) => c.stage === i)
           .map((c) => ({ id: c.id, label: c.label, mastery: Math.round(c.mastery), status: c.status, due: c.due })),
         project: { brief: st.project, status: projects[i] },
+        test: tests[i] ? { ...tests[i], passed: testPassed(tests[i]) } : null,
       })),
       messages,
     }
@@ -188,7 +193,7 @@ export function learnSnapshot(ctx: Ctx, u: Member): LearnSnapshot {
 // ── Tutor turns ──────────────────────────────────────────────────────
 
 const OPENING_FALLBACK = (r: Roadmap) =>
-  `Your roadmap for ${r.title} is ready: ${r.stages.length} stages, from ${r.stages[0].title.toLowerCase()} to ${r.stages[r.stages.length - 1].title.toLowerCase()}. Before we start, tell me what you already know about ${r.stages[0].concepts[0].label.toLowerCase()}.`
+  `Let us start ${r.title}. Stage 1 is “${r.stages[0].title}”, beginning with ${r.stages[0].concepts[0].label}. Say “go” and I will explain it.`
 
 /** Runs one tutor turn. Returns the turn and the next built-in state (unchanged for the AI tutor). */
 async function runTurn(ctx: Ctx, topic: TopicRow, roadmap: Roadmap, message: string | null): Promise<{ turn: TutorTurn; state: string } | null> {
@@ -210,7 +215,7 @@ async function runTurn(ctx: Ctx, topic: TopicRow, roadmap: Roadmap, message: str
   }
   // Built-in courses keep working without the AI (or when it fails).
   if (course) {
-    const state = { ...initialBuiltinState(), ...(JSON.parse(topic.state || '{}') as Partial<BuiltinState>) }
+    const state = readBuiltinState(topic.state)
     const due = new Set(concepts.filter((c) => c.due).map((c) => c.id))
     const out = builtinTurn(course, state, concepts, due, message)
     return { turn: out.turn, state: JSON.stringify(out.state) }
@@ -260,58 +265,68 @@ function saveTurn(ctx: Ctx, topic: TopicRow, message: string | null, result: { t
 
 // ── Endpoints ────────────────────────────────────────────────────────
 
-/** Starts a built-in course ({courseId}) or any subject ({subject, goal, background}) with the AI tutor. */
+/**
+ * Creates a topic from what the member wants to learn ({subject, goal, background}) and writes its
+ * program. With the AI tutor, Claude writes it for any subject; without it, the subject has to match
+ * a built-in course. Nothing is taught yet: the member reads the program first, then begins.
+ */
 export async function startTopic(ctx: Ctx, u: Member, body: unknown): Promise<string> {
   const n = ctx.db.get<{ n: number }>('SELECT COUNT(*) AS n FROM learn_topics WHERE user_id = ?', u.id)
   if (Number(n?.n) >= LEARN_LIMITS.maxTopics) throw new HttpError(429, `You can have up to ${LEARN_LIMITS.maxTopics} topics. Remove one to start another.`)
 
   let roadmap: Roadmap
-  let courseId: string | null = null
+  let course: Course | undefined
   if (field(body, 'courseId') !== undefined) {
-    const course = findCourse(String(field(body, 'courseId')))
+    course = findCourse(String(field(body, 'courseId')))
     if (!course) throw new HttpError(404, 'That course does not exist.')
-    if (ctx.db.get('SELECT 1 AS x FROM learn_topics WHERE user_id = ? AND course_id = ?', u.id, course.id)) {
-      throw new HttpError(409, 'You already started this course.')
-    }
-    roadmap = course.roadmap
-    courseId = course.id
   } else {
-    if (!ctx.tutor) throw new HttpError(503, 'Learning any subject needs the AI tutor, which is off on this server. Start a built-in course instead.')
-    const subject = str(body, 'subject', 2, 200, 'Subject')
+    const subject = str(body, 'subject', 2, 200, 'What you want to learn')
     const goal = typeof field(body, 'goal') === 'string' ? str(body, 'goal', 0, 500, 'Goal') : ''
     const background = typeof field(body, 'background') === 'string' ? str(body, 'background', 0, 500, 'Background') : ''
-    const r = await ctx.tutor.plan({ subject, goal, background })
-    if (!r) throw new HttpError(503, 'The tutor could not write a roadmap right now. Try again in a moment.')
-    roadmap = r
+    if (!ctx.tutor) {
+      course = matchCourse(`${subject} ${goal}`)
+      if (!course) {
+        throw new HttpError(
+          503,
+          `The AI tutor is off here, so only these subjects can be taught: ${COURSES.map((c) => c.roadmap.title).join('; ')}. With the AI tutor on, any subject works.`
+        )
+      }
+    }
+    if (!course) {
+      const r = await ctx.tutor!.plan({ subject, goal, background })
+      if (!r) throw new HttpError(503, 'The tutor could not write your program right now. Try again in a moment.')
+      roadmap = r
+    }
+  }
+  if (course) {
+    if (ctx.db.get('SELECT 1 AS x FROM learn_topics WHERE user_id = ? AND course_id = ?', u.id, course.id)) {
+      throw new HttpError(409, `You already have “${course.roadmap.title}” in your learning space.`)
+    }
+    roadmap = course.roadmap
   }
 
   const now = ctx.now()
-  const topic: TopicRow = {
-    id: randomId(),
-    user_id: u.id,
-    course_id: courseId,
-    engine: ctx.tutor ? 'ai' : 'builtin',
-    roadmap: JSON.stringify(roadmap),
-    state: JSON.stringify(initialBuiltinState()),
-    seconds: 0,
-    last_message_at: null,
-    created_at: now,
-    updated_at: now,
-  }
   ctx.db.run(
     'INSERT INTO learn_topics (id, user_id, course_id, engine, roadmap, state, seconds, last_message_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 0, NULL, ?, ?)',
-    topic.id,
+    randomId(),
     u.id,
-    topic.course_id,
-    topic.engine,
-    topic.roadmap,
-    topic.state,
+    course?.id ?? null,
+    course && !ctx.tutor ? 'builtin' : 'ai',
+    JSON.stringify(roadmap!),
+    JSON.stringify(initialBuiltinState()),
     now,
     now
   )
-  const opening = await runTurn(ctx, topic, roadmap, null)
-  if (opening) saveTurn(ctx, topic, null, opening)
-  return `${roadmap.title}: your roadmap is ready.`
+  return `Your program for ${roadmap!.title} is ready.`
+}
+
+/** The first lesson, once the member has read the program. */
+export async function beginTopic(ctx: Ctx, u: Member, topicId: string): Promise<void> {
+  const topic = ownTopic(ctx, u, topicId)
+  if (ctx.db.get('SELECT 1 AS x FROM learn_messages WHERE topic_id = ?', topic.id)) throw new HttpError(409, 'This topic has already started.')
+  const opening = await runTurn(ctx, topic, JSON.parse(topic.roadmap) as Roadmap, null)
+  if (!opening) throw new HttpError(503, 'The tutor is unavailable right now. Try again in a moment.')
+  saveTurn(ctx, topic, null, opening)
 }
 
 export async function sendMessage(ctx: Ctx, u: Member, topicId: string, body: unknown): Promise<void> {

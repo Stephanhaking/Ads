@@ -1,14 +1,15 @@
 // Built-in courses and the tutor that teaches them without an AI.
-// It follows the same method as the AI tutor: try first (diagnosis), teach with the
-// canvas only when needed, check with a question, then ask for an explanation in the
-// member's own words. Reviews come back when a concept starts to fade.
+// It follows the same method as the AI tutor: teach one idea with the canvas, check it
+// with a question, ask for an explanation in the member's own words, and close each
+// stage with a short test. Reviews come back when a concept starts to fade.
 
 import type { Canvas, ConceptState, Roadmap, TutorTurn } from './learn'
 import { MASTERED_AT } from './learn'
+import { YOUTUBE } from './course-youtube'
 
-type Question = { prompt: string } & ({ kind: 'number'; answer: number; tolerance: number } | { kind: 'choice'; options: string[]; answer: number })
+export type Question = { prompt: string } & ({ kind: 'number'; answer: number; tolerance: number } | { kind: 'choice'; options: string[]; answer: number })
 
-type Lesson = {
+export type Lesson = {
   conceptId: string
   teach: string
   canvas: Canvas
@@ -19,9 +20,12 @@ type Lesson = {
   /** Any one of these in the member's explanation shows they got the idea. */
   keywords: string[]
   modelExplanation: string
+  /** A different question on the same idea, asked in the stage test (no hints). */
+  test: Question & { why: string }
 }
 
-export type Course = { id: string; focus: string; blurb: string; roadmap: Roadmap; lessons: Lesson[] }
+/** keywords: words in what a member types that mean they want this course (used without the AI tutor). */
+export type Course = { id: string; focus: string; blurb: string; keywords: string[]; roadmap: Roadmap; lessons: Lesson[] }
 
 const round = (n: number) => Math.round(n)
 const years = [0, 5, 10, 15, 20, 25, 30]
@@ -30,7 +34,8 @@ const annuity = (yearly: number, r: number, t: number) => (t === 0 ? 0 : yearly 
 
 const MONEY: Course = {
   id: 'money-that-grows',
-  focus: 'Wealth',
+  focus: 'Money',
+  keywords: ['money', 'financ', 'interest', 'invest', 'saving', 'compound', 'inflation', 'dinheiro', 'juros', 'poupa', 'inflação', 'investi'],
   blurb: 'Compound interest, doubling time, saving monthly, inflation and fees. Six ideas that decide what your money becomes.',
   roadmap: {
     title: 'Money that grows',
@@ -79,6 +84,7 @@ const MONEY: Course = {
       explainPrompt: 'Now in your own words: what does simple interest pay interest on?',
       keywords: ['original', 'initial', 'principal', 'start', 'first', 'deposit', 'put in', 'same amount', 'inicial', 'capital', 'depositado'],
       modelExplanation: 'Simple interest is only paid on the amount you first put in, so it adds the same amount every year.',
+      test: { prompt: 'You put 2,000 at 4% simple interest for 5 years. How much interest do you earn in total?', kind: 'number', answer: 400, tolerance: 0.5, why: '2,000 × 0.04 = 80 a year, and 80 × 5 = 400.' },
     },
     {
       conceptId: 'compound-interest',
@@ -107,6 +113,7 @@ const MONEY: Course = {
       explainPrompt: 'In your own words: why does compound interest grow faster than simple interest?',
       keywords: ['interest on interest', 'interest on the interest', 'previous interest', 'reinvest', 'added to', 'bigger balance', 'on top', 'accumul', 'juros sobre juros', 'juros dos juros'],
       modelExplanation: 'Each year’s interest is added to the balance, so the next year you earn interest on the interest too.',
+      test: { prompt: 'You put 2,000 at 5% a year, compounded yearly, for 2 years. What is the final amount?', kind: 'number', answer: 2205, tolerance: 1, why: '2,000 × 1.05 = 2,100, then 2,100 × 1.05 = 2,205.' },
     },
     {
       conceptId: 'rule-of-72',
@@ -135,6 +142,7 @@ const MONEY: Course = {
       explainPrompt: 'How would you explain the rule of 72 to a friend in one sentence?',
       keywords: ['72', 'divide', 'double', 'dividir', 'dobrar', 'duplicar'],
       modelExplanation: 'Divide 72 by the yearly rate in percent and you get roughly how many years it takes to double.',
+      test: { prompt: 'At 6% a year, roughly how many years does it take to double your money?', kind: 'number', answer: 12, tolerance: 0.5, why: '72 ÷ 6 = 12 years.' },
     },
     {
       conceptId: 'monthly-contributions',
@@ -167,6 +175,7 @@ const MONEY: Course = {
       explainPrompt: 'In your own words: why can starting earlier beat saving more later?',
       keywords: ['time', 'early', 'earlier', 'longer', 'years to grow', 'more years', 'start', 'tempo', 'cedo', 'mais anos'],
       modelExplanation: 'Money put in early has more years to compound, so it can end up larger than more money put in later.',
+      test: { prompt: 'Both at 6% a year, both putting in 48,000 in total. A: 200 a month for 20 years. B: 400 a month for only the last 10 of those years. Who has more at the end? Answer A or B.', kind: 'choice', options: ['A', 'B'], answer: 0, why: 'A ends with about 88,000, B with about 63,000. A’s early deposits had more years to compound.' },
     },
     {
       conceptId: 'inflation',
@@ -186,6 +195,7 @@ const MONEY: Course = {
       explainPrompt: 'In your own words: what does a negative real return mean for your savings?',
       keywords: ['buy', 'purchasing', 'prices', 'less', 'value', 'lose', 'comprar', 'poder de compra', 'menos', 'perde'],
       modelExplanation: 'The number in the account grows, but prices grow faster, so the money buys less each year.',
+      test: { prompt: 'Your investment earns 8% a year and inflation is 3%. Roughly what is your real return, in percent?', kind: 'number', answer: 5, tolerance: 0.5, why: '8 − 3 = about 5% a year of real growth.' },
     },
     {
       conceptId: 'fees',
@@ -213,28 +223,53 @@ const MONEY: Course = {
       explainPrompt: 'In your own words: why does a small yearly fee matter so much over 30 years?',
       keywords: ['compound', 'every year', 'each year', 'adds up', 'grows', 'eat', 'lose', 'cost', 'todos os anos', 'acumula', 'composto'],
       modelExplanation: 'The fee is taken every year, so it compounds against you and the gap keeps growing.',
+      test: { prompt: 'A fund returns 9% a year before a 1.5% yearly fee. What yearly rate do you actually get, in percent?', kind: 'number', answer: 7.5, tolerance: 0.3, why: '9 − 1.5 = 7.5% a year.' },
     },
   ],
 }
 
-export const COURSES: Course[] = [MONEY]
+export const COURSES: Course[] = [MONEY, YOUTUBE]
 
 export const findCourse = (id: string | null | undefined) => COURSES.find((c) => c.id === id)
 
+/** The built-in course a member's own words ask for, if any ("I want to learn YouTube automation"). */
+export function matchCourse(text: string): Course | undefined {
+  const t = text.toLowerCase()
+  return COURSES.map((c) => ({ c, hits: c.keywords.filter((k) => t.includes(k)).length }))
+    .filter((x) => x.hits > 0)
+    .sort((a, b) => b.hits - a.hits)[0]?.c
+}
+
 // ── The built-in tutor ───────────────────────────────────────────────
+
+export type StageTest = { score: number; total: number }
+
+/** A stage test passes with two thirds or more right. */
+export const testPassed = (t: StageTest | undefined | null) => !!t && t.score * 3 >= t.total * 2
 
 export type BuiltinState = {
   conceptId: string | null
-  /** probe: try before teaching. ask: after teaching. explain: own words. review: a faded concept. done: all mastered. */
-  phase: 'probe' | 'ask' | 'explain' | 'review' | 'done'
+  /** ask: the check after teaching. explain: own words. review: a faded concept. test: the stage test. done: all mastered. */
+  phase: 'ask' | 'explain' | 'review' | 'test' | 'done'
   tries: number
-  announcedProjects: number[]
+  /** The stage test in progress: concepts still to ask and the score so far. */
+  test: { stage: number; queue: string[]; score: number; total: number; missed: string[] } | null
+  /** Latest result of each stage's test, by stage index. */
+  tests: Record<number, StageTest>
 }
 
-export const initialBuiltinState = (): BuiltinState => ({ conceptId: null, phase: 'probe', tries: 0, announcedProjects: [] })
+export const initialBuiltinState = (): BuiltinState => ({ conceptId: null, phase: 'ask', tries: 0, test: null, tests: {} })
 
-const HELP = /^\s*(hint|help|explain|show me|teach me|\?|i don'?t know|idk|no idea|não sei|nao sei|ajuda|explica|não percebi|nao percebi)\s*[.!?]*\s*$/i
-const SKIP = /^\s*(skip|pass|answer|show answer|salta|resposta)\s*[.!?]*\s*$/i
+/** Reads a stored state, including ones saved by older versions (which started with a "probe" phase). */
+export function readBuiltinState(json: string | null): BuiltinState {
+  const raw = { ...initialBuiltinState(), ...(JSON.parse(json || '{}') as Partial<BuiltinState> & { phase?: string }) }
+  if (!['ask', 'explain', 'review', 'test', 'done'].includes(raw.phase)) raw.phase = 'ask'
+  if (raw.phase === 'test' && !raw.test) raw.phase = 'ask'
+  return raw as BuiltinState
+}
+
+const HELP = /^\s*(hint|help|explain|explain again|show me|teach me|\?|i don'?t know|idk|no idea|não sei|nao sei|ajuda|dica|explica|não percebi|nao percebi)\s*[.!?]*\s*$/i
+const SKIP = /^\s*(skip|pass|answer|show answer|salta|resposta|mostra a resposta)\s*[.!?]*\s*$/i
 
 /** First number in free text: "1,210", "1 210", "−2%", "about 9 years". */
 export function parseNumber(text: string): number | null {
@@ -253,24 +288,29 @@ function grade(q: Question, text: string): boolean | null {
     const n = parseNumber(text)
     return n === null ? null : Math.abs(n - q.answer) <= q.tolerance
   }
-  const t = text.trim().toLowerCase()
-  const letter = t.match(/^\(?([ab])\)?(\b|$)/)
-  if (letter) return letter[1].charCodeAt(0) - 97 === q.answer
-  const hit = q.options.findIndex((o) => t.includes(o.toLowerCase()))
+  const t = text.trim()
+  // "b", "B.", "(a)" on their own; then a capital A or B inside a sentence ("I think B"); then the option's words.
+  const letter = t.match(/^\(?([abAB])\)?[\s.!)]*$/) ?? t.match(/\b([AB])\b/)
+  if (letter) return letter[1].toLowerCase().charCodeAt(0) - 97 === q.answer
+  const hit = q.options.findIndex((o) => o.length > 1 && t.toLowerCase().includes(o.toLowerCase()))
   return hit === -1 ? null : hit === q.answer
 }
 
-const ask = (l: Lesson) => l.question.prompt
+const needAnswer = (q: Question) => (q.kind === 'number' ? 'I need a number for this one.' : 'Answer A or B.')
 
 /** Next concept to work on: a faded one first, then the first one not yet mastered. */
-function pickNext(course: Course, concepts: ConceptState[], due: Set<string>, exclude: string | null) {
+function pickNext(concepts: ConceptState[], due: Set<string>, exclude: string | null) {
   const review = concepts.find((c) => due.has(c.id) && c.id !== exclude)
-  if (review) return { id: review.id, phase: 'review' as const }
+  if (review) return { id: review.id, phase: 'review' as const, fresh: false }
   const next = concepts.find((c) => c.mastery < MASTERED_AT && c.id !== exclude)
-  if (next) return { id: next.id, phase: (next.status === 'new' ? 'probe' : 'ask') as BuiltinState['phase'] }
+  if (next) return { id: next.id, phase: 'ask' as const, fresh: next.status === 'new' }
   return null
 }
 
+/**
+ * One turn of the built-in tutor. The method: teach one idea (with the canvas), check it with a
+ * question, have the member explain it back, and close each stage with a short test without hints.
+ */
 export function builtinTurn(
   course: Course,
   state: BuiltinState,
@@ -280,69 +320,117 @@ export function builtinTurn(
 ): { turn: TutorTurn; state: BuiltinState } {
   const lesson = (id: string | null) => course.lessons.find((l) => l.conceptId === id)
   const label = (id: string) => concepts.find((c) => c.id === id)?.label ?? id
-  const s: BuiltinState = { ...state, announcedProjects: [...state.announcedProjects] }
+  const stageOf = (id: string) => concepts.find((c) => c.id === id)?.stage ?? 0
+  const s: BuiltinState = { ...state, tests: { ...state.tests }, test: state.test ? { ...state.test, queue: [...state.test.queue], missed: [...state.test.missed] } : null }
   const out: string[] = []
   let canvas: Canvas | null = null
   const assessments: TutorTurn['assessments'] = []
+  const reply = () => ({ turn: { reply: out.join('\n\n'), canvas, assessments }, state: s })
 
-  /** Moves to the next concept and appends its opening line. */
-  const advance = (afterMastered: string | null) => {
-    // Mastery after this turn's assessments, so the concept just finished is not picked again.
-    const updated = concepts.map((c) => (c.id === afterMastered ? { ...c, mastery: Math.max(c.mastery, MASTERED_AT) } : c))
-    const stageOf = (id: string) => concepts.find((c) => c.id === id)?.stage ?? 0
-    if (afterMastered) {
-      const st = stageOf(afterMastered)
+  const teach = (l: Lesson, lead: string) => {
+    out.push(`${lead}\n\n${l.teach}`)
+    canvas = l.canvas
+    out.push(`Check: ${l.question.prompt}`)
+  }
+
+  const askTest = () => {
+    const t = s.test!
+    s.conceptId = t.queue[0]
+    out.push(`Question ${t.total - t.queue.length + 1} of ${t.total}: ${lesson(t.queue[0])!.test.prompt}`)
+  }
+
+  /** Moves on: the stage test if a stage was just completed, else the next concept. */
+  const advance = (finished: string | null) => {
+    // Mastery after this turn, so the concept just finished is not picked again.
+    const updated = concepts.map((c) => (c.id === finished ? { ...c, mastery: Math.max(c.mastery, MASTERED_AT) } : c))
+    s.tries = 0
+    if (finished) {
+      const st = stageOf(finished)
+      const ids = updated.filter((c) => c.stage === st).map((c) => c.id)
       const stageDone = updated.filter((c) => c.stage === st).every((c) => c.mastery >= MASTERED_AT)
-      if (stageDone && !s.announcedProjects.includes(st)) {
-        s.announcedProjects.push(st)
-        out.push(
-          `You have covered “${course.roadmap.stages[st].title}”. Its project is in your map: do it for real and submit it. When two members approve it, this stage counts as verified.`
-        )
+      if (stageDone && !testPassed(s.tests[st])) {
+        s.test = { stage: st, queue: ids, score: 0, total: ids.length, missed: [] }
+        s.phase = 'test'
+        out.push(`That covers “${course.roadmap.stages[st].title}”. Now a short test to check it really stuck: ${ids.length} questions, new numbers, no hints.`)
+        askTest()
+        return
       }
     }
-    const next = pickNext(course, updated, due, afterMastered)
+    const next = pickNext(updated, due, finished)
     if (!next) {
       s.conceptId = null
       s.phase = 'done'
-      s.tries = 0
-      out.push('That is every concept in this course. Finish the projects, and come back when I flag a review: that is what keeps it in your head.')
+      out.push('That is every idea in this course. Do the projects in your map, and come back when I flag a review: that is what keeps it in your head.')
       return
     }
     s.conceptId = next.id
     s.phase = next.phase
-    s.tries = 0
     const l = lesson(next.id)!
-    if (next.phase === 'review') out.push(`Quick review of ${label(next.id)}, before it fades: ${ask(l)}`)
-    else if (next.phase === 'probe') out.push(`Next: ${label(next.id)}. Try this before I explain anything: ${ask(l)}`)
-    else {
-      out.push(`Back to ${label(next.id)}. ${l.teach}`)
-      canvas = l.canvas
-      out.push(ask(l))
-    }
+    if (next.phase === 'review') out.push(`Quick review of ${label(next.id)}, before it fades: ${l.question.prompt}`)
+    else teach(l, next.fresh ? `Next: ${label(next.id)}.` : `Back to ${label(next.id)}.`)
   }
 
   if (message === null || !s.conceptId || s.phase === 'done') {
     if (message === null) {
       out.push(
-        `Welcome to ${course.roadmap.title}. I teach one idea at a time, and I start by letting you try, so I know what you already know. Type “hint” when you are stuck.`
+        `Welcome to ${course.roadmap.title}. This is how it works: I explain one idea at a time, with a picture when it helps. Then I ask you a question to check it, and you explain it back in your own words. Each stage ends with a short test. Type “hint” when you are stuck.`
       )
-    } else if (s.phase === 'done') {
-      // Something may have faded since; otherwise there is nothing new.
-      if (!pickNext(course, concepts, due, null)) {
-        out.push('You have mastered everything in this course for now. Submit the projects in your map, and come back when a review is due.')
-        return { turn: { reply: out.join('\n\n'), canvas: null, assessments }, state: s }
-      }
+    } else if (!pickNext(concepts, due, null)) {
+      out.push('You have mastered everything in this course for now. Do the projects in your map, and come back when a review is due.')
+      return reply()
     }
     advance(null)
-    return { turn: { reply: out.join('\n\n'), canvas, assessments }, state: s }
+    return reply()
   }
 
   const l = lesson(s.conceptId)!
   const text = message.trim()
 
+  if (s.phase === 'test' && s.test) {
+    const q = l.test
+    if (HELP.test(text)) {
+      out.push('This is the test, so no hints this time. Give your best answer, or type “skip”.')
+      return reply()
+    }
+    const ok = SKIP.test(text) ? false : grade(q, text)
+    if (ok === null) {
+      out.push(`${needAnswer(q)} Or type “skip”.`)
+      return reply()
+    }
+    const t = s.test
+    if (ok) {
+      t.score++
+      assessments.push({ conceptId: l.conceptId, result: 'correct' })
+      out.push(`Right. ${q.why}`)
+    } else {
+      t.missed.push(l.conceptId)
+      assessments.push({ conceptId: l.conceptId, result: 'wrong' })
+      out.push(`Not this one. ${q.why}`)
+    }
+    t.queue.shift()
+    if (t.queue.length) {
+      askTest()
+      return reply()
+    }
+    s.tests[t.stage] = { score: t.score, total: t.total }
+    s.test = null
+    if (testPassed(s.tests[t.stage])) {
+      out.push(
+        `Stage test: ${t.score} of ${t.total}. Passed. The project for “${course.roadmap.stages[t.stage].title}” is open in your map: do it for real and submit it. When two members approve it, this stage counts as verified.` +
+          (t.missed.length ? ` First, one more go at what you missed.` : '')
+      )
+    } else {
+      out.push(
+        `Stage test: ${t.score} of ${t.total}. You need ${Math.ceil((t.total * 2) / 3)} to pass. We go back over ${t.missed.map(label).join(' and ')}, then you take the test again.`
+      )
+    }
+    advance(null)
+    return reply()
+  }
+
   if (s.phase === 'explain') {
-    const t = text.toLowerCase()
-    const got = l.keywords.some((k) => t.includes(k.toLowerCase())) && text.length >= 12
+    const low = text.toLowerCase()
+    const got = l.keywords.some((k) => low.includes(k.toLowerCase())) && text.length >= 12
     if (got) {
       assessments.push({ conceptId: l.conceptId, result: 'explained' })
       out.push(`That is it. ${l.modelExplanation}`)
@@ -355,16 +443,17 @@ export function builtinTurn(
       out.push(`Here is one way to say it: ${l.modelExplanation} We will come back to it.`)
       advance(null)
     }
-    return { turn: { reply: out.join('\n\n'), canvas, assessments }, state: s }
+    return reply()
   }
 
-  // probe, ask or review: a question is open.
+  // ask or review: a check question is open.
   if (HELP.test(text)) {
+    out.push(`Let me put it another way. ${l.hint}`)
     out.push(l.teach)
     canvas = l.canvas
-    out.push(`Now try: ${ask(l)}`)
+    out.push(`Now try: ${l.question.prompt}`)
     s.phase = 'ask'
-    return { turn: { reply: out.join('\n\n'), canvas, assessments }, state: s }
+    return reply()
   }
   if (SKIP.test(text)) {
     out.push(`The answer: ${l.why}`)
@@ -372,17 +461,13 @@ export function builtinTurn(
     s.phase = 'explain'
     s.tries = 0
     out.push(l.explainPrompt)
-    return { turn: { reply: out.join('\n\n'), canvas, assessments }, state: s }
+    return reply()
   }
 
   const ok = grade(l.question, text)
   if (ok === null) {
-    out.push(
-      l.question.kind === 'number'
-        ? 'I need a number for this one. Type “hint” if you are stuck, or “skip” to see the answer.'
-        : 'Answer A or B. Type “hint” if you are stuck.'
-    )
-    return { turn: { reply: out.join('\n\n'), canvas, assessments }, state: s }
+    out.push(`${needAnswer(l.question)} Type “hint” if you are stuck, or “skip” to see the answer.`)
+    return reply()
   }
 
   if (ok) {
@@ -391,24 +476,16 @@ export function builtinTurn(
       out.push(`Still there. ${l.why}`)
       advance(l.conceptId)
     } else {
-      out.push(s.phase === 'probe' ? `Right, and without my help. ${l.why}` : `Right. ${l.why}`)
+      out.push(`Right. ${l.why}`)
       s.phase = 'explain'
       s.tries = 0
       out.push(l.explainPrompt)
     }
-    return { turn: { reply: out.join('\n\n'), canvas, assessments }, state: s }
+    return reply()
   }
 
   // Wrong.
-  if (s.phase === 'probe') {
-    // A diagnosis, not a test: no penalty. Teach, then ask again.
-    out.push('Not quite, and that is fine: that is why we start by trying. Here is how it works.')
-    out.push(l.teach)
-    canvas = l.canvas
-    out.push(`Now try again: ${ask(l)}`)
-    s.phase = 'ask'
-    s.tries = 0
-  } else if (s.tries === 0) {
+  if (s.tries === 0) {
     assessments.push({ conceptId: l.conceptId, result: 'wrong' })
     out.push(`Not yet. ${l.hint}`)
     s.tries = 1
@@ -420,5 +497,5 @@ export function builtinTurn(
     s.tries = 0
     out.push(l.explainPrompt)
   }
-  return { turn: { reply: out.join('\n\n'), canvas, assessments }, state: s }
+  return reply()
 }

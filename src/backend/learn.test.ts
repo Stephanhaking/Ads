@@ -20,7 +20,7 @@ function setup(tutor?: L.Tutor) {
     return res
   }
   async function signup(who: string) {
-    const res = await call(who, 'POST', 'auth/signup', { email: `${who}@example.com`, password: 'correct horse', name: who, focus: 'Wealth' })
+    const res = await call(who, 'POST', 'auth/signup', { email: `${who}@example.com`, password: 'correct horse', name: who, focus: 'Money' })
     assert.equal(res.status, 201)
   }
   async function ok(who: string, method: string, path: string, body?: unknown) {
@@ -111,25 +111,35 @@ test('learn validation: canvas, roadmap, tutor turns, numbers', () => {
   assert.equal(parseNumber('no idea'), null)
 })
 
-test('built-in course: try first, teach, check, explain, review, projects', async () => {
+test('built-in course: program first, then teach, check, explain, stage tests, review, projects', async () => {
   const s = setup()
   await s.signup('ana')
-  let st = (await s.ok('ana', 'POST', 'learn/topics', { courseId: COURSE })).snapshot
+  // The member describes what they want; without the AI it has to match a built-in course.
+  assert.equal((await s.call('ana', 'POST', 'learn/topics', { subject: 'Ancient Greek poetry' })).status, 503)
+  let st = (await s.ok('ana', 'POST', 'learn/topics', { subject: 'I want to understand money and investing' })).snapshot
   assert.equal(st.learn.tutorMode, 'builtin')
   assert.equal(st.learn.topics.length, 1)
-  assert.match(lastTutor(st).text, /Try this before I explain/)
-  assert.equal((await s.call('ana', 'POST', 'learn/topics', { courseId: COURSE })).status, 409)
+  assert.equal(st.learn.topics[0].courseId, COURSE)
+  // The program comes first: nothing is taught until the member starts.
+  assert.equal(st.learn.topics[0].messages.length, 0)
+  assert.equal((await s.call('ana', 'POST', 'learn/topics', { subject: 'money' })).status, 409)
   const id = st.learn.topics[0].id
-  const say = async (text: string) => (st = (await s.ok('ana', 'POST', `learn/topics/${id}/messages`, { text })).snapshot)
-
-  // A wrong first try is a diagnosis: no penalty, the lesson and its canvas follow.
-  await say('200')
+  st = (await s.ok('ana', 'POST', `learn/topics/${id}/begin`)).snapshot
+  assert.equal((await s.call('ana', 'POST', `learn/topics/${id}/begin`)).status, 409)
+  // Taught before it is checked: the lesson and its canvas, then the question.
   assert.ok(lastTutor(st).canvas)
-  assert.equal(st.learn.topics[0].stages[0].concepts[0].status, 'new')
+  assert.match(lastTutor(st).text, /principal[\s\S]*Check:/)
+  const say = async (text: string) => {
+    // A real member takes a while to answer, and mastery fades a little in between.
+    s.advance(90_000)
+    st = (await s.ok('ana', 'POST', `learn/topics/${id}/messages`, { text })).snapshot
+  }
+
+  await say('200')
+  assert.match(lastTutor(st).text, /Not yet/)
   await say('150')
   await say('Interest is only paid on the original amount you put in.')
   assert.equal(st.learn.topics[0].stages[0].concepts[0].status, 'mastered')
-
   for (const [answer, explanation] of [
     ['1210', 'You get interest on interest every year.'],
     ['9', 'Divide 72 by the rate to see when it doubles.'],
@@ -137,7 +147,21 @@ test('built-in course: try first, teach, check, explain, review, projects', asyn
     await say(answer)
     await say(explanation)
   }
-  assert.match(lastTutor(st).text, /project/i)
+
+  // Stage 1 done: a test with new questions and no hints. One wrong answer of three still passes.
+  assert.match(lastTutor(st).text, /short test[\s\S]*Question 1 of 3/)
+  await say('hint')
+  assert.match(lastTutor(st).text, /no hints/)
+  await say('400')
+  await say('2,000')
+  await say('12')
+  assert.match(lastTutor(st).text, /2 of 3\. Passed[\s\S]*project/)
+  assert.deepEqual(st.learn.topics[0].stages[0].test, { score: 2, total: 3, passed: true })
+  // The missed idea is taught again before moving on.
+  assert.match(lastTutor(st).text, /Back to Compound interest/)
+  await say('1210')
+  await say('You get interest on the interest too.')
+
   for (const [answer, explanation] of [
     ['A', 'Starting early gives the money more years to grow.'],
     ['-2%', 'Prices rise faster, so the money can buy less.'],
@@ -146,6 +170,21 @@ test('built-in course: try first, teach, check, explain, review, projects', asyn
     await say(answer)
     await say(explanation)
   }
+  // Stage 2 test failed: the missed ideas are taught again, then the test comes back.
+  await say('B')
+  await say('skip')
+  await say('7.5')
+  assert.match(lastTutor(st).text, /1 of 3\. You need 2 to pass[\s\S]*Back to/)
+  assert.equal(st.learn.topics[0].stages[1].test?.passed, false)
+  await say('A')
+  await say('Starting early gives the money more years to grow.')
+  await say('-2')
+  await say('Prices rise faster than the savings, so the money can buy less.')
+  assert.match(lastTutor(st).text, /Question 1 of 3/)
+  await say('I think A')
+  await say('5')
+  await say('7.5%')
+  assert.equal(st.learn.topics[0].stages[1].test?.passed, true)
   let topic = st.learn.topics[0]
   assert.equal(topic.mastered, 6)
   // Every concept mastered, but no project approved yet: the level waits for members.
@@ -197,11 +236,13 @@ test('AI tutor: roadmap, judged answers, failures and limits', async () => {
   }
   const s = setup(tutor)
   await s.signup('ana')
-  // Opening turn fails: a plain opening is written instead.
   let st = (await s.ok('ana', 'POST', 'learn/topics', { subject: 'Guitar', goal: 'Play with a band', background: 'none' })).snapshot
   const topic = st.learn.topics[0]
   assert.equal(topic.title, 'Guitar to expert')
-  assert.match(lastTutor(st).text, /what you already know about alpha/)
+  assert.equal(topic.engine, 'ai')
+  // Opening turn fails: a plain opening is written instead.
+  st = (await s.ok('ana', 'POST', `learn/topics/${topic.id}/begin`)).snapshot
+  assert.match(lastTutor(st).text, /beginning with Alpha/)
 
   replies.push({ reply: 'Right!', canvas: null, assessments: [{ conceptId: 'a', result: 'correct' }] })
   st = (await s.ok('ana', 'POST', `learn/topics/${topic.id}/messages`, { text: 'An answer' })).snapshot
@@ -222,9 +263,11 @@ test('AI tutor: roadmap, judged answers, failures and limits', async () => {
   assert.equal((await s.state('ana')).learn.topics.length, L.LEARN_LIMITS.maxTopics - 1)
 })
 
-test('without the AI tutor only built-in courses start', async () => {
+test('without the AI tutor only subjects with a built-in course start', async () => {
   const s = setup()
   await s.signup('ana')
   assert.equal((await s.call('ana', 'POST', 'learn/topics', { subject: 'Guitar' })).status, 503)
   assert.equal((await s.call('ana', 'POST', 'learn/topics', { courseId: 'nope' })).status, 404)
+  const st = (await s.ok('ana', 'POST', 'learn/topics', { subject: 'Como funciona a automação no YouTube' })).snapshot
+  assert.equal(st.learn.topics[0].courseId, 'youtube-automation')
 })

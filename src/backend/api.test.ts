@@ -6,6 +6,7 @@ import { nodeDb } from './node'
 import { pbkdf2Hasher } from './crypto'
 import * as R from './rules'
 import { WEEKLY_CHALLENGES } from '@/data/catalog'
+import { migrate } from './db'
 
 const DAY = 86_400_000
 // Noon UTC so day arithmetic in these tests is unambiguous.
@@ -35,7 +36,7 @@ function setup() {
     return res
   }
   async function signup(who: string) {
-    const res = await call(who, 'POST', 'auth/signup', { email: `${who}@example.com`, password: 'correct horse', name: who, focus: 'Craft' })
+    const res = await call(who, 'POST', 'auth/signup', { email: `${who}@example.com`, password: 'correct horse', name: who, focus: 'Coding' })
     assert.equal(res.status, 201, JSON.stringify(res.body))
     return (res.body as ApiOk).snapshot
   }
@@ -64,6 +65,30 @@ test('accounts: signup, wrong password, rate limit, logout', async () => {
   assert.equal((await s.call('x', 'POST', 'auth/login', { email: 'ana@example.com', password: 'correct horse' })).status, 200)
   await s.ok('x', 'POST', 'auth/logout')
   assert.equal((await s.call('x', 'GET', 'state')).status, 401)
+})
+
+test('areas: several at signup, main one first, editable, old names migrated', async () => {
+  const s = setup()
+  const res = await s.call('bo', 'POST', 'auth/signup', { email: 'bo@example.com', password: 'correct horse', name: 'Bo', areas: ['University', 'Coding', 'Business'] })
+  assert.equal(res.status, 201)
+  let st = (res.body as ApiOk).snapshot
+  assert.equal(st.user.focus, 'University')
+  assert.deepEqual(st.user.areas, ['University', 'Coding', 'Business'])
+  for (const areas of [[], ['Coding', 'Coding'], ['Craft'], ['Study', 'Coding', 'Money', 'Mind', 'Health', 'Content'], 'Coding']) {
+    assert.equal((await s.call('bo', 'PATCH', 'settings', { areas })).status, 400, JSON.stringify(areas))
+  }
+  st = (await s.ok('bo', 'PATCH', 'settings', { areas: ['Content', 'Money'] })).snapshot
+  assert.equal(st.user.focus, 'Content')
+  assert.deepEqual(st.user.areas, ['Content', 'Money'])
+  // Older clients still send one focus.
+  assert.deepEqual((await s.signup('ana')).user.areas, ['Coding'])
+
+  // A database from before v6 keeps its members, with the new names.
+  const db = nodeDb(':memory:')
+  db.exec('ALTER TABLE users DROP COLUMN areas; PRAGMA user_version = 5')
+  db.run("INSERT INTO users (id, email, name, focus, password_hash, created_at) VALUES ('u1', 'x@example.com', 'X', 'Craft', 'h', 0)")
+  migrate(db)
+  assert.deepEqual({ ...db.get('SELECT focus, areas FROM users') }, { focus: 'Career', areas: '["Career"]' })
 })
 
 test('cross-site writes are refused', async () => {
@@ -198,7 +223,7 @@ test('feed, likes, communities and ratings', async () => {
   const s = setup()
   await s.signup('ana')
   await s.signup('bo')
-  await s.ok('ana', 'POST', 'posts', { text: 'Finished the API client and its tests.', category: 'Craft' })
+  await s.ok('ana', 'POST', 'posts', { text: 'Finished the API client and its tests.', category: 'Career' })
   const post = (await s.state('bo')).feed[0]
   assert.equal(post.author, 'ana')
   await s.ok('bo', 'POST', `posts/${post.id}/like`)
@@ -232,7 +257,7 @@ const INTAKE = {
 }
 
 test('rules planner: concrete daily tasks from the intake', () => {
-  const plan = rulesPlan({ ...INTAKE, bestTime: 'morning', focus: 'Craft' })
+  const plan = rulesPlan({ ...INTAKE, bestTime: 'morning', focus: 'Coding' })
   assert.ok(plan.tasks.length >= PLAN_LIMITS.minTasks && plan.tasks.length <= PLAN_LIMITS.maxTasks)
   const labels = plan.tasks.map((t) => t.label)
   assert.ok(labels.includes('60 min on: Launch my YouTube channel'))
@@ -300,8 +325,8 @@ test('journal: private entries stay off the feed, day numbers, owner-only edits'
   await s.signup('ben')
   await s.ok('ana', 'POST', 'posts', { kind: 'journal', text: 'Day one. Nervous.', category: 'Mind', visibility: 'private' })
   s.advance(2 * DAY)
-  await s.ok('ana', 'POST', 'posts', { kind: 'journal', text: 'Wrote 500 words before breakfast.', category: 'Craft', visibility: 'public' })
-  await s.ok('ana', 'POST', 'posts', { text: 'Shipped the intro.', category: 'Craft' })
+  await s.ok('ana', 'POST', 'posts', { kind: 'journal', text: 'Wrote 500 words before breakfast.', category: 'Career', visibility: 'public' })
+  await s.ok('ana', 'POST', 'posts', { text: 'Shipped the intro.', category: 'Career' })
 
   const ana = await s.state('ana')
   assert.deepEqual(ana.journey.map((j) => [j.dayNumber, j.visibility]), [[3, 'public'], [1, 'private']])
@@ -385,7 +410,7 @@ test('verified 1%: top 1% of a big season, earned with verified work', async () 
   assert.equal(m0.seasonHistory[0].onePercent, true)
   assert.deepEqual((await s.state('m1')).onePercentSeasons, [])
   // The mark shows next to the author in the feed.
-  await s.ok('m0', 'POST', 'posts', { text: 'Episode three is live.', category: 'Craft' })
+  await s.ok('m0', 'POST', 'posts', { text: 'Episode three is live.', category: 'Career' })
   await s.ok('m1', 'POST', 'posts', { text: 'Read 40 pages.', category: 'Mind' })
   const feed = (await s.state('m5')).feed
   assert.deepEqual(feed.map((p) => [p.authorId === m0.user.id, p.authorOnePercent]), [[false, false], [true, true]])

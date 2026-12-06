@@ -64,7 +64,7 @@ empresas.
 | The 1% | ~80% do produto, ~50% pronto a lançar | Ver README. Falta email, apagar conta, termos, alojamento, pagamentos |
 | Networking | ~15% | Amigos, códigos de amigo, grupos, área "Network" |
 | Focus Layer | 0% | Fonte `measured` no backend, Focus Lock com tempo no servidor |
-| Self-study | ~45% | Separador "Learn" dentro da The 1%: tutor por texto, tela, mapa de conhecimento com esquecimento e revisões, níveis com projetos verificados, Claude para qualquer tema e um curso incluído. Falta a voz, mais cursos e as horas do Focus Layer |
+| Self-study | ~50% | Separador "Learn" dentro da The 1%: tutor por texto, tela, mapa de conhecimento com esquecimento e revisões, níveis com projetos verificados, Claude para qualquer tema e um curso incluído. Falta a voz, mais cursos e as horas do Focus Layer |
 
 ---
 

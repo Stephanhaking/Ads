@@ -272,6 +272,13 @@ const MIGRATIONS = [
   );
   CREATE INDEX idx_learn_messages_topic ON learn_messages(topic_id, id);
   `,
+  // v6: plain growth areas (Study, Coding, Business...) and several per member.
+  `
+  ALTER TABLE users ADD COLUMN areas TEXT NOT NULL DEFAULT '[]';
+  UPDATE users SET focus = CASE focus WHEN 'Body' THEN 'Fitness' WHEN 'Craft' THEN 'Career' WHEN 'Wealth' THEN 'Money' WHEN 'Network' THEN 'Networking' ELSE focus END;
+  UPDATE posts SET category = CASE category WHEN 'Body' THEN 'Fitness' WHEN 'Craft' THEN 'Career' WHEN 'Wealth' THEN 'Money' WHEN 'Network' THEN 'Networking' ELSE category END;
+  UPDATE users SET areas = '["' || focus || '"]';
+  `,
 ]
 
 export function migrate(db: Db) {

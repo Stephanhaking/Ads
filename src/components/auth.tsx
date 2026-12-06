@@ -1,20 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { FOCUS_AREAS, type FocusArea } from '@/backend/api'
+import { AREA_HINT, FOCUS_AREAS, MAX_AREAS, type FocusArea } from '@/data/areas'
 import { useStore } from '@/lib/store'
 import { cn } from '@/lib/utils'
 import { Wordmark } from './brand'
 import { Curve } from './curve'
 import { Button, Field, inputClass } from './kit'
-
-const FOCUS_HINT: Record<FocusArea, string> = {
-  Mind: 'Focus, input discipline',
-  Body: 'Training, sleep, energy',
-  Craft: 'Deep work, shipping',
-  Wealth: 'Ownership, money habits',
-  Network: 'Real relationships',
-}
 
 const STEPS = [
   ['Say it', 'Pick a weekly challenge and put something at stake if you slip.'],
@@ -29,14 +21,14 @@ export function AuthScreen() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [focus, setFocus] = useState<FocusArea>('Craft')
+  const [areas, setAreas] = useState<FocusArea[]>([])
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     setPending(true)
-    setError(mode === 'signup' ? await signup({ name, email, password, focus }) : await login({ email, password }))
+    setError(mode === 'signup' ? await signup({ name, email, password, areas }) : await login({ email, password }))
     setPending(false)
   }
 
@@ -91,33 +83,14 @@ export function AuthScreen() {
             />
           </Field>
           {mode === 'signup' && (
-            <fieldset>
-              <legend className="text-[13px] font-medium">Main focus</legend>
-              <div className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {FOCUS_AREAS.map((f) => (
-                  <button
-                    key={f}
-                    type="button"
-                    aria-pressed={focus === f}
-                    onClick={() => setFocus(f)}
-                    className={cn(
-                      'rounded-md border px-3 py-2 text-left transition-colors',
-                      focus === f ? 'border-primary bg-primary/8 text-foreground' : 'border-border hover:border-foreground/40'
-                    )}
-                  >
-                    <div className="text-[14px] font-semibold">{f}</div>
-                    <div className="text-[11.5px] leading-snug text-muted-foreground">{FOCUS_HINT[f]}</div>
-                  </button>
-                ))}
-              </div>
-            </fieldset>
+            <AreaPicker value={areas} onChange={setAreas} />
           )}
           {error && (
             <p role="alert" className="text-[13px] text-stake">
               {error}
             </p>
           )}
-          <Button type="submit" size="lg" className="w-full" disabled={pending}>
+          <Button type="submit" size="lg" className="w-full" disabled={pending || (mode === 'signup' && areas.length === 0)}>
             {pending ? 'One moment…' : mode === 'signup' ? 'Create account' : 'Log in'}
           </Button>
           <p className="text-[12px] leading-relaxed text-muted-foreground">
@@ -149,5 +122,45 @@ function Steps() {
         ))}
       </ol>
     </>
+  )
+}
+
+/** Pick 1 to MAX_AREAS areas. The order they are picked in is kept: the first is the main one. */
+export function AreaPicker({ value, onChange }: { value: FocusArea[]; onChange: (v: FocusArea[]) => void }) {
+  const full = value.length >= MAX_AREAS
+  return (
+    <fieldset>
+      <legend className="text-[13px] font-medium">What do you want to grow in?</legend>
+      <p className="mt-0.5 text-[12px] text-muted-foreground">
+        Pick up to {MAX_AREAS}. The first one is your main area; you can change them later.
+      </p>
+      <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {FOCUS_AREAS.map((f) => {
+          const i = value.indexOf(f)
+          const on = i !== -1
+          return (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={on}
+              disabled={!on && full}
+              onClick={() => onChange(on ? value.filter((x) => x !== f) : [...value, f])}
+              className={cn(
+                'relative rounded-md border px-3 py-2 text-left transition-colors disabled:opacity-45',
+                on ? 'border-primary bg-primary/8 text-foreground' : 'border-border hover:border-foreground/40'
+              )}
+            >
+              {on && (
+                <span className="num absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] text-primary-foreground">
+                  {i + 1}
+                </span>
+              )}
+              <div className="text-[14px] font-semibold">{f}</div>
+              <div className="text-[11.5px] leading-snug text-muted-foreground">{AREA_HINT[f]}</div>
+            </button>
+          )
+        })}
+      </div>
+    </fieldset>
   )
 }

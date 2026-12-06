@@ -15,7 +15,7 @@ type State = {
   notice: { text: string; tone: 'info' | 'error' } | null
   busy: boolean
   load: () => Promise<void>
-  signup: (input: { email: string; password: string; name: string; focus: FocusArea }) => Promise<string | null>
+  signup: (input: { email: string; password: string; name: string; areas: FocusArea[] }) => Promise<string | null>
   login: (input: { email: string; password: string }) => Promise<string | null>
   logout: () => Promise<void>
   /**
