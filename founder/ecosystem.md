@@ -28,6 +28,35 @@ As fontes de pontos já previstas são: `self` (declarado), `proof` (revisto por
 
 ---
 
+## O ciclo que liga tudo
+
+As peças não são apps soltas: cada uma alimenta as outras, e juntas respondem a três perguntas
+sobre cada pessoa, em cada tema.
+
+| Pergunta | Quem responde | Como |
+|---|---|---|
+| **Quanto sabe?** | Self-study (o tutor) | Mapa de conhecimento por tema, medido por diagnóstico, perguntas e projetos |
+| **Quanto se dedicou?** | Focus Layer | Horas de foco reais por tema, medidas no computador e no telemóvel |
+| **O que já provou?** | The 1% | Provas revistas por outros membros, temporadas, Verified 1% |
+
+```
+  aprende no tutor ──► tempo medido pelo Focus Layer ──► domínio sobe no mapa
+        ▲                                                         │
+        │                                                         ▼
+  networking sugere ◄── perfil mostra horas + nível + provas ◄── projeto vira prova
+  pessoas e pods
+```
+
+O resultado é um registo que ninguém mais tem, por exemplo:
+
+> **Python: nível avançado (verificado) · 240 h de foco · 6 projetos aprovados pela comunidade**
+
+Isto vale mais do que um certificado: mostra o que a pessoa sabe, quanto trabalhou para lá
+chegar e o que já fez com isso. É também o que dá força ao networking e às oportunidades com
+empresas.
+
+---
+
 ## Estado atual (estimativa)
 
 | Peça | Estado | O que já existe |
@@ -55,11 +84,15 @@ Já construído. O que falta antes de abrir a desconhecidos:
 
 ## 2. Focus Layer (o "OS")
 
-**Não é um sistema operativo.** É uma app leve que corre por cima do sistema.
+**Não é um sistema operativo.** É uma app leve que corre por cima do sistema. Tem dois trabalhos:
+**maximizar o foco** (bloquear distrações, sessões protegidas) e **medir as horas reais** que cada
+pessoa dedica a cada tema.
 
 ### O que faz
 - Regista o tempo em cada app ou site e classifica-o como foco, neutro ou distração. O membro pode
   corrigir a classificação.
+- **Atribui o tempo de foco a um tema** (ex.: "Python", "o meu canal") a partir da app, do site ou
+  da sessão do tutor que estava aberta. Assim sabe-se quantas horas cada pessoa dedica a cada tema.
 - Durante um Focus Lock, bloqueia as distrações de verdade (apps e sites).
 - Relatório do dia e da semana: "4h12 de foco, 38 min de distração, melhor hora: 9h–11h".
 - Envia para The 1% **apenas totais** ("2h de foco em Craft hoje"), que entram como pontos `measured`.
@@ -112,6 +145,27 @@ Ao lado da conversa, uma tela que o tutor usa como um professor usa o quadro, s�
 - **O tutor aponta e anota** ("repara nesta parte"), e a pessoa também pode desenhar e escrever
   na tela para mostrar o que pensou.
 - Cada tela fica guardada como uma página de apontamentos da sessão.
+
+### Quanto a pessoa sabe: o mapa de conhecimento
+O tutor não se limita a ensinar: **sabe quanto a pessoa sabe**, conceito a conceito.
+- Cada tema é dividido em conceitos e competências (ex.: Python → variáveis, funções, classes,
+  testes, desempenho…), ligados por pré-requisitos.
+- Cada conceito tem um **nível de domínio**, que sobe com respostas certas sem ajuda, explicações
+  por palavras próprias e projetos, e **desce com o tempo** se não for revisto (como a memória).
+- O ponto de partida vem do diagnóstico inicial; depois ajusta-se a cada sessão.
+- A pessoa vê o mapa: o que domina, o que está a meio, o que falta e o que está a esquecer.
+- O tutor usa o mapa para decidir o que ensinar a seguir e o que rever.
+- Os níveis altos (avançado, especialista) só ficam **verificados** com projetos aprovados pela
+  comunidade no The 1%, para não depender só da avaliação da IA.
+
+### Uma área própria para aprender
+Cada pessoa tem o seu espaço de aprendizagem, que é dela e cresce com ela:
+- Os temas que está a aprender, cada um com a sua roadmap e o seu mapa de conhecimento.
+- Os apontamentos de todas as sessões (as telas guardadas), pesquisáveis.
+- Os projetos feitos e o seu estado (em curso, entregue, aprovado).
+- As revisões marcadas para hoje.
+- As horas de foco dedicadas a cada tema, vindas do Focus Layer.
+- O tutor lembra-se de tudo isto: retoma exatamente onde a pessoa parou.
 
 ### Porque é melhor do que estudar da forma convencional
 O método segue o que a investigação sobre aprendizagem mostra que funciona, e que uma sala de aula
