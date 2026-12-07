@@ -98,11 +98,11 @@ Object.assign(W, {
   burst({ col = '#8a2a3a', svg = '' }, u) { let v = `<rect x="-1000" y="-600" width="2000" height="1200" fill="${col}"/>`; for (let i = 0; i < 24; i++) v += `<path d="M 0 0 L ${f(1400 * Math.cos((i * 15 + u * 6) * Math.PI / 180))} ${f(1400 * Math.sin((i * 15 + u * 6) * Math.PI / 180))} L ${f(1400 * Math.cos((i * 15 + 7 + u * 6) * Math.PI / 180))} ${f(1400 * Math.sin((i * 15 + 7 + u * 6) * Math.PI / 180))} Z" fill="#fff" opacity=".07"/>`; return v + svg; },
 });
 // goal HUD: day + countdown + "SECRET KNOWN BY n ● ● ○ ○" (+ an optional goal line); pulses when a value changes
-export function goalHUD({ day = '', left = '', known = 0, of = 4, goal = '', pulse = 0 }) {
+export function goalHUD({ day = '', left = '', known = 0, of = 4, goal = '', pulse = 0, label = 'SECRET KNOWN BY', showZero = false }) {
   const t1 = `${day}${left ? ' · ' + left : ''}`, w1 = t1.length * 20 + 70, dots = Array.from({ length: of }, (_, i) => `<circle cx="${f(i * 30)}" cy="0" r="10" fill="${i < known ? red : 'none'}" stroke="${i < known ? red : '#fff'}" stroke-width="3"/>`).join('');
   const sc = 1 + 0.12 * pulse;
   let v = `<g transform="translate(40 34) scale(${f(sc)})"><rect width="${w1}" height="58" rx="29" fill="#1a1416" opacity=".85"/><rect x="14" y="15" width="28" height="28" rx="5" fill="${red}"/><rect x="14" y="15" width="28" height="9" fill="#fff" opacity=".8"/><text x="54" y="39" ${font(26)} fill="#fff">${t1}</text></g>`;
-  if (known) v += `<g transform="translate(${f(1880 - 400)} 34)"><rect width="400" height="58" rx="29" fill="#1a1416" opacity=".85"/><text x="22" y="38" ${font(20)} fill="#fff">SECRET KNOWN BY ${known}</text><g transform="translate(${f(400 - 26 - (of - 1) * 30)} 29)">${dots}</g></g>`;
+  if (known || showZero) v += `<g transform="translate(${f(1880 - 400)} 34)"><rect width="400" height="58" rx="29" fill="#1a1416" opacity=".85"/><text x="22" y="38" ${font(20)} fill="#fff">${label} ${known}</text><g transform="translate(${f(400 - 26 - (of - 1) * 30)} 29)">${dots}</g></g>`;
   if (goal) v += `<g transform="translate(40 102)"><rect width="${goal.length * 15 + 60}" height="40" rx="20" fill="#f4d060"/><text x="20" y="27" ${font(19)} fill="${ink}">GOAL: ${goal}</text></g>`;
   return v; }
 // name tag next to a character (screen space): "CRANE · THE PARTNER"

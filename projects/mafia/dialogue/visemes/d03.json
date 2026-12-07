@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/mafia/dialogue/d03.wav",
+    "duration": 1.37
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.12, "value": "B" },
+    { "start": 0.12, "end": 0.19, "value": "C" },
+    { "start": 0.19, "end": 0.40, "value": "B" },
+    { "start": 0.40, "end": 0.51, "value": "A" },
+    { "start": 0.51, "end": 0.92, "value": "B" },
+    { "start": 0.92, "end": 1.18, "value": "X" },
+    { "start": 1.18, "end": 1.36, "value": "B" },
+    { "start": 1.36, "end": 1.37, "value": "X" }
+  ]
+}

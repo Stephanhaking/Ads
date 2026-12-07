@@ -1,0 +1,32 @@
+00:05.86  replace  script: off-key.  |  heard: off -key.
+00:20.94  replace  script: docks,  |  heard: docs
+00:25.30  replace  script: twenty-nine,  |  heard: 29,
+00:28.14  delete   script: a  |  heard: —
+00:28.82  replace  script: in  |  heard: and
+00:45.14  replace  script: Orr  |  heard: or
+01:02.08  replace  script: Vale  |  heard: Vail
+01:20.82  replace  script: You watch  |  heard: He watched
+01:22.56  replace  script: eleven  |  heard: 11
+01:24.96  replace  script: eleven  |  heard: 11
+02:04.82  replace  script: twenty  |  heard: 20
+02:08.08  replace  script: Doc Sato,  |  heard: Doxado,
+02:32.96  replace  script: mi hija,"  |  heard: mia,
+02:38.96  replace  script: Ruiz  |  heard: Reeze
+02:54.98  replace  script: Pia is  |  heard: Pia's
+03:10.76  replace  script: you've  |  heard: he's
+03:15.18  replace  script: Vale  |  heard: Valet
+03:34.52  replace  script: you've  |  heard: you
+04:04.84  insert   script: —  |  heard: says.
+04:18.32  replace  script: Twenty  |  heard: 20
+04:19.28  replace  script: Vale's  |  heard: Vail's
+04:21.82  replace  script: two a.m.,  |  heard: 2 a .m.,
+04:46.34  replace  script: Ruiz  |  heard: Brewee's
+04:57.90  replace  script: in Vale's  |  heard: invales
+05:00.28  replace  script: 11:58  |  heard: 11 .58
+05:10.56  replace  script: Vale's  |  heard: Vail's
+05:11.56  replace  script: twenty  |  heard: 20
+05:26.66  replace  script: Vale's  |  heard: Vail's
+06:45.18  replace  script: Vale  |  heard: Vail
+06:50.94  replace  script: Orr  |  heard: or
+07:33.72  replace  script: Vale  |  heard: Vail
+07:36.80  replace  script: captains stop  |  heard: captain stopped

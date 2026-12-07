@@ -1,0 +1,146 @@
+{
+ "profile": "documentary",
+ "max": 0.8,
+ "to": 0.55,
+ "duration_before": 514.827,
+ "duration_after": 501.677,
+ "removed_s": 13.15,
+ "cuts": [
+  {
+   "at": 23.225,
+   "was": 0.96,
+   "kind": "pause"
+  },
+  {
+   "at": 109.025,
+   "was": 0.87,
+   "kind": "pause"
+  },
+  {
+   "at": 254.715,
+   "was": 0.91,
+   "kind": "pause"
+  },
+  {
+   "at": 289.085,
+   "was": 0.84,
+   "kind": "pause"
+  },
+  {
+   "at": 304.885,
+   "was": 0.83,
+   "kind": "pause"
+  },
+  {
+   "at": 315.565,
+   "was": 0.81,
+   "kind": "pause"
+  },
+  {
+   "at": 332.195,
+   "was": 1.06,
+   "kind": "pause"
+  },
+  {
+   "at": 351.235,
+   "was": 0.93,
+   "kind": "pause"
+  },
+  {
+   "at": 389.185,
+   "was": 0.87,
+   "kind": "pause"
+  },
+  {
+   "at": 419.555,
+   "was": 1.34,
+   "kind": "pause"
+  },
+  {
+   "at": 434.545,
+   "was": 0.85,
+   "kind": "pause"
+  },
+  {
+   "at": 438.465,
+   "was": 1.57,
+   "kind": "pause"
+  },
+  {
+   "at": 446.225,
+   "was": 0.95,
+   "kind": "pause"
+  },
+  {
+   "at": 448.165,
+   "was": 1.02,
+   "kind": "pause"
+  },
+  {
+   "at": 452.905,
+   "was": 0.85,
+   "kind": "pause"
+  },
+  {
+   "at": 456.455,
+   "was": 1.22,
+   "kind": "pause"
+  },
+  {
+   "at": 457.985,
+   "was": 1.0,
+   "kind": "pause"
+  },
+  {
+   "at": 465.005,
+   "was": 1.04,
+   "kind": "pause"
+  },
+  {
+   "at": 473.055,
+   "was": 1.05,
+   "kind": "pause"
+  },
+  {
+   "at": 476.655,
+   "was": 1.22,
+   "kind": "pause"
+  },
+  {
+   "at": 480.115,
+   "was": 1.1,
+   "kind": "pause"
+  },
+  {
+   "at": 485.625,
+   "was": 1.11,
+   "kind": "pause"
+  },
+  {
+   "at": 489.215,
+   "was": 1.18,
+   "kind": "pause"
+  },
+  {
+   "at": 490.745,
+   "was": 1.12,
+   "kind": "pause"
+  },
+  {
+   "at": 492.395,
+   "was": 1.12,
+   "kind": "pause"
+  },
+  {
+   "at": 494.595,
+   "was": 1.13,
+   "kind": "pause"
+  },
+  {
+   "at": 497.835,
+   "was": 1.05,
+   "kind": "pause"
+  }
+ ],
+ "applied": true
+}

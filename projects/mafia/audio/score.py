@@ -1,0 +1,36 @@
+# audio/score.py — original score for "What If You Were Reborn as a Mafia Boss's Only Weakness?".
+# Motif: the coin — two short high notes (the clink) and a falling answer. A ticking countdown pulse under the hook and
+# the weekdays; a soft lullaby (the father's hum) in the nursery; cold low pulse for the docks; warm major at the end.
+S.set_key("C minor")
+coin = Motif("8 12 . . . . . .", ".5 1 1 1 1 1 1 1")
+hum = Motif("5 3 1 3 5 5 5 .", "1 1 1 1 1 1 2 1")
+tick = Motif("1 . 5 . 1 . 5 .", ".25 .25 .25 .25 .25 .25 .25 .25")
+W = lambda p, a=0: S.word(p, after=a)
+cuts = [W("So, what if you were reborn"), W("Every morning at six"), W("Pia hums while she folds"), W("On Wednesday Doc Sato"), W("Only Ruiz is left"),
+        W("Friday, at the docks"), W("Orr walks away that night"), W("A year later")]
+t = [0] + cuts + [S.duration]
+A = S.section("hook", t[0], t[1], bpm=90, chords="i:1 bVI:1 iv:1 V:1")
+A.motif(hum, "celesta", every=4, octave=5, vel=10); A.ostinato(tick, "marimba", octave=4, vel=11); A.pulse("synth_bass", octave=2, vel=14, step=0.5); A.strings("tremolo", 3, 12, swell=0.5)
+S.hit(W("Then the phone on the nursery wall"), "impact", vel=58); S.hit(W("That's you."), "boom", vel=76); S.hit(W("is dead by breakfast"), "boom", vel=70)
+T_ = S.section("title", t[1], t[2], bpm=80, chords="i:2 bVI:2")
+T_.pad("pad_space", 3, 16, "open"); T_.motif(coin, "celesta", every=2, octave=5, vel=14)
+B = S.section("coin", t[2], t[3], bpm=76, chords="i:2 bVI:2 iv:2 V:2")
+B.motif(coin, "celesta", every=2, octave=5, vel=12); B.pad("pad_space", 3, 14, "open"); B.pulse("synth_bass", octave=2, vel=12, step=1)
+S.hit(W("He believes in planning"), "impact", vel=60); S.hit(W("Four people are close enough"), "impact", vel=56)
+C = S.section("pia", t[3], t[4], bpm=72, key="Eb major", chords="I:2 vi:2 IV:2 V:2")
+C.arp("pizz", "1 3 5 3", step=0.5, octave=4, vel=10); C.pad("pad_warm", 3, 13, "open")
+S.hit(W("A secret phone."), "impact", vel=58); S.hit(W("It lands face up"), "impact", vel=56)
+D_ = S.section("sato", t[4], t[5], bpm=84, chords="i:1 iv:1 bVI:1 V:1")
+D_.pulse("synth_bass", octave=2, vel=16, step=0.5); D_.strings("tremolo", 3, 14, swell=0.5); D_.ticks("stick", step=0.5, vel=9)
+S.hit(W("and a note from Orr"), "boom", vel=70); S.hit(W("Then Vale steps into the hallway"), "impact", vel=60)
+E_ = S.section("ruiz", t[5], t[6], bpm=88, chords="i:1 bVI:1 iv:1 V:1")
+E_.ostinato(tick, "marimba", octave=4, vel=12); E_.pulse("synth_bass", octave=2, vel=16, step=0.5); E_.strings("tremolo", 3, 13, swell=0.5)
+S.hit(W("It's him."), "boom", vel=70); S.hit(W("And the man who gave him the envelope"), "boom", vel=78)
+F = S.section("docks", t[6], t[7], bpm=64, chords="i:2 bVI:2 iv:2 V:2")
+F.pad("pad_space", 3, 14, "open"); F.strings("strings", 3, 14, swell=0.6); F.pulse("synth_bass", octave=2, vel=13, step=1)
+S.hit(W("Take her,"), "boom", vel=72); S.hit(W("You finally understand"), "boom", vel=76); S.hit(W("Two heads,"), "boom", vel=80)
+G = S.section("after", t[7], t[8], bpm=60, chords="i:2 bVI:2")
+G.pad("pad_space", 3, 12, "open"); G.motif(coin, "celesta", every=2, octave=5, vel=10)
+H = S.section("lena", t[8], t[9], bpm=66, key="C major", chords="I:2 IV:2 vi:2 V:2")
+H.motif(hum, "celesta", every=4, octave=5, vel=11); H.strings("strings", 3, 15, swell=0.5); H.pad("pad_warm", 3, 15, "open")
+S.hit(W("Heads again"), "impact", vel=56)

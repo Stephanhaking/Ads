@@ -1,0 +1,44 @@
+[
+{
+"n": 1,
+"title": "The Hook",
+"hud": "FRIDAY MIDNIGHT \u00b7 5 DAYS \u00b7 SUSPECTS 4 \u25cf \u25cf \u25cf \u25cf \u00b7 GOAL: FIND THE LEAK",
+"para": 0
+},
+{
+"n": 2,
+"title": "The Coin",
+"hud": "MONDAY \u00b7 4 DAYS \u00b7 SUSPECTS 4 \u25cf \u25cf \u25cf \u25cf",
+"para": 6
+},
+{
+"n": 3,
+"title": "Pia",
+"hud": "TUESDAY \u00b7 3 DAYS \u00b7 SUSPECTS 3 \u25cf \u25cf \u25cf",
+"para": 13
+},
+{
+"n": 4,
+"title": "Sato And Lena",
+"hud": "WEDNESDAY \u00b7 2 DAYS \u00b7 SUSPECTS 2 \u25cf \u25cf",
+"para": 19
+},
+{
+"n": 5,
+"title": "Ruiz",
+"hud": "THURSDAY \u00b7 1 DAY \u00b7 SUSPECTS 1 \u25cf",
+"para": 26
+},
+{
+"n": 6,
+"title": "The Docks",
+"hud": "FRIDAY \u00b7 11:58 P.M. \u00b7 SUSPECTS 0",
+"para": 32
+},
+{
+"n": 7,
+"title": "Second Life",
+"hud": "ONE MONTH LATER",
+"para": 42
+}
+]
