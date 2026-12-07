@@ -3,14 +3,15 @@
 // Self-study: a personal learning space with a tutor that teaches by conversation,
 // draws on a canvas, keeps a knowledge map of what the member really knows,
 // and turns each stage into a project that other members verify.
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowUp, Clock, PenLine, Sparkles, Trash2, RotateCcw, Check, Play } from 'lucide-react'
 import type { LearnTopic } from '@/backend/learn-api'
 import { LEARN_LIMITS, LEVELS, type Canvas } from '@/backend/learn'
 import { useStore, useSnapshot } from '@/lib/store'
 import { cn } from '@/lib/utils'
 import { Button, Empty, Field, Meter, PageTitle, Section, Tag, inputClass } from './kit'
-import { CanvasView } from './canvas'
+import { CanvasView, canvasDuration } from './canvas'
 
 export function LearnScreen() {
   const s = useSnapshot()
@@ -186,6 +187,18 @@ function TopicView({ topic: t, onBack }: { topic: LearnTopic; onBack: () => void
   const [view, setView] = useState<'tutor' | 'map'>('tutor')
   const end = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLTextAreaElement>(null)
+  // Messages already there when the topic opened are shown as they are; new tutor messages play.
+  const [seenUpTo] = useState(() => Math.max(0, ...t.messages.map((m) => m.id)))
+  const isFresh = (id: number | null) => id !== null && id > seenUpTo
+  // Keep the newest words in view while they are written, unless the member scrolled up to read.
+  const follow = useCallback(() => {
+    const el = end.current
+    if (!el) return
+    // Where the words should stay: above the answer box (and the tab bar on phones).
+    const target = window.innerHeight - (window.innerWidth >= 1024 ? 150 : 230)
+    const below = el.getBoundingClientRect().bottom - target
+    if (below > 0 && below < 320) window.scrollBy({ top: below })
+  }, [])
 
   const canvases = useMemo(() => t.messages.filter((m) => m.canvas), [t.messages])
   const shown: Canvas | null = (canvases.find((m) => m.id === pinned) ?? canvases.at(-1))?.canvas ?? null
@@ -260,35 +273,13 @@ function TopicView({ topic: t, onBack }: { topic: LearnTopic; onBack: () => void
                     {m.text}
                   </p>
                 ) : (
-                  <div className="min-w-0 max-w-[92%]">
-                    <div className="label mb-1 text-primary">Tutor</div>
-                    {(() => {
-                      // On phones the picture goes before the closing question, so it is seen first.
-                      const parts = m.text.split(/\n\n+/)
-                      const split = m.canvas && parts.length > 1
-                      return (
-                        <>
-                          <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed">{split ? parts.slice(0, -1).join('\n\n') : m.text}</p>
-                          {split && <CanvasView canvas={m.canvas!} className="my-3 lg:hidden" />}
-                          {split && <p className="mt-4 whitespace-pre-wrap break-words text-[15px] leading-relaxed lg:mt-4">{parts.at(-1)}</p>}
-                        </>
-                      )
-                    })()}
-                    {m.canvas && (
-                      <>
-                        {m.text.split(/\n\n+/).length <= 1 && <CanvasView canvas={m.canvas} className="mt-3 lg:hidden" />}
-                        <button
-                          onClick={() => setPinned(m.id)}
-                          className={cn(
-                            'mt-2 hidden items-center gap-1.5 rounded-[4px] border px-2 py-1 text-[12px] lg:inline-flex',
-                            shownId === m.id ? 'border-primary text-primary' : 'border-border text-muted-foreground hover:text-foreground'
-                          )}
-                        >
-                          <PenLine className="h-3 w-3" /> {shownId === m.id ? 'On the canvas' : 'Show on canvas'}
-                        </button>
-                      </>
-                    )}
-                  </div>
+                  <TutorMessage
+                    m={m}
+                    fresh={isFresh(m.id)}
+                    onTick={follow}
+                    pinned={shownId === m.id}
+                    onPin={() => setPinned(m.id)}
+                  />
                 )}
               </li>
             ))}
@@ -352,7 +343,16 @@ function TopicView({ topic: t, onBack }: { topic: LearnTopic; onBack: () => void
         <aside className={cn('min-w-0 space-y-8 lg:sticky lg:top-8 lg:max-h-[calc(100dvh-4rem)] lg:self-start lg:overflow-y-auto lg:pr-1', view !== 'map' && 'hidden lg:block')}>
           <div className="hidden lg:block">
             <div className="label mb-2">Canvas</div>
-            {shown ? <CanvasView canvas={shown} /> : <Empty>The tutor draws here when a picture helps.</Empty>}
+            {shown ? (
+              <CanvasView
+                key={shownId}
+                canvas={shown}
+                animate={isFresh(shownId)}
+                delay={lessonTiming(t.messages.find((x) => x.id === shownId) ?? { text: '', canvas: null }).bodyEnds}
+              />
+            ) : (
+              <Empty>The tutor draws here when a picture helps.</Empty>
+            )}
           </div>
           <KnowledgeMap topic={t} />
           <DeleteTopic topic={t} onDone={onBack} />
@@ -554,5 +554,129 @@ function ProgramView({ topic: t, onBack }: { topic: LearnTopic; onBack: () => vo
         <DeleteTopic topic={t} onDone={onBack} />
       </div>
     </div>
+  )
+}
+
+// ── An explanation that plays out ────────────────────────────────────
+
+/** Characters written per second: quick enough not to wait, slow enough to follow. */
+const CPS = 170
+const typeSeconds = (text: string) => text.length / CPS
+
+/**
+ * The order an explanation plays in, like a teacher at a board: the words, then the drawing,
+ * then the closing question once the drawing is done. On a computer the drawing is beside the
+ * conversation, on a phone inside the message; the timing is the same.
+ */
+function lessonTiming(m: { text: string; canvas: Canvas | null }) {
+  const parts = m.text.split(/\n\n+/)
+  const split = !!m.canvas && parts.length > 1
+  const body = split ? parts.slice(0, -1).join('\n\n') : m.text
+  const bodyEnds = typeSeconds(body)
+  return {
+    split,
+    body,
+    question: split ? (parts.at(-1) ?? '') : '',
+    bodyEnds,
+    questionStarts: bodyEnds + (m.canvas ? canvasDuration(m.canvas) : 0),
+  }
+}
+
+/**
+ * A tutor message. A new one is written in as you watch; on phones its drawing plays between the
+ * explanation and the closing question, which is written once the drawing is done. Click to show all.
+ */
+function TutorMessage({
+  m,
+  fresh,
+  onTick,
+  pinned,
+  onPin,
+}: {
+  m: LearnTopic['messages'][number]
+  fresh: boolean
+  onTick: () => void
+  pinned: boolean
+  onPin: () => void
+}) {
+  const reduced = useReducedMotion()
+  const [skipped, setSkipped] = useState(false)
+  const play = fresh && !reduced && !skipped
+  const { split, body, question, bodyEnds, questionStarts } = lessonTiming(m)
+  // On phones the drawing joins the page only when it starts, so no empty box waits below the words.
+  const [drawing, setDrawing] = useState(!play)
+  const board = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!play) return
+    const id = setTimeout(() => setDrawing(true), bodyEnds * 1000)
+    return () => clearTimeout(id)
+  }, [play, bodyEnds])
+  // When the drawing starts on a phone, bring it into view if the member is following along.
+  useEffect(() => {
+    const el = board.current
+    if (!play || !drawing || !el || window.innerWidth >= 1024) return
+    const top = el.getBoundingClientRect().top
+    if (top > 0 && top < window.innerHeight + 200) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [play, drawing])
+
+  return (
+    <div className="min-w-0 max-w-[92%]" onClick={() => play && setSkipped(true)} title={play ? 'Click to show it all' : undefined}>
+      <div className="label mb-1 text-primary">Tutor</div>
+      <TypeText text={body} play={play} delay={0} onTick={onTick} />
+      {m.canvas && (drawing || !play) && (
+        <div ref={board} className="scroll-mt-20">
+          <CanvasView canvas={m.canvas} animate={play} className={cn(split ? 'my-3' : 'mt-3', 'lg:hidden')} />
+        </div>
+      )}
+      {split && <TypeText text={question} play={play} delay={questionStarts} onTick={onTick} className="mt-4" />}
+      {m.canvas && (
+        <button
+          onClick={onPin}
+          className={cn(
+            'mt-2 hidden items-center gap-1.5 rounded-[4px] border px-2 py-1 text-[12px] lg:inline-flex',
+            pinned ? 'border-primary text-primary' : 'border-border text-muted-foreground hover:text-foreground'
+          )}
+        >
+          <PenLine className="h-3 w-3" /> {pinned ? 'On the canvas' : 'Show on canvas'}
+        </button>
+      )}
+    </div>
+  )
+}
+
+/** Text written in, a few characters at a time, ending on whole words. Screen readers get it whole. */
+function TypeText({ text, play, delay, onTick, className }: { text: string; play: boolean; delay: number; onTick: () => void; className?: string }) {
+  const [shown, setShown] = useState(play ? 0 : text.length)
+  const n = play ? shown : text.length
+  useEffect(() => {
+    if (!play) return
+    let id: ReturnType<typeof setInterval> | undefined
+    const start = setTimeout(() => {
+      const began = performance.now()
+      id = setInterval(() => {
+        const target = Math.min(text.length, Math.round(((performance.now() - began) / 1000) * CPS))
+        // Stop at the end of a word, so half-words never flash on screen.
+        const cut = target >= text.length ? text.length : Math.max(0, text.lastIndexOf(' ', target))
+        setShown((v) => Math.max(v, cut))
+        onTick()
+        if (target >= text.length) clearInterval(id)
+      }, 40)
+    }, delay * 1000)
+    return () => {
+      clearTimeout(start)
+      clearInterval(id)
+    }
+  }, [play, text, delay, onTick])
+  const typing = n < text.length
+  return (
+    <p className={cn('whitespace-pre-wrap break-words text-[15px] leading-relaxed', className, n === 0 && 'hidden')}>
+      <span aria-hidden={typing}>{text.slice(0, n)}</span>
+      {typing && (
+        <>
+          <span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] animate-pulse bg-primary" aria-hidden />
+          <span className="sr-only">{text}</span>
+        </>
+      )}
+    </p>
   )
 }
