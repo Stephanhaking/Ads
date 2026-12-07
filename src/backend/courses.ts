@@ -74,7 +74,7 @@ const MONEY: Course = {
         title: 'Simple interest',
         blocks: [
           { type: 'formula', text: 'Interest = Principal × rate × years' },
-          { type: 'steps', items: ['Principal: 1,000', 'Rate: 5% a year → 0.05', 'One year: 1,000 × 0.05 = 50', 'Every year adds the same 50'] },
+          { type: 'flow', nodes: ['You put in 1,000', '5% a year', '+50 every year'], icons: ['wallet', 'percent', 'coins'] },
           { type: 'bars', title: 'Interest earned on 1,000 at 5%', items: [1, 2, 3, 4, 5].map((y) => ({ label: `Year ${y}`, value: 50 * y })) },
         ],
       },
@@ -93,6 +93,7 @@ const MONEY: Course = {
       canvas: {
         title: 'Compound vs simple, 1,000 at 7%',
         blocks: [
+          { type: 'cycle', title: 'Interest earns interest', nodes: [{ label: 'Balance', icon: 'wallet' }, { label: 'Earns interest', icon: 'percent' }, { label: 'Interest is added', icon: 'coins' }, { label: 'Bigger balance', icon: 'up' }] },
           { type: 'formula', text: 'Amount = Principal × (1 + rate)^years' },
           {
             type: 'chart',
@@ -122,6 +123,7 @@ const MONEY: Course = {
       canvas: {
         title: 'The rule of 72',
         blocks: [
+          { type: 'flow', nodes: ['1,000', '2,000', '4,000', '8,000'], icons: ['coins', 'coins', 'wallet', 'bank'] },
           { type: 'formula', text: 'Years to double ≈ 72 ÷ rate (%)' },
           {
             type: 'table',
@@ -161,7 +163,7 @@ const MONEY: Course = {
               { name: 'Put in', points: years.map((t) => ({ x: t, y: 1200 * t })) },
             ],
           },
-          { type: 'highlight', text: 'After 30 years you put in 36,000 and have about 113,000. The difference is growth.' },
+          { type: 'pie', title: 'After 30 years: about 113,000', items: [{ label: 'What you put in', value: 36000 }, { label: 'Growth', value: 77000 }] },
         ],
       },
       question: {
@@ -184,6 +186,11 @@ const MONEY: Course = {
       canvas: {
         title: 'Real return',
         blocks: [
+          {
+            type: 'compare',
+            left: { title: 'Your account', icon: 'up', tone: 'good', points: ['1,000 becomes 1,040', 'The number grows 4%'] },
+            right: { title: 'Prices', icon: 'cart', tone: 'bad', points: ['A 1,000 basket costs 1,060', 'Prices grow 6%'] },
+          },
           { type: 'formula', text: 'Real return ≈ rate − inflation' },
           { type: 'bars', title: 'Savings at 4% with 6% inflation', items: [{ label: 'Rate', value: 4 }, { label: 'Inflation', value: 6 }, { label: 'Real', value: -2 }] },
           { type: 'highlight', text: 'Always compare a rate with inflation where you live before calling it a good deal.' },

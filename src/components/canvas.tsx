@@ -10,6 +10,7 @@ import { useState } from 'react'
 import { motion, useReducedMotion, type MotionProps } from 'framer-motion'
 import { ArrowRight, ArrowDown, RotateCcw } from 'lucide-react'
 import type { Canvas, CanvasBlock } from '@/backend/learn'
+import { Fig, FigIcon, figDuration } from './figures'
 import { cn } from '@/lib/utils'
 
 const SERIES = ['var(--primary)', 'var(--verified)', 'var(--stake)']
@@ -32,6 +33,14 @@ function blockDuration(b: CanvasBlock): number {
       return 0.3 + Math.min(b.code.split('\n').length, 20) * 0.12
     case 'formula':
       return 1.1
+    case 'funnel':
+    case 'pictogram':
+    case 'compare':
+    case 'gauge':
+    case 'cycle':
+    case 'cards':
+    case 'pie':
+      return figDuration(b)
     default:
       return 0.8
   }
@@ -43,7 +52,7 @@ export function canvasDuration(canvas: Canvas): number {
 }
 
 /** Motion props for an element that appears `delay` seconds in, or nothing when not animating. */
-type Anim = { on: boolean; at: (delay: number, from?: MotionProps['initial'], to?: MotionProps['animate'], duration?: number) => MotionProps }
+export type Anim = { on: boolean; at: (delay: number, from?: MotionProps['initial'], to?: MotionProps['animate'], duration?: number) => MotionProps }
 const anim = (on: boolean, start: number): Anim => ({
   on,
   at: (delay, from = { opacity: 0, y: 6 }, to = { opacity: 1, y: 0 }, duration = 0.45) =>
@@ -156,8 +165,12 @@ function Block({ block: b, a }: { block: CanvasBlock; a: Anim }) {
             <div key={i} className="flex flex-col items-center gap-1 sm:flex-row">
               <motion.span
                 {...a.at(0.2 + i * 0.45, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1 }, 0.35)}
-                className="rounded-[4px] border border-foreground/30 bg-background px-2.5 py-1.5 text-center text-[13px] leading-tight"
+                className={cn(
+                  'rounded-[4px] border border-foreground/30 bg-background px-2.5 py-1.5 text-center text-[13px] leading-tight',
+                  b.icons?.[i] && 'flex min-w-[84px] flex-col items-center gap-1 rounded-md px-3 py-2'
+                )}
               >
+                {b.icons?.[i] && <FigIcon name={b.icons[i]} className="h-6 w-6 text-primary" />}
                 {n}
               </motion.span>
               {i < b.nodes.length - 1 && (
@@ -170,6 +183,14 @@ function Block({ block: b, a }: { block: CanvasBlock; a: Anim }) {
           ))}
         </div>
       )
+    case 'funnel':
+    case 'pictogram':
+    case 'compare':
+    case 'gauge':
+    case 'cycle':
+    case 'cards':
+    case 'pie':
+      return <Fig block={b} a={a} />
     case 'bars':
       return <Bars block={b} a={a} />
     case 'chart':
@@ -216,7 +237,7 @@ function Block({ block: b, a }: { block: CanvasBlock; a: Anim }) {
   }
 }
 
-const fmt = (v: number) => (Math.abs(v) >= 10_000 ? `${Math.round(v / 1000)}k` : Number.isInteger(v) ? String(v) : v.toFixed(Math.abs(v) < 10 ? 1 : 0))
+export const fmt = (v: number) => (Math.abs(v) >= 10_000 ? `${Math.round(v / 1000)}k` : Number.isInteger(v) ? String(v) : v.toFixed(Math.abs(v) < 10 ? 1 : 0))
 
 function Bars({ block: b, a }: { block: Extract<CanvasBlock, { type: 'bars' }>; a: Anim }) {
   const max = Math.max(...b.items.map((i) => Math.abs(i.value)), 1)

@@ -45,18 +45,26 @@ export const YOUTUBE: Course = {
       canvas: {
         title: 'Click-through rate',
         blocks: [
-          { type: 'flow', nodes: ['Impression', 'Click', 'View', 'Watch time'] },
-          { type: 'formula', text: 'CTR = clicks ÷ impressions × 100' },
+          { type: 'flow', nodes: ['Impression', 'Click', 'View', 'Watch time'], icons: ['eye', 'click', 'play', 'clock'] },
           {
-            type: 'table',
-            headers: ['Video', 'Impressions', 'Clicks', 'CTR'],
-            rows: [
-              ['A', '20,000', '600', '3%'],
-              ['B', '20,000', '1,300', '6.5%'],
-              ['C', '20,000', '1,800', '9%'],
+            type: 'funnel',
+            title: 'One video, 20,000 impressions',
+            stages: [
+              { label: 'Saw the thumbnail', value: 20000, icon: 'eye' },
+              { label: 'Clicked', value: 1300, icon: 'click' },
             ],
           },
-          { type: 'highlight', text: 'Same impressions, three times the views: the packaging made the difference.' },
+          { type: 'pictogram', title: 'Out of every 100 people who saw it', icon: 'user', part: 1300, whole: 20000, caption: '6.5 clicked: a CTR of 6.5%.' },
+          { type: 'formula', text: 'CTR = clicks ÷ impressions × 100' },
+          {
+            type: 'bars',
+            title: 'Same 20,000 impressions, different packaging: views',
+            items: [
+              { label: 'CTR 3%', value: 600 },
+              { label: 'CTR 6.5%', value: 1300 },
+              { label: 'CTR 9%', value: 1800 },
+            ],
+          },
         ],
       },
       question: { prompt: 'A video got 10,000 impressions and 450 clicks. What is its CTR, in percent?', kind: 'number', answer: 4.5, tolerance: 0.05 },
@@ -74,7 +82,14 @@ export const YOUTUBE: Course = {
       canvas: {
         title: 'Retention',
         blocks: [
-          { type: 'formula', text: 'AVD = watch time ÷ views    ·    % viewed = AVD ÷ length × 100' },
+          {
+            type: 'cards',
+            items: [
+              { icon: 'clock', label: 'Average view duration', note: 'Total watch time ÷ views' },
+              { icon: 'percent', label: 'Average % viewed', note: 'Average view duration ÷ length' },
+            ],
+          },
+          { type: 'gauge', label: 'Watched on average', value: 55, max: 100, caption: 'Example: 5.5 minutes of a 10-minute video.' },
           {
             type: 'chart',
             title: 'Audience retention of a 10-minute video (example)',
@@ -82,7 +97,7 @@ export const YOUTUBE: Course = {
             yLabel: '% still watching',
             series: [{ name: 'Still watching', points: retention.map((y, x) => ({ x, y })) }],
           },
-          { type: 'highlight', text: 'The steepest drop is at the start. Fix the opening before anything else.' },
+          { type: 'cycle', title: 'Why it matters', nodes: [{ label: 'People keep watching', icon: 'clock' }, { label: 'YouTube shows it more', icon: 'up' }, { label: 'More impressions', icon: 'eye' }, { label: 'More viewers', icon: 'users' }] },
         ],
       },
       question: { prompt: 'A 10-minute video has an average view duration of 4 minutes. What is its average percentage viewed?', kind: 'number', answer: 40, tolerance: 0.5 },
@@ -107,12 +122,14 @@ export const YOUTUBE: Course = {
         title: 'The first 30 seconds',
         blocks: [
           {
-            type: 'steps',
-            items: [
-              '0–5 s: repeat the promise of the title in one line',
-              '5–15 s: show proof or a glimpse of the payoff',
-              '15–30 s: open a loop, a question answered later in the video',
-            ],
+            type: 'compare',
+            left: { title: 'Slow opening', icon: 'dislike', tone: 'bad', points: ['Long intro and logo', '“Before we start, subscribe”', 'Promise comes late'] },
+            right: { title: 'Strong opening', icon: 'like', tone: 'good', points: ['The promise in one line', 'A glimpse of the payoff', 'A question answered later'] },
+          },
+          {
+            type: 'flow',
+            nodes: ['0–5 s: the promise', '5–15 s: the payoff', '15–30 s: open a question'],
+            icons: ['target', 'eye', 'question'],
           },
           {
             type: 'bars',
@@ -152,16 +169,18 @@ export const YOUTUBE: Course = {
         title: 'One package',
         blocks: [
           {
-            type: 'table',
-            headers: ['Thumbnail', 'Title', 'Verdict'],
-            rows: [
-              ['Text: “5 NICHES”', 'I tried 5 niches', 'Repeats itself'],
-              ['Earnings chart, one bar circled', 'I tried 5 faceless niches for 30 days', 'Complements'],
-            ],
+            type: 'compare',
+            left: { title: 'Repeats itself', icon: 'text', tone: 'bad', points: ['Thumbnail: “5 NICHES”', 'Title: “I tried 5 niches”', 'Says the same thing twice'] },
+            right: { title: 'Works together', icon: 'image', tone: 'good', points: ['Thumbnail: earnings chart, one bar circled', 'Title: “I tried 5 faceless niches for 30 days”', 'Each adds something'] },
           },
           {
-            type: 'steps',
-            items: ['One subject, big and clear', 'High contrast, readable on a phone', '0 to 3 words, never the title again', 'Title: the context and the curiosity'],
+            type: 'cards',
+            items: [
+              { icon: 'target', label: 'One subject', note: 'Big and clear' },
+              { icon: 'phone', label: 'Phone-sized', note: 'High contrast, readable small' },
+              { icon: 'text', label: '0–3 words', note: 'Never the title again' },
+              { icon: 'idea', label: 'Title', note: 'The context and the curiosity' },
+            ],
           },
         ],
       },
@@ -192,6 +211,7 @@ export const YOUTUBE: Course = {
       canvas: {
         title: 'From views to money',
         blocks: [
+          { type: 'flow', nodes: ['Advertiser pays (CPM)', 'YouTube keeps a share', 'You get RPM'], icons: ['store', 'bank', 'wallet'] },
           { type: 'formula', text: 'Earnings = views ÷ 1,000 × RPM' },
           {
             type: 'bars',
@@ -236,7 +256,14 @@ export const YOUTUBE: Course = {
               { label: 'Gaming', value: 1.5 },
             ],
           },
-          { type: 'formula', text: 'Monthly earnings = monthly views ÷ 1,000 × RPM' },
+          {
+            type: 'cards',
+            items: [
+              { icon: 'coins', label: 'RPM', note: 'What the niche pays per 1,000 views' },
+              { icon: 'eye', label: 'Realistic views', note: 'Will people click on it?' },
+              { icon: 'calendar', label: 'Years of ideas', note: 'Can you keep making videos?' },
+            ],
+          },
           { type: 'highlight', text: 'Check your own analytics: real RPMs differ a lot from these examples.' },
         ],
       },

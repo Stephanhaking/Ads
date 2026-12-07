@@ -71,7 +71,8 @@ Environment variables:
   program (stages, ideas, a stage test and a project per stage) that the member reads before the
   first lesson. Then, for each idea: teach it first, check it with a question, have the member
   explain it back. Each stage ends with a test on new cases without hints (pass at two thirds;
-  missed ideas are taught again). Lessons open in **Live** mode: a sphere in the middle speaks
+  missed ideas are taught again). Lessons open in **Live** mode: a sphere of flowing light (a small WebGL shader, with a 2D
+  fallback) speaks
   the explanation sentence by sentence (browser speech synthesis, Portuguese or English voice
   picked from the text), captions show what is being said, and the board under it draws each
   part as it is spoken. The member answers by voice (browser speech recognition; after the first
@@ -80,8 +81,10 @@ Environment variables:
   conversation next to the canvas the tutor draws on. New explanations play like a whiteboard: the words are written in,
   then the drawing builds block by block (formulas written left to right, lines traced, bars
   grown, steps and boxes one at a time), then the question; click to skip, Replay to watch again,
-  everything static with reduced motion. Canvas blocks: charts, bars, steps, flows, formulas,
-  tables and code, drawn with plain React and SVG (nothing from the tutor runs as code). A knowledge map per topic tracks mastery per concept;
+  everything static with reduced motion. Canvas blocks are mostly figures: funnels, pictograms (part of a whole as a grid
+  of little pictures), side-by-side comparisons, gauges, loops, picture cards, pies, flows with
+  pictures, charts and bars; plus formulas, tables, steps and code. Pictures come from a fixed
+  icon list, drawn with plain React and SVG (nothing from the tutor runs as code). A knowledge map per topic tracks mastery per concept;
   mastery fades with a half-life that doubles with each success, and faded concepts are reviewed
   first. Tutors only judge answers (correct, explained, partial, wrong); fixed rules in
   `src/backend/learn.ts` move the numbers. Levels: Novice, Competent, Advanced, Expert, where

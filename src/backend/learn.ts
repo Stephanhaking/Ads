@@ -71,12 +71,38 @@ export const allConcepts = (r: Roadmap) => r.stages.flatMap((s) => s.concepts)
 
 // ── Canvas: what the tutor draws next to the conversation ────────────
 
+/** Pictures the tutor can put in a figure. Anything else is drawn as a plain dot. */
+export const CANVAS_ICONS = [
+  'eye', 'click', 'play', 'clock', 'user', 'users', 'money', 'coins', 'bank', 'wallet', 'cart', 'box', 'truck', 'store',
+  'up', 'down', 'chart', 'percent', 'target', 'image', 'text', 'video', 'phone', 'laptop', 'code', 'globe', 'search',
+  'heart', 'star', 'check', 'cross', 'idea', 'book', 'brain', 'school', 'calendar', 'fire', 'rocket', 'lock', 'scale',
+  'warning', 'like', 'dislike', 'message', 'music', 'home', 'work', 'atom', 'leaf', 'sun', 'water', 'bolt', 'gift',
+  'flag', 'question', 'pen', 'mail', 'camera', 'car', 'plane', 'factory', 'hammer', 'shield', 'trophy',
+] as const
+export type CanvasIcon = (typeof CANVAS_ICONS)[number]
+type Tone = 'good' | 'bad' | 'neutral'
+export type CompareSide = { title: string; icon: CanvasIcon | ''; tone: Tone; points: string[] }
+
 export type CanvasBlock =
   | { type: 'text'; text: string }
   | { type: 'highlight'; text: string }
   | { type: 'formula'; text: string }
   | { type: 'steps'; items: string[] }
-  | { type: 'flow'; nodes: string[] }
+  | { type: 'flow'; nodes: string[]; icons?: (CanvasIcon | '')[] }
+  /** A funnel: each stage narrower than the last, with the share that gets through. */
+  | { type: 'funnel'; title: string; stages: { label: string; value: number; icon: CanvasIcon | '' }[] }
+  /** "part out of whole" drawn as a grid of little pictures (100 of them, or fewer). */
+  | { type: 'pictogram'; title: string; icon: CanvasIcon | ''; part: number; whole: number; caption: string }
+  /** Two sides next to each other: before/after, weak/strong, A/B. */
+  | { type: 'compare'; left: CompareSide; right: CompareSide }
+  /** One value on a ring, e.g. 40% of the video watched. */
+  | { type: 'gauge'; label: string; value: number; max: number; caption: string }
+  /** A loop: each step feeds the next and the last feeds the first. */
+  | { type: 'cycle'; title: string; nodes: { label: string; icon: CanvasIcon | '' }[] }
+  /** Picture cards: a few ideas side by side, each with a picture and a short note. */
+  | { type: 'cards'; items: { icon: CanvasIcon | ''; label: string; note: string }[] }
+  /** Parts of a whole, as a ring cut in slices. */
+  | { type: 'pie'; title: string; items: { label: string; value: number }[] }
   | { type: 'bars'; title: string; items: { label: string; value: number }[] }
   | { type: 'chart'; title: string; xLabel: string; yLabel: string; series: { name: string; points: { x: number; y: number }[] }[] }
   | { type: 'table'; headers: string[]; rows: string[][] }
@@ -85,6 +111,9 @@ export type CanvasBlock =
 export type Canvas = { title: string; blocks: CanvasBlock[] }
 
 const MAX_BLOCKS = 6
+const icon = (v: unknown): CanvasIcon | '' => ((CANVAS_ICONS as readonly string[]).includes(v as string) ? (v as CanvasIcon) : '')
+const tone = (v: unknown): Tone => (v === 'good' || v === 'bad' ? v : 'neutral')
+const rec = (v: unknown) => (v && typeof v === 'object' ? (v as Record<string, unknown>) : {})
 const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null)
 const strs = (v: unknown, max: number, len: number) =>
   (Array.isArray(v) ? v : [])
@@ -116,7 +145,64 @@ export function validateCanvas(d: unknown): Canvas | null {
       }
       case 'flow': {
         const nodes = strs(b.nodes, 6, 40)
-        if (nodes.length >= 2) blocks.push({ type: 'flow', nodes })
+        const icons = (Array.isArray(b.icons) ? b.icons : []).slice(0, nodes.length).map(icon)
+        if (nodes.length >= 2) blocks.push(icons.some(Boolean) ? { type: 'flow', nodes, icons } : { type: 'flow', nodes })
+        break
+      }
+      case 'funnel': {
+        const stages = (Array.isArray(b.stages) ? b.stages : [])
+          .map((x) => ({ label: clip(rec(x).label, 40), value: num(rec(x).value), icon: icon(rec(x).icon) }))
+          .filter((x): x is { label: string; value: number; icon: CanvasIcon | '' } => !!x.label && x.value !== null && x.value >= 0)
+          .slice(0, 5)
+        if (stages.length >= 2) blocks.push({ type: 'funnel', title: clip(b.title, 80), stages })
+        break
+      }
+      case 'pictogram': {
+        const part = num(b.part)
+        const whole = num(b.whole)
+        if (part !== null && whole !== null && whole > 0 && part >= 0 && part <= whole)
+          blocks.push({ type: 'pictogram', title: clip(b.title, 80), icon: icon(b.icon), part, whole, caption: clip(b.caption, 120) })
+        break
+      }
+      case 'compare': {
+        const side = (v: unknown): CompareSide | null => {
+          const o = rec(v)
+          const title = clip(o.title, 60)
+          return title ? { title, icon: icon(o.icon), tone: tone(o.tone), points: strs(o.points, 4, 90) } : null
+        }
+        const left = side(b.left)
+        const right = side(b.right)
+        if (left && right) blocks.push({ type: 'compare', left, right })
+        break
+      }
+      case 'gauge': {
+        const value = num(b.value)
+        const max = num(b.max) ?? 100
+        if (value !== null && max > 0) blocks.push({ type: 'gauge', label: clip(b.label, 40), value: Math.min(max, Math.max(0, value)), max, caption: clip(b.caption, 120) })
+        break
+      }
+      case 'cycle': {
+        const nodes = (Array.isArray(b.nodes) ? b.nodes : [])
+          .map((x) => ({ label: clip(rec(x).label, 32), icon: icon(rec(x).icon) }))
+          .filter((x) => x.label)
+          .slice(0, 6)
+        if (nodes.length >= 3) blocks.push({ type: 'cycle', title: clip(b.title, 80), nodes })
+        break
+      }
+      case 'cards': {
+        const items = (Array.isArray(b.items) ? b.items : [])
+          .map((x) => ({ icon: icon(rec(x).icon), label: clip(rec(x).label, 40), note: clip(rec(x).note, 120) }))
+          .filter((x) => x.label)
+          .slice(0, 4)
+        if (items.length) blocks.push({ type: 'cards', items })
+        break
+      }
+      case 'pie': {
+        const items = (Array.isArray(b.items) ? b.items : [])
+          .map((x) => ({ label: clip(rec(x).label, 30), value: num(rec(x).value) }))
+          .filter((x): x is { label: string; value: number } => !!x.label && x.value !== null && x.value > 0)
+          .slice(0, 6)
+        if (items.length >= 2) blocks.push({ type: 'pie', title: clip(b.title, 80), items })
         break
       }
       case 'bars': {

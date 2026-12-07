@@ -76,6 +76,35 @@ test('learn validation: canvas, roadmap, tutor turns, numbers', () => {
   assert.deepEqual(chart.series[0].points, [{ x: 0, y: 3 }, { x: 2, y: 1 }])
   assert.equal(L.validateCanvas({ blocks: [{ type: 'nope' }] }), null)
 
+  // Figures: unknown pictures become blank, impossible values are dropped.
+  const figs = L.validateCanvas({
+    title: 'f',
+    blocks: [
+      { type: 'funnel', title: 'f', stages: [{ label: 'Seen', value: 100, icon: 'eye' }, { label: 'Clicked', value: 5, icon: '<svg onload=x>' }] },
+      { type: 'pictogram', title: 'p', icon: 'user', part: 12, whole: 10, caption: '' },
+      { type: 'compare', left: { title: 'A', icon: 'like', tone: 'great', points: ['x'] }, right: { title: 'B', icon: 'dislike', tone: 'bad', points: [] } },
+      { type: 'gauge', label: 'g', value: 140, max: 100, caption: '' },
+      { type: 'cycle', title: 'c', nodes: [{ label: 'a' }, { label: 'b' }] },
+      { type: 'pie', title: 'p', items: [{ label: 'a', value: 1 }, { label: 'b', value: 3 }] },
+      { type: 'flow', nodes: ['a', 'b'], icons: ['play', 'nope'] },
+    ],
+  })
+  assert.deepEqual(
+    figs?.blocks.map((b) => b.type),
+    ['funnel', 'compare', 'gauge', 'pie', 'flow']
+  )
+  const [funnel, compare, gauge, , flow] = figs!.blocks as [
+    Extract<L.CanvasBlock, { type: 'funnel' }>,
+    Extract<L.CanvasBlock, { type: 'compare' }>,
+    Extract<L.CanvasBlock, { type: 'gauge' }>,
+    unknown,
+    Extract<L.CanvasBlock, { type: 'flow' }>,
+  ]
+  assert.deepEqual(funnel.stages.map((s) => s.icon), ['eye', ''])
+  assert.equal(compare.left.tone, 'neutral')
+  assert.equal(gauge.value, 100)
+  assert.deepEqual(flow.icons, ['play', ''])
+
   const r = L.validateRoadmap({
     title: 'Python',
     stages: [

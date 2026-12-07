@@ -4,7 +4,7 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { z } from 'zod'
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod'
-import { LEARN_LIMITS, validateRoadmap, validateTurn, type PlanInput, type Tutor, type TutorInput } from './learn'
+import { CANVAS_ICONS, LEARN_LIMITS, validateRoadmap, validateTurn, type PlanInput, type Tutor, type TutorInput } from './learn'
 
 const RoadmapSchema = z.object({
   title: z.string(),
@@ -20,12 +20,21 @@ const RoadmapSchema = z.object({
 })
 
 const Point = z.object({ x: z.number(), y: z.number() })
+const Icon = z.enum(CANVAS_ICONS)
+const Side = z.object({ title: z.string(), icon: Icon, tone: z.enum(['good', 'bad', 'neutral']), points: z.array(z.string()) })
 const Block = z.union([
   z.object({ type: z.literal('text'), text: z.string() }),
   z.object({ type: z.literal('highlight'), text: z.string() }),
   z.object({ type: z.literal('formula'), text: z.string() }),
   z.object({ type: z.literal('steps'), items: z.array(z.string()) }),
-  z.object({ type: z.literal('flow'), nodes: z.array(z.string()) }),
+  z.object({ type: z.literal('flow'), nodes: z.array(z.string()), icons: z.array(Icon) }),
+  z.object({ type: z.literal('funnel'), title: z.string(), stages: z.array(z.object({ label: z.string(), value: z.number(), icon: Icon })) }),
+  z.object({ type: z.literal('pictogram'), title: z.string(), icon: Icon, part: z.number(), whole: z.number(), caption: z.string() }),
+  z.object({ type: z.literal('compare'), left: Side, right: Side }),
+  z.object({ type: z.literal('gauge'), label: z.string(), value: z.number(), max: z.number(), caption: z.string() }),
+  z.object({ type: z.literal('cycle'), title: z.string(), nodes: z.array(z.object({ label: z.string(), icon: Icon })) }),
+  z.object({ type: z.literal('cards'), items: z.array(z.object({ icon: Icon, label: z.string(), note: z.string() })) }),
+  z.object({ type: z.literal('pie'), title: z.string(), items: z.array(z.object({ label: z.string(), value: z.number() })) }),
   z.object({ type: z.literal('bars'), title: z.string(), items: z.array(z.object({ label: z.string(), value: z.number() })) }),
   z.object({
     type: z.literal('chart'),
@@ -71,7 +80,10 @@ Also:
 - Answer side questions briefly, then come back to the program.
 - Keep each reply focused on one step. Write so a motivated beginner understands; use the member's level from what they say.
 
-The canvas: when a picture helps, return a canvas with up to 6 blocks: text, highlight (one key point), formula, steps, flow (2 to 6 boxes in sequence), bars, chart (numeric series with x and y), table, code. Make numbers in charts and bars correct. Return canvas null when words are enough; do not repeat the previous canvas.
+The canvas is a board the member watches while your words are read aloud: its blocks appear one by one as you speak, so order them in the order you explain. Explain with figures and drawings, not with sentences on the board: almost every lesson gets a canvas, and most of its blocks are pictures. Up to 6 blocks:
+- funnel (stages that narrow, e.g. impressions → clicks → views, visitors → buyers), pictogram (part of a whole as a grid of little pictures, e.g. 4.5 out of 100 people), compare (two sides: before/after, weak/strong, A/B, each with a picture, a tone good/bad/neutral and up to 4 short points), gauge (one value on a ring), cycle (3 to 6 steps in a loop), cards (2 to 4 ideas side by side, each with a picture and a short note), pie (parts of a whole), flow (2 to 6 boxes in sequence, each with a picture), chart (numeric series with x and y), bars, table, formula, code;
+- highlight (one key point, at most one per canvas), steps and text only when no figure can show it.
+Pictures come from this list only: ${CANVAS_ICONS.join(', ')}. Labels on the board are a few words, not sentences. Make every number correct. Never put the answer to your check question on the board. Do not repeat the previous canvas.
 
 Assessments: judge only the member's latest message, only for concepts in the roadmap, using the concept ids given:
 - correct: they answered a question you asked correctly, without you giving the answer.
