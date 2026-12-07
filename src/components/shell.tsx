@@ -17,8 +17,10 @@ import { ProofScreen } from './proof'
 import { CommunityScreen } from './community'
 import { ProfileScreen } from './profile'
 import { LearnScreen } from './learn'
+import { takeOnce } from '@/lib/once'
 
 export type Tab = 'today' | 'learn' | 'challenges' | 'proof' | 'community' | 'profile'
+const TAB_IDS: Tab[] = ['today', 'learn', 'challenges', 'proof', 'community', 'profile']
 
 const TABS: { id: Tab; label: string; icon: typeof CalendarCheck }[] = [
   { id: 'today', label: 'Today', icon: CalendarCheck },
@@ -31,7 +33,10 @@ const TABS: { id: Tab; label: string; icon: typeof CalendarCheck }[] = [
 
 export function AppShell() {
   const snapshot = useSnapshot()
-  const [tab, setTabState] = useState<Tab>('today')
+  const [tab, setTabState] = useState<Tab>(() => {
+    const open = takeOnce('open-tab')
+    return TAB_IDS.includes(open as Tab) ? (open as Tab) : 'today'
+  })
   const setTab = (t: Tab) => {
     setTabState(t)
     window.scrollTo({ top: 0 })

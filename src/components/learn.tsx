@@ -13,10 +13,11 @@ import { cn } from '@/lib/utils'
 import { Button, Empty, Field, Meter, PageTitle, Section, Tag, inputClass } from './kit'
 import { CanvasView, canvasDuration } from './canvas'
 import { LiveTutor } from './live'
+import { takeOnce } from '@/lib/once'
 
 export function LearnScreen() {
   const s = useSnapshot()
-  const [openId, setOpenId] = useState<string | null>(null)
+  const [openId, setOpenId] = useState<string | null>(() => takeOnce('open-topic'))
   const topic = s.learn.topics.find((t) => t.id === openId)
   if (topic) return <TopicView topic={topic} onBack={() => setOpenId(null)} />
   return <LearnHome open={(id) => { setOpenId(id); window.scrollTo({ top: 0 }) }} />

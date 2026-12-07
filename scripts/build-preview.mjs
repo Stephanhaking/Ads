@@ -27,11 +27,28 @@ const js = await build({
           <div style={{ position: 'relative', zIndex: 60, borderBottom: '1px solid var(--border)', background: 'var(--card)', padding: '8px 16px', fontSize: 12.5, lineHeight: 1.4, color: 'var(--muted-foreground)', display: 'flex', gap: 12, alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap' }}>
             <span><strong style={{ color: 'var(--foreground)' }}>Preview.</strong> Your data stays in this browser. Rita, Daniel and Sofia are simulated members who review proofs after a few seconds. No payments.</span>
             <button style={{ textDecoration: 'underline', color: 'var(--foreground)' }} onClick={() => { resetLocalBackend(); location.reload() }}>Start over</button>
+            <button style={{ textDecoration: 'underline', color: 'var(--primary)', fontWeight: 600 }} onClick={() => { resetLocalBackend(); try { sessionStorage.setItem('preview-demo', 'yta') } catch {} ; location.reload() }}>Try the YouTube lesson</button>
           </div>
         )
       }
 
-      installLocalBackend().then(() => {
+      // "Try the YouTube lesson": a ready account with the YouTube automation program, opened in Learn.
+      async function demo() {
+        let want = null
+        try { want = sessionStorage.getItem('preview-demo'); sessionStorage.removeItem('preview-demo') } catch {}
+        if (want !== 'yta') return
+        const post = (path, body) => fetch('/api/' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then((r) => r.json())
+        await post('auth/signup', { name: 'Ana', email: 'ana@example.com', password: 'preview-password', areas: ['Content', 'Business'] })
+        const r = await post('learn/topics', { subject: 'YouTube automation: CTR, retention, thumbnails and how much a channel earns' })
+        const topic = r?.snapshot?.learn?.topics?.[0]
+        try {
+          sessionStorage.setItem('open-tab', 'learn')
+          if (topic) sessionStorage.setItem('open-topic', topic.id)
+          localStorage.setItem('learn-view', 'live')
+        } catch {}
+      }
+
+      installLocalBackend().then(demo).then(() => {
         createRoot(document.getElementById('root')).render(<><Banner /><Home /></>)
       })
     `,
