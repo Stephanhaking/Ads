@@ -64,7 +64,8 @@ const css = (
 // "</script" inside the bundle would end the inline script early.
 const script = js.outputFiles[0].text.replace(/<\/script/gi, '<\\/script')
 
-const html = `<title>The 1%</title>
+const html = `<meta charset="utf-8">
+<title>The 1%</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Martian+Mono:wght@300..600&display=swap">

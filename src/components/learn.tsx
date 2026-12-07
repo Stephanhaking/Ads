@@ -5,13 +5,14 @@
 // and turns each stage into a project that other members verify.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { ArrowLeft, ArrowUp, Clock, PenLine, Sparkles, Trash2, RotateCcw, Check, Play } from 'lucide-react'
+import { ArrowLeft, ArrowUp, Clock, PenLine, Sparkles, Trash2, RotateCcw, Check, Play, Radio } from 'lucide-react'
 import type { LearnTopic } from '@/backend/learn-api'
 import { LEARN_LIMITS, LEVELS, type Canvas } from '@/backend/learn'
 import { useStore, useSnapshot } from '@/lib/store'
 import { cn } from '@/lib/utils'
 import { Button, Empty, Field, Meter, PageTitle, Section, Tag, inputClass } from './kit'
 import { CanvasView, canvasDuration } from './canvas'
+import { LiveTutor } from './live'
 
 export function LearnScreen() {
   const s = useSnapshot()
@@ -185,11 +186,29 @@ function TopicView({ topic: t, onBack }: { topic: LearnTopic; onBack: () => void
   const [thinking, setThinking] = useState(false)
   const [pinned, setPinned] = useState<number | null>(null)
   const [view, setView] = useState<'tutor' | 'map'>('tutor')
+  const [mode, setModeState] = useState<'live' | 'chat'>(() => {
+    try {
+      return localStorage.getItem('learn-view') === 'chat' ? 'chat' : 'live'
+    } catch {
+      return 'live'
+    }
+  })
+  const setMode = (m: 'live' | 'chat') => {
+    setModeState(m)
+    try {
+      localStorage.setItem('learn-view', m)
+    } catch {
+      // Only a convenience.
+    }
+  }
+  const played = useRef(new Set<number>())
   const end = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLTextAreaElement>(null)
   // Messages already there when the topic opened are shown as they are; new tutor messages play.
   const [seenUpTo] = useState(() => Math.max(0, ...t.messages.map((m) => m.id)))
   const isFresh = (id: number | null) => id !== null && id > seenUpTo
+  const shouldPlay = useCallback((id: number) => id > seenUpTo && !played.current.has(id), [seenUpTo])
+  const markPlayed = useCallback((id: number) => void played.current.add(id), [])
   // Keep the newest words in view while they are written, unless the member scrolled up to read.
   const follow = useCallback(() => {
     const el = end.current
@@ -231,6 +250,19 @@ function TopicView({ topic: t, onBack }: { topic: LearnTopic; onBack: () => void
 
   if (t.messages.length === 0) return <ProgramView topic={t} onBack={onBack} />
 
+  if (mode === 'live')
+    return (
+      <div>
+        <button onClick={onBack} className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground">
+          <ArrowLeft className="h-4 w-4" /> Learning space
+        </button>
+        <h1 className="mt-2 text-center text-[20px] font-bold leading-tight tracking-[-0.02em] sm:text-[24px]">{t.title}</h1>
+        <div className="mt-3">
+          <LiveTutor topic={t} shouldPlay={shouldPlay} markPlayed={markPlayed} onChat={() => setMode('chat')} />
+        </div>
+      </div>
+    )
+
   return (
     <div>
       <button onClick={onBack} className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground">
@@ -242,6 +274,12 @@ function TopicView({ topic: t, onBack }: { topic: LearnTopic; onBack: () => void
           {t.summary && <p className="mt-1 max-w-[64ch] text-[14px] leading-relaxed text-muted-foreground">{t.summary}</p>}
         </div>
         <div className="flex items-center gap-2">
+          <button
+            onClick={() => setMode('live')}
+            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary px-3 text-[12.5px] font-medium text-primary-foreground"
+          >
+            <Radio className="h-3.5 w-3.5" /> Live
+          </button>
           <LevelTag topic={t} />
           <span className="num text-[11.5px] text-muted-foreground">
             {t.mastered}/{t.conceptsTotal} · {t.minutes} min

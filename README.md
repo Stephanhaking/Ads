@@ -71,8 +71,13 @@ Environment variables:
   program (stages, ideas, a stage test and a project per stage) that the member reads before the
   first lesson. Then, for each idea: teach it first, check it with a question, have the member
   explain it back. Each stage ends with a test on new cases without hints (pass at two thirds;
-  missed ideas are taught again). All of this happens in a conversation next to a
-  canvas the tutor draws on. New explanations play like a whiteboard: the words are written in,
+  missed ideas are taught again). Lessons open in **Live** mode: a sphere in the middle speaks
+  the explanation sentence by sentence (browser speech synthesis, Portuguese or English voice
+  picked from the text), captions show what is being said, and the board under it draws each
+  part as it is spoken. The member answers by voice (browser speech recognition; after the first
+  spoken answer the tutor listens again by itself) or types. With no voice on the device the
+  lesson runs on captions with a reading timer. **Chat & map** shows the same lesson as a
+  conversation next to the canvas the tutor draws on. New explanations play like a whiteboard: the words are written in,
   then the drawing builds block by block (formulas written left to right, lines traced, bars
   grown, steps and boxes one at a time), then the question; click to skip, Replay to watch again,
   everything static with reduced motion. Canvas blocks: charts, bars, steps, flows, formulas,

@@ -50,22 +50,40 @@ const anim = (on: boolean, start: number): Anim => ({
     on ? { initial: from, animate: to, transition: { delay: start + delay, duration, ease: EASE } } : {},
 })
 
-export function CanvasView({ canvas, className, animate = false, delay = 0 }: { canvas: Canvas; className?: string; animate?: boolean; delay?: number }) {
+/**
+ * `step` puts the drawing under outside control (the live tutor): only the first `step` blocks are
+ * shown, and each one draws itself as it appears, in time with the voice.
+ */
+export function CanvasView({
+  canvas,
+  className,
+  animate = false,
+  delay = 0,
+  step,
+}: {
+  canvas: Canvas
+  className?: string
+  animate?: boolean
+  delay?: number
+  step?: number
+}) {
   const reduced = useReducedMotion()
   // Each replay remounts the drawing so it plays from the start.
   const [run, setRun] = useState(0)
-  const on = (animate || run > 0) && !reduced
+  const live = step !== undefined
+  const on = (animate || run > 0 || live) && !reduced
   // A replay starts at once; the first play can wait for the words before it.
   const first = run > 0 ? 0 : delay
-  const starts = canvas.blocks.map((_, i) => first + canvas.blocks.slice(0, i).reduce((sum, b) => sum + blockDuration(b), 0))
+  const starts = canvas.blocks.map((_, i) => (live ? 0 : first + canvas.blocks.slice(0, i).reduce((sum, b) => sum + blockDuration(b), 0)))
+  const blocks = live ? canvas.blocks.slice(0, step) : canvas.blocks
   return (
     <motion.figure
-      {...(on && run === 0 ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { delay, duration: 0.3 } } : {})}
+      {...(on && run === 0 && !live ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { delay, duration: 0.3 } } : {})}
       className={cn('rounded-md border border-border bg-card px-4 py-4', className)}
     >
       <div className="mb-3 flex items-center gap-2">
         {canvas.title && <figcaption className="label">{canvas.title}</figcaption>}
-        {!reduced && (
+        {!reduced && !live && (
           <button
             onClick={() => setRun((r) => r + 1)}
             className="ml-auto inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11.5px] text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -76,7 +94,7 @@ export function CanvasView({ canvas, className, animate = false, delay = 0 }: { 
         )}
       </div>
       <div key={run} className="space-y-4">
-        {canvas.blocks.map((b, i) => (
+        {blocks.map((b, i) => (
           <Block key={i} block={b} a={anim(on, starts[i])} />
         ))}
       </div>
