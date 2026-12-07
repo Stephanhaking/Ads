@@ -89,7 +89,7 @@ He stops outside a closed warehouse. Orr's driver is waiting by a black car. Rui
 
 It's him. It has to be. You almost give up.
 
-Then you see what's in the envelope. A map of the docks, with a time written on it in Vale's own handwriting. Friday, 11:58 p.m.
+Then you see what's in the envelope. A map of the docks, with a time written on it in Vale's own handwriting. Friday, 11:58 p.m. Two minutes before the deadline. Exactly where Orr said to be.
 
 Ruiz isn't a traitor. He's the man who has carried Vale's secrets for twenty years, and never once asked what was inside. He's an errand boy. And the man who gave him the envelope is the one who signed it.
 
