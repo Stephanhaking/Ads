@@ -100,3 +100,9 @@ Posts: Domain Expansion publicado a 22/11 23:02 UTC (01:02 hora do utilizador, ~
 - Apagados (6, todos privados, shorts): OTM7VFLsJ0k, YUGQPsI8-g4, lRQVErvcQW4, 6r-1IAnVOf4, 4_JX_NBn_v0, _MXs7H7nLwE.
 - Mantidos: o Mafia (privado, do nicho) e os 9 públicos (Luffy 5,9 mil, Saitama 1,4 mil, Killua, JoJo, Yuta, Enemy, Killer, Stepmother, Secret Child).
 - Sukuna (cXAUxRpzGns), Toji (OWfAtrbiQGU), Nanami (013PzW-ta3Q) e Pain (Q93zT34eegs) não existem neste canal (a API não os devolve), por isso não havia nada a apagar.
+
+## Prince (08/12/2026)
+- What If You Were Reborn as the Prince Who Was Never Meant to Rule? Script 5 (docs/SCRIPT_PRINCE_v01_08DEZ.md, 1.412 palavras). mp4 8:52, -15,7 LUFS, pico -1,1 dBFS, commit 6b37a74 (Ifsuperhero).
+- Carregado PRIVADO a 08/12 (ordem do utilizador "proximo video" + "auto pvt" de 07/12): ID XT5nZSEm_rk, sem data, sem thumbnail.
+- pre_publish_check: 5 PASS, 3 WARN, 2 FAIL. FAIL do título = falso alarme (lê a 1.ª linha da descrição). FAIL "promessa" aos 59,3 s: as palavras prince/reborn só aparecem tarde nas legendas (a premissa é dita depois do funeral). WARN: pico -1,1, plano de 36 s a partir de 5:13, aviso fan-made n/a.
+- Por fazer pelo utilizador: thumbnail, declaração de IA, publicar, hora exata.
