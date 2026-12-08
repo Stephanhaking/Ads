@@ -93,3 +93,10 @@ Posts: Domain Expansion publicado a 22/11 23:02 UTC (01:02 hora do utilizador, ~
 - Carregado PRIVADO a 08/12 (ordem do utilizador de 07/12: "manda fazer um video inteiro e depois auto pvt sem precisar da minha permissão"; a Ifsuperhero citou "faz push" e "eu pedi que fosse auto"): ID BRdhaTm4Fos, sem data, sem thumbnail, com tools/upload_private.py.
 - pre_publish_check: 7 PASS, 1 WARN, 2 FAIL. FAIL do título = falso alarme (lê a 1.ª linha da descrição). FAIL "promessa" aos 21,1 s: o gancho é cena primeiro e a premissa só se diz depois (por desenho). WARN: aviso fan-made n/a.
 - Por fazer pelo utilizador: thumbnail, declaração de IA, publicar, hora exata.
+
+## Limpeza do canal (08/12/2026)
+- Ordem do utilizador: "apaga todos shorts e todos os videos privados (que não tem nada a ver com o nosso nicho)... mantenha os vídeos públicos".
+- Inventário antes: 16 uploads = 9 públicos + 7 privados. Os 7 privados eram 6 shorts de anime (Luffy/JoJo/tempo parado, 18/11, 0 a 1 views) e o Mafia (BRdhaTm4Fos, do nicho).
+- Apagados (6, todos privados, shorts): OTM7VFLsJ0k, YUGQPsI8-g4, lRQVErvcQW4, 6r-1IAnVOf4, 4_JX_NBn_v0, _MXs7H7nLwE.
+- Mantidos: o Mafia (privado, do nicho) e os 9 públicos (Luffy 5,9 mil, Saitama 1,4 mil, Killua, JoJo, Yuta, Enemy, Killer, Stepmother, Secret Child).
+- Sukuna (cXAUxRpzGns), Toji (OWfAtrbiQGU), Nanami (013PzW-ta3Q) e Pain (Q93zT34eegs) não existem neste canal (a API não os devolve), por isso não havia nada a apagar.
