@@ -167,6 +167,7 @@ export function figure(x, y, s, P, o) {
   if (st === 'kneel') for (const sd of [-1, 1]) { const kx = hx + sd * B.hipW * 1.05 * s, sw2 = 38 * s; v += `<path d="M ${f(kx - sw2)} ${f(y - 30 * s)} Q ${f(kx)} ${f(y - 44 * s)} ${f(kx + sw2)} ${f(y - 30 * s)} Q ${f(kx + sw2 * 0.8)} ${f(y - 8 * s)} ${f(kx)} ${f(y - 6 * s)} Q ${f(kx - sw2 * 0.8)} ${f(y - 8 * s)} ${f(kx - sw2)} ${f(y - 30 * s)} Z" fill="${M.sole.base}" stroke="${OUT}" stroke-width="3"/>`; }
   if (st !== 'sitFloor') v += legsSvg;
   // torso
+  const CC = o.coatCol || 'coat';
   const sw = B.shW, hw = B.hipW, hem = o.coat ? B.legs * 0.42 : 16;
   const torsoD = `M ${sx(-hw - (o.coat ? 10 : 0))} ${yh(hem)} Q ${sx(0)} ${yh(hem + 8)} ${sx(hw + (o.coat ? 10 : 0))} ${yh(hem)} C ${sx(hw + 6)} ${yh(-40)} ${sx(sw + 4)} ${ys(B.torso * 0.5)} ${sx(sw + 2)} ${ys(26)} Q ${sx(sw - 2)} ${ys(0)} ${sx(sw - 30)} ${ys(-2)} L ${sx(-sw + 30)} ${ys(-2)} Q ${sx(-sw + 2)} ${ys(0)} ${sx(-sw - 2)} ${ys(26)} C ${sx(-sw - 4)} ${ys(B.torso * 0.5)} ${sx(-hw - 6)} ${yh(-40)} ${sx(-hw - (o.coat ? 10 : 0))} ${yh(hem)} Z`;
   const neckD = `M ${sx(-15)} ${ys(-30)} L ${sx(15)} ${ys(-30)} L ${sx(17)} ${ys(10)} L ${sx(-17)} ${ys(10)} Z`;
@@ -188,17 +189,18 @@ export function figure(x, y, s, P, o) {
     if (o.hood) v += `<path d="M ${sx(-12)} ${ys(14)} L ${sx(-14)} ${ys(64)} M ${sx(12)} ${ys(14)} L ${sx(14)} ${ys(64)}" ${partLine(M[top].line)}/><circle cx="${sx(-14)}" cy="${ys(66)}" r="${f(4 * s)}" fill="${M.trim.base}"/><circle cx="${sx(14)}" cy="${ys(66)}" r="${f(4 * s)}" fill="${M.trim.base}"/><path d="M ${sx(-hw * 0.7)} ${yh(-6)} L ${sx(-hw * 0.5)} ${yh(-48)} L ${sx(hw * 0.5)} ${yh(-48)} L ${sx(hw * 0.7)} ${yh(-6)}" fill="none" ${detailLine(M[top].line)} stroke-width="1.8"/>`;
     // waistband
     v += shape(`M ${sx(-hw)} ${yh(26)} Q ${sx(0)} ${yh(34)} ${sx(hw)} ${yh(26)} L ${sx(hw)} ${yh(12)} Q ${sx(0)} ${yh(20)} ${sx(-hw)} ${yh(12)} Z`, bottom, { line: 'part', noUnder: true });
-  } else if (o.backView) { v += shape(torsoD, 'coat') + `<path d="M ${sx(0)} ${ys(10)} L ${sx(0)} ${yh(hem)}" ${partLine(M.coat.line)}/><path d="M ${sx(-hw)} ${yh(-30)} L ${sx(hw)} ${yh(-30)}" ${detailLine(M.coat.line)}/>`;
+  } else if (o.backView) { v += shape(torsoD, CC) + `<path d="M ${sx(0)} ${ys(10)} L ${sx(0)} ${yh(hem)}" ${partLine(M.coat.line)}/><path d="M ${sx(-hw)} ${yh(-30)} L ${sx(hw)} ${yh(-30)}" ${detailLine(M.coat.line)}/>`;
   } else { // the doctor: blue shirt + tie inside an open white coat
-    v += shape(torsoD, 'shirtBlue');
-    v += shape(`M ${sx(-10)} ${ys(14)} L ${sx(10)} ${ys(14)} L ${sx(14)} ${ys(B.torso * 0.75)} L ${sx(0)} ${ys(B.torso * 0.85)} L ${sx(-14)} ${ys(B.torso * 0.75)} Z`, 'tie', { line: 'part', noUnder: true });
+    v += shape(torsoD, o.coatInner || 'shirtBlue');
+    if (!o.robe) v += shape(`M ${sx(-10)} ${ys(14)} L ${sx(10)} ${ys(14)} L ${sx(14)} ${ys(B.torso * 0.75)} L ${sx(0)} ${ys(B.torso * 0.85)} L ${sx(-14)} ${ys(B.torso * 0.75)} Z`, 'tie', { line: 'part', noUnder: true });
     const coatL = `M ${sx(-hw - 10)} ${yh(hem)} Q ${sx(-hw * 0.5)} ${yh(hem + 6)} ${sx(-6)} ${yh(hem + 2)} L ${sx(-14)} ${ys(B.torso * 0.62)} L ${sx(-34)} ${ys(4)} L ${sx(-sw + 30)} ${ys(-2)} Q ${sx(-sw + 2)} ${ys(0)} ${sx(-sw - 2)} ${ys(26)} C ${sx(-sw - 4)} ${ys(B.torso * 0.5)} ${sx(-hw - 6)} ${yh(-40)} ${sx(-hw - 10)} ${yh(hem)} Z`;
     const coatR = coatL.replace(/M ([\d.-]+)/, (m) => m).split(' ').map((t) => t); // mirrored below
     const mir = (d) => d.replace(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g, (m, a, b) => `${f(2 * hx - +a)} ${b}`);
-    v += shape(coatL, 'coat') + shape(mir(coatL), 'coat');
+    v += shape(coatL, CC) + shape(mir(coatL), CC);
     v += `<path d="M ${sx(-34)} ${ys(4)} L ${sx(-50)} ${ys(40)} L ${sx(-22)} ${ys(B.torso * 0.5)}" fill="none" ${partLine()}/><path d="M ${sx(34)} ${ys(4)} L ${sx(50)} ${ys(40)} L ${sx(22)} ${ys(B.torso * 0.5)}" fill="none" ${partLine()}/>`;
-    v += `<rect x="${sx(26)}" y="${ys(B.torso * 0.4)}" width="${f(34 * s)}" height="${f(30 * s)}" rx="${f(3 * s)}" fill="none" ${partLine(M.coat.line)}/><path d="M ${sx(34)} ${ys(B.torso * 0.38)} L ${sx(34)} ${ys(B.torso * 0.48)}" stroke="#3a6aa0" stroke-width="${f(5 * s)}" stroke-linecap="round"/>`;
-    v += `<rect x="${sx(-30)}" y="${ys(B.torso * 0.32)}" width="${f(26 * s)}" height="${f(16 * s)}" rx="${f(2 * s)}" fill="${M.trim.base}" ${PART}/>`;
+    if (o.robe) v += `<path d="M ${sx(-hw - 8)} ${yh(-10)} Q ${sx(0)} ${yh(4)} ${sx(hw + 8)} ${yh(-10)}" stroke="#d8a838" stroke-width="${f(9 * s)}" fill="none"/>`;
+    if (!o.robe) v += `<rect x="${sx(26)}" y="${ys(B.torso * 0.4)}" width="${f(34 * s)}" height="${f(30 * s)}" rx="${f(3 * s)}" fill="none" ${partLine(M.coat.line)}/><path d="M ${sx(34)} ${ys(B.torso * 0.38)} L ${sx(34)} ${ys(B.torso * 0.48)}" stroke="#3a6aa0" stroke-width="${f(5 * s)}" stroke-linecap="round"/>`;
+    if (!o.robe) v += `<rect x="${sx(-30)}" y="${ys(B.torso * 0.32)}" width="${f(26 * s)}" height="${f(16 * s)}" rx="${f(2 * s)}" fill="${M.trim.base}" ${PART}/>`;
   }
   // arms: sleeve (top or coat) + forearm (skin, or coat sleeve for the doctor) + mitten hand; arm shadow onto torso
   // arms with real joints: the tee sleeve ends mid upper-arm and the skin chain (upper arm -> elbow -> forearm)
@@ -219,7 +221,7 @@ export function figure(x, y, s, P, o) {
     if (q) { const r3 = arm3(sd, q); S = r3.S; E = r3.E; W = r3.W; z3 = r3.z; up3 = r3.up; hz3 = r3.hz; fore3 = r3.fore; const ua = Math.atan2(sd * (E[0] - S[0]), E[1] - S[1]), fa = Math.atan2(sd * (W[0] - E[0]), W[1] - E[1]); a = [ua, fa - ua]; }
     else { a = [a0[0], clamp(a0[1], -2.53, 0)]; S = [hx + sd * (sw - 10) * s, shY + 24 * s]; E = [S[0] + sd * Math.sin(a[0]) * B.ua * s, S[1] + Math.cos(a[0]) * B.ua * s]; W = [E[0] + sd * Math.sin(a[0] + a[1]) * B.fa * s, E[1] + Math.cos(a[0] + a[1]) * B.fa * s]; }
     const _z = z3, _up = up3;
-    const sl = o.coat ? 'coat' : top, aw = B.armW * s * (o.sleeveless ? 0.9 : 1), hr = 19 * s * (o.body === 'adult' ? 1.15 : 1) * 1.3;
+    const sl = o.coat ? CC : top, aw = B.armW * s * (o.sleeveless ? 0.9 : 1), hr = 19 * s * (o.body === 'adult' ? 1.15 : 1) * 1.3;
     const ux = (E[0] - S[0]) / (B.ua * s), uy = (E[1] - S[1]) / (B.ua * s), dl = Math.hypot(W[0] - E[0], W[1] - E[1]) || 1, dx = (W[0] - E[0]) / dl, dy = (W[1] - E[1]) / dl;
     let w = '';
     if (o.coat || o.longSleeve) { const C = [W[0] - dx * 10 * s, W[1] - dy * 10 * s];
@@ -246,7 +248,7 @@ export function figure(x, y, s, P, o) {
   const AL = arm(-1, (P.arms || [[0.16, -0.3], [0.16, -0.3]])[0]), AR = arm(1, (P.arms || [[0.16, -0.3], [0.16, -0.3]])[1]);
   // cast shadows of the arms onto the torso where they overlap (offset away from the key light)
   const armsDown = P.arm3 ? true : (P.arms[0][0] < 1.2) || (P.arms[1][0] < 1.2);
-  if (armsDown) v += castOnto(torsoD, AL.upper + ' ' + AR.upper, 9 * s, M[o.coat ? 'coat' : top].shadow, 0.45);
+  if (armsDown) v += castOnto(torsoD, AL.upper + ' ' + AR.upper, 9 * s, M[o.coat ? CC : top].shadow, 0.45);
   const hy = shY - HR * 0.92 + hl[1], H = head(hx + hl[0], hy, HR, { ...o, variant: o.variant || (o.body === 'adult' ? 'adult' : o.body === 'adultF' ? 'adultF' : 'kid'), ex: P.ex, mouth: P.mouth, look: P.look, blink: P.blink, skin, hair: o.hair, hairStyle: o.hairStyle, iris: o.iris, hairLag: P.hairLag, tilt });
   let armsUp, behind = '', front = '', over = '';
   // a hand in front of the body and close to the face is always drawn over the face (no popping through it while it travels)

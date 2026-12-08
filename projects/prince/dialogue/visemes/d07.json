@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/prince/dialogue/d07.wav",
+    "duration": 1.81
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.06, "value": "B" },
+    { "start": 0.06, "end": 0.12, "value": "C" },
+    { "start": 0.12, "end": 0.26, "value": "B" },
+    { "start": 0.26, "end": 0.33, "value": "G" },
+    { "start": 0.33, "end": 0.40, "value": "B" },
+    { "start": 0.40, "end": 0.61, "value": "C" },
+    { "start": 0.61, "end": 0.96, "value": "B" },
+    { "start": 0.96, "end": 1.62, "value": "X" },
+    { "start": 1.62, "end": 1.73, "value": "B" },
+    { "start": 1.73, "end": 1.80, "value": "C" },
+    { "start": 1.80, "end": 1.81, "value": "X" }
+  ]
+}

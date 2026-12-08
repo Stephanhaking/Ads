@@ -1,0 +1,50 @@
+[
+{
+"n": 1,
+"title": "The Hook",
+"hud": "CORONATION \u00b7 6 DAYS \u00b7 HEIRS AHEAD OF YOU 3 \u25cf \u25cf \u25cf \u00b7 GOAL: KAEL LIVES TO BE CROWNED",
+"para": 0
+},
+{
+"n": 2,
+"title": "The Spoon",
+"hud": "MONDAY \u00b7 5 DAYS \u00b7 HEIRS 3 \u25cf \u25cf \u25cf",
+"para": 5
+},
+{
+"n": 3,
+"title": "Fenn",
+"hud": "TUESDAY \u00b7 4 DAYS \u00b7 HEIRS 3 \u25cf \u25cf \u25cf",
+"para": 13
+},
+{
+"n": 4,
+"title": "Iseult",
+"hud": "WEDNESDAY \u00b7 3 DAYS \u00b7 HEIRS 2 \u25cf \u25cf",
+"para": 17
+},
+{
+"n": 5,
+"title": "The Pattern",
+"hud": "THURSDAY \u00b7 2 DAYS \u00b7 HEIRS 2 \u25cf \u25cf",
+"para": 24
+},
+{
+"n": 6,
+"title": "The Offer",
+"hud": "FRIDAY \u00b7 1 DAY \u00b7 HEIRS 2 \u25cf \u25cf",
+"para": 31
+},
+{
+"n": 7,
+"title": "The Feast",
+"hud": "SATURDAY \u00b7 CORONATION \u00b7 0 DAYS",
+"para": 39
+},
+{
+"n": 8,
+"title": "Second Life",
+"hud": "ONE YEAR LATER",
+"para": 46
+}
+]

@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/prince/dialogue/d23.wav",
+    "duration": 1.42
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "B" },
+    { "start": 0.04, "end": 0.08, "value": "C" },
+    { "start": 0.08, "end": 0.15, "value": "G" },
+    { "start": 0.15, "end": 0.29, "value": "C" },
+    { "start": 0.29, "end": 0.43, "value": "B" },
+    { "start": 0.43, "end": 0.49, "value": "A" },
+    { "start": 0.49, "end": 0.55, "value": "B" },
+    { "start": 0.55, "end": 0.67, "value": "A" },
+    { "start": 0.67, "end": 0.75, "value": "B" },
+    { "start": 0.75, "end": 0.82, "value": "C" },
+    { "start": 0.82, "end": 0.96, "value": "E" },
+    { "start": 0.96, "end": 1.23, "value": "A" },
+    { "start": 1.23, "end": 1.41, "value": "B" },
+    { "start": 1.41, "end": 1.42, "value": "X" }
+  ]
+}

@@ -1,0 +1,38 @@
+00:17.82  replace  script: Tomas  |  heard: Thomas
+00:20.50  replace  script: thirty-four  |  heard: 34
+00:36.78  replace  script: Kael,  |  heard: Kale,
+00:38.90  replace  script: Dorrit.  |  heard: Dorit,
+00:40.20  replace  script: Iseult.  |  heard: Isolt.
+00:43.58  replace  script: Kael.  |  heard: Kale.
+00:50.84  replace  script: in  |  heard: and
+01:19.70  insert   script: —  |  heard: name.
+01:23.38  replace  script: Dorrit  |  heard: door
+01:40.28  replace  script: Kael  |  heard: Cale
+01:41.58  replace  script: nightshirt,  |  heard: night shirt
+02:31.86  replace  script: white as  |  heard: Why does
+02:40.86  replace  script: poisoned  |  heard: poison
+02:43.10  delete   script: a  |  heard: —
+02:45.50  replace  script: can  |  heard: can't
+02:53.70  replace  script: licks  |  heard: looks
+02:57.12  replace  script: Iseult  |  heard: Isolde
+03:41.14  replace  script: Kael.  |  heard: Cale
+03:55.70  replace  script: Iseult,  |  heard: Isild,
+04:06.54  insert   script: —  |  heard: you.
+04:15.44  replace  script: six-week-old  |  heard: six -week -old
+04:29.00  replace  script: wanted  |  heard: want it
+04:31.38  replace  script: Kael  |  heard: Cale
+04:53.48  replace  script: Kael  |  heard: Cale
+05:07.10  replace  script: "Babies  |  heard: "'Babies
+05:08.20  replace  script: protect," Brask  |  heard: protect,' Bresk
+05:34.56  replace  script: Mer  |  heard: Mair
+05:46.54  replace  script: Iseult.  |  heard: assault.
+06:09.66  replace  script: Kael  |  heard: Cale
+06:10.78  replace  script: in  |  heard: and
+06:23.78  replace  script: Kael.  |  heard: Kale.
+06:59.32  replace  script: Fenn,  |  heard: Fen,
+07:33.62  replace  script: Fenn  |  heard: Fen
+07:36.20  replace  script: Mer  |  heard: Merit
+07:37.64  replace  script: Kael is of  |  heard: Kayla's
+07:43.98  replace  script: Kael  |  heard: Kale
+07:47.64  replace  script: Dorrit  |  heard: Dorit
+07:57.62  replace  script: Kael  |  heard: Kale

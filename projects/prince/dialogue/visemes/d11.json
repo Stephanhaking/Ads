@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Ads/projects/prince/dialogue/d11.wav",
+    "duration": 1.63
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.22, "value": "B" },
+    { "start": 0.22, "end": 0.36, "value": "F" },
+    { "start": 0.36, "end": 0.44, "value": "A" },
+    { "start": 0.44, "end": 0.53, "value": "E" },
+    { "start": 0.53, "end": 0.67, "value": "F" },
+    { "start": 0.67, "end": 0.74, "value": "C" },
+    { "start": 0.74, "end": 1.09, "value": "B" },
+    { "start": 1.09, "end": 1.44, "value": "X" },
+    { "start": 1.44, "end": 1.62, "value": "B" },
+    { "start": 1.62, "end": 1.63, "value": "X" }
+  ]
+}
