@@ -87,3 +87,9 @@ Posts: Domain Expansion publicado a 22/11 23:02 UTC (01:02 hora do utilizador, ~
 - What If You Were Reborn as Your Father's Secret Child? Script 3 (docs/SCRIPT_SECRETCHILD_v01_03DEZ.md, 1.531 palavras, gancho de cena primeiro). mp4 9:52, -14,9 LUFS, commit 12d2c3b (Ifsuperhero).
 - Carregado PRIVADO a 03/12 (regra de ponte do CLAUDE.md; a Ifsuperhero citou o utilizador: "pvt" e "faz push"): ID IFiK25baBhE, sem data, sem thumbnail. pre_publish_check: 6 PASS, 3 WARN, 1 FAIL (o FAIL do título é falso alarme: lê a 1.ª linha da descrição, 105 caracteres; o título real tem 54). WARN: pico 0,9 dBFS, plano de 38 s a partir de 2:36, aviso fan-made n/a. Promessa dita aos 9,6 s.
 - Por fazer pelo utilizador: thumbnail, declaração de IA, publicar, hora exata.
+
+## Mafia (08/12/2026)
+- What If You Were Reborn as a Mafia Boss's Only Weakness? Script 4 (docs/SCRIPT_MAFIA_v01_07DEZ.md, 1.403 palavras). mp4 8:21, -15,3 LUFS, pico -1,7 dBFS, commit fc1c607 (Ifsuperhero).
+- Carregado PRIVADO a 08/12 (ordem do utilizador de 07/12: "manda fazer um video inteiro e depois auto pvt sem precisar da minha permissão"; a Ifsuperhero citou "faz push" e "eu pedi que fosse auto"): ID BRdhaTm4Fos, sem data, sem thumbnail, com tools/upload_private.py.
+- pre_publish_check: 7 PASS, 1 WARN, 2 FAIL. FAIL do título = falso alarme (lê a 1.ª linha da descrição). FAIL "promessa" aos 21,1 s: o gancho é cena primeiro e a premissa só se diz depois (por desenho). WARN: aviso fan-made n/a.
+- Por fazer pelo utilizador: thumbnail, declaração de IA, publicar, hora exata.

@@ -14,7 +14,7 @@ Canal existente renomeado para **If Second Life** (@ifsecondlife); o token `YT_R
 | What If You Were Reborn as Your Killer's Only Child? | jU56SN8Cyy8 | carregado privado; CTR 4,0%, retenção média 1:30 (14%) |
 | What If You Were Reborn as Your Evil Stepmother's Baby? | STvbZUQJMSc | privado; falta thumbnail ("HER?!") |
 | What If You Were Reborn as Your Father's Secret Child? | IFiK25baBhE | privado; falta thumbnail |
-| What If You Were Reborn as a Mafia Boss's Only Weakness? | (a produzir) | script em docs/SCRIPT_MAFIA_v01_07DEZ.md; ordem de produção dada à Ifsuperhero |
+| What If You Were Reborn as a Mafia Boss's Only Weakness? | BRdhaTm4Fos | carregado privado a 08/12; falta thumbnail |
 
 ## O que falta fazer
 1. **Mafia (script 4):** quando a Ifsuperhero avisar do commit, `git fetch origin claude/new-session-pulgxc`, extrair `projects/<pasta>/out`, correr `tools/pre_publish_check.py MP4 SRT DESCRICAO "palavras"` (o FAIL de título é falso alarme: lê a 1.ª linha da descrição), e carregar privado com `tools/upload_private.py PASTA_OUT NOME.mp4`. Registar em `docs/REGISTO_VIDEOS.md`.
